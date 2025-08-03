@@ -4,6 +4,8 @@ import { Events, serialization, svgResize, type WorkspaceSvg } from 'blockly';
 
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+import { updateGadgetsFromFrameWorkspace } from '@forth-blockly/blocks/setup/frame-setup';
+
 interface UseWorkspaceFileOperationsProps {
 	frameWorkspace: WorkspaceSvg | null;
 	functionWorkspace: WorkspaceSvg | null;
@@ -177,6 +179,9 @@ export function useWorkspaceFileOperations({
 						// Update generated code
 						const frameGeneratedCode = forthGenerator.workspaceToCode(frameWorkspace);
 						updateFrameCode(frameGeneratedCode);
+
+						// Update gadgets in function workspace based on frame workspace
+						updateGadgetsFromFrameWorkspace();
 					}
 					// Then, update the function workspace
 					setTimeout(() => {
@@ -262,6 +267,9 @@ export function useWorkspaceFileOperations({
 				// Regenerate code for frame workspace
 				const frameGeneratedCode = forthGenerator.workspaceToCode(frameWorkspace);
 				updateFrameCode(frameGeneratedCode);
+
+				// Update gadgets in function workspace based on frame workspace
+				updateGadgetsFromFrameWorkspace();
 			}
 
 			if (functionWorkspace) {

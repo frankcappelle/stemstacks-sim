@@ -4,6 +4,8 @@ import { Events, serialization, svgResize, type WorkspaceSvg } from 'blockly';
 
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+import { updateGadgetsFromFrameWorkspace } from '@forth-blockly/blocks/setup/frame-setup';
+
 import { resetZoom, useBlocklyWorkspace } from '@forth-blockly/main';
 
 export function useBlocklyWorkspaceManager({
@@ -40,6 +42,9 @@ export function useBlocklyWorkspaceManager({
 							Events.enable();
 						}
 						svgResize(workspace);
+
+						// Update gadgets in function workspace based on frame workspace
+						updateGadgetsFromFrameWorkspace();
 					} catch (error) {
 						console.error(`Error loading saved ${workspaceType} workspace:`, error);
 					}

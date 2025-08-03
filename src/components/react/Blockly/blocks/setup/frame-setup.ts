@@ -322,6 +322,28 @@ const handleBlockChange = (changeEvent: Events.BlockCreate | Events.BlockChange)
 	updateToolboxContents(functionWorkspace, DYNAMIC_CATEGORY_NAME, newContents);
 };
 
+// Helper function to update gadgets from frame workspace
+export const updateGadgetsFromFrameWorkspace = (): void => {
+	const frameWorkspace = $frameWorkspaceRef.get();
+	const functionWorkspace = $functionWorkspaceRef.get();
+
+	if (!frameWorkspace || !functionWorkspace) return;
+
+	// Find the frame_setup block
+	const blocks = frameWorkspace.getAllBlocks();
+	const frameSetupBlock = blocks.find((block: Block) => block.type === blockType);
+
+	if (!frameSetupBlock) return;
+
+	const portValues = getPortValues(frameSetupBlock);
+	const nonBlankPorts = portValues.filter((port) => port !== BLANK_PORT_IMAGE.name);
+	// remove duplicates
+	const uniquePorts = [...new Set(nonBlankPorts)];
+
+	const newContents = updateCurrentGadgetCategory(uniquePorts);
+	updateToolboxContents(functionWorkspace, DYNAMIC_CATEGORY_NAME, newContents);
+};
+
 // Define the block
 Blocks[blockType] = {
 	init: function () {
