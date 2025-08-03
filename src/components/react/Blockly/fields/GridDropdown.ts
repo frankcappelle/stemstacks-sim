@@ -229,10 +229,10 @@ export class GridDropdown extends FieldDropdown {
 	}
 }
 
-if (!registry.hasItem('Field', 'field_grid_dropdown')) {
-	console.log('Registering field_grid_dropdown');
+if (!registry.hasItem('Field', 'field_grid_dropdown_base64')) {
+	console.log('Registering field_grid_dropdown_base64');
 	// Register the custom field type
-	fieldRegistry.register('field_grid_dropdown', GridDropdown);
+	fieldRegistry.register('field_grid_dropdown_base64', GridDropdown);
 }
 
 // Register CSS for grid layout with image support
