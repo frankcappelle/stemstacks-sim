@@ -1,0 +1,133 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.0.0-beta.1/schema.json",
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							":NODE:",
+							":BLANK_LINE:",
+							["astro", "@astrojs/**"],
+							":BLANK_LINE:",
+							["react", "react-dom", "react-dom/**"],
+							":BLANK_LINE:",
+							["@radix-ui/**"],
+							":BLANK_LINE:",
+							["lucide-react", "lucide-react/**"],
+							":BLANK_LINE:",
+							["blockly", "blockly/**"],
+							":BLANK_LINE:",
+							["@blockly/**"],
+							["@forth-blockly/fields"],
+							":BLANK_LINE:",
+							["nanostores"],
+							["@nanostores/**"],
+							":BLANK_LINE:",
+							["@/layouts/**"],
+							":BLANK_LINE:",
+							["@/providers/**"],
+							":BLANK_LINE:",
+							["@/components/ui/**"],
+							":BLANK_LINE:",
+							["@/components/**"],
+							":BLANK_LINE:",
+							["@/hooks/**"],
+							":BLANK_LINE:",
+							["@/state/**"],
+							":BLANK_LINE:",
+							["@/utils/**"],
+							":BLANK_LINE:",
+							["@/lib/**"],
+							":BLANK_LINE:",
+							["@/styles/**"],
+							":BLANK_LINE:",
+							["@forth-blockly/themes/**"],
+							["@forth-blockly/code-generator", "@forth-blockly/code-generator/**"],
+							":BLANK_LINE:",
+							["@forth-blockly/blocks", "@forth-blockly/blocks/**"],
+							":BLANK_LINE:",
+							["@forth-blockly/main", "@forth-blockly/main/**"],
+							":BLANK_LINE:",
+							["@forth-blockly/utils", "@forth-blockly/utils/**"],
+							":BLANK_LINE:",
+							["@forth-workspace/**"],
+							":BLANK_LINE:",
+							["@forth-state"],
+							":BLANK_LINE:",
+							["@typings/**"],
+							":BLANK_LINE:",
+							":ALIAS:",
+							":BLANK_LINE:",
+							":PATH:",
+							":URL:"
+						]
+					}
+				},
+				"useSortedAttributes": "on",
+				"useSortedKeys": "on"
+			}
+		},
+		"enabled": true
+	},
+	"files": {
+		"ignoreUnknown": true,
+		"includes": ["**", "!**/*.astro"]
+	},
+	"formatter": {
+		"enabled": true,
+		"formatWithErrors": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineWidth": 100
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single",
+			"semicolons": "always",
+			"trailingCommas": "all"
+		}
+	},
+	"json": {
+		"formatter": {
+			"trailingCommas": "none"
+		},
+		"parser": {
+			"allowComments": true,
+			"allowTrailingCommas": true
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"a11y": {
+				"noSvgWithoutTitle": "off",
+				"useSemanticElements": "off"
+			},
+			"correctness": {
+				"noUnusedImports": "error"
+			},
+			"recommended": true,
+			"suspicious": {
+				"noExplicitAny": "off",
+				"noRedundantUseStrict": "error"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["package.json"],
+			"json": {
+				"formatter": {
+					"lineWidth": 1
+				}
+			}
+		}
+	],
+	"vcs": {
+		"clientKind": "git",
+		"enabled": true,
+		"useIgnoreFile": true
+	}
+}

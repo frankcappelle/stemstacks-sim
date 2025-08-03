@@ -1,0 +1,33 @@
+{
+	"compilerOptions": {
+		"baseUrl": ".",
+		"jsx": "react-jsx",
+		"jsxImportSource": "react",
+		"paths": {
+			"@/*": ["./src/*"],
+			"@forth-blockly/*": ["./src/components/react/Blockly/*"],
+			"@forth-state": ["./src/state/blockly"],
+			"@forth-workspace/*": ["./src/components/react/workspace/*"],
+			"@lib/*": ["./src/lib/*"],
+			"@ui/*": ["./src/components/ui/*"]
+		},
+		"plugins": [
+			{
+				"name": "@astrojs/ts-plugin"
+			}
+		],
+		"typeRoots": ["./src/typings", "./node_modules/@types"]
+	},
+	"exclude": ["dist"],
+	"extends": "astro/tsconfigs/strict",
+	"include": [
+		".astro/types.d.ts",
+		"./src/env.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		"**/*.astro",
+		"**/*.css",
+		"**/*.js",
+		"**/*.jsx"
+	]
+}

@@ -1,0 +1,76 @@
+import { PORT_NAMES } from '@forth-blockly/blocks/setup/_images';
+
+import {
+	blockType as oled_circ_blockID,
+	blockJsonDefinition as oled_circ_blockJsonDefinition,
+} from './oled-circ';
+import {
+	blockType as oled_cls_blockID,
+	blockJsonDefinition as oled_cls_blockJsonDefinition,
+} from './oled-cls';
+import {
+	blockType as oled_drawl_blockID,
+	blockJsonDefinition as oled_drawl_blockJsonDefinition,
+} from './oled-drawl';
+import {
+	blockType as oled_ellipse_blockID,
+	blockJsonDefinition as oled_ellipse_blockJsonDefinition,
+} from './oled-ellipse';
+import {
+	blockType as oled_number_function_blockID,
+	blockJsonDefinition as oled_number_function_blockJsonDefinition,
+} from './oled-num';
+import {
+	blockType as oled_pixel_blockID,
+	blockJsonDefinition as oled_pixel_blockJsonDefinition,
+} from './oled-pixel';
+import {
+	blockType as oled_rect_blockID,
+	blockJsonDefinition as oled_rect_blockJsonDefinition,
+} from './oled-rect';
+import {
+	blockType as oled_setcursor_blockID,
+	blockJsonDefinition as oled_setcursor_blockJsonDefinition,
+} from './oled-setcursor';
+import {
+	blockType as oled_show_blockID,
+	blockJsonDefinition as oled_show_blockJsonDefinition,
+} from './oled-show';
+import {
+	blockType as oled_println_blockID,
+	blockJsonDefinition as oled_println_blockJsonDefinition,
+} from './oled-string';
+
+export const categoryBlocks = [
+	oled_println_blockJsonDefinition,
+	oled_cls_blockJsonDefinition,
+	oled_circ_blockJsonDefinition,
+	oled_ellipse_blockJsonDefinition,
+	oled_drawl_blockJsonDefinition,
+	oled_rect_blockJsonDefinition,
+	oled_number_function_blockJsonDefinition,
+	oled_setcursor_blockJsonDefinition,
+	oled_pixel_blockJsonDefinition,
+	oled_show_blockJsonDefinition,
+];
+
+export const blockIDs = [
+	oled_println_blockID,
+	oled_cls_blockID,
+	oled_circ_blockID,
+	oled_ellipse_blockID,
+	oled_drawl_blockID,
+	oled_rect_blockID,
+	oled_number_function_blockID,
+	oled_setcursor_blockID,
+	oled_pixel_blockID,
+	oled_show_blockID,
+];
+
+export const GADGET_NAME = PORT_NAMES.OLED_DISPLAY;
+
+export const GADGET_DATA = {
+	definitions: categoryBlocks,
+	ids: blockIDs,
+	name: GADGET_NAME,
+};

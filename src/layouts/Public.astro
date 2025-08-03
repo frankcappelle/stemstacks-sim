@@ -1,0 +1,13 @@
+---
+import { PublicNavbar } from "@/components/react/navbar/public";
+import Base from "@/layouts/Base.astro";
+
+const { title, description, ogImage } = Astro.props;
+---
+
+<Base title={title} description={description} ogImage={ogImage}>
+  <PublicNavbar client:load />
+  <main>
+    <slot />
+  </main>
+</Base>

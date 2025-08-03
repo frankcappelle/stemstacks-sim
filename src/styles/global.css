@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+	--background: hsl(212 45% 97%);
+	--foreground: hsl(222 80% 8%);
+	--card: hsl(214 48% 97%);
+	--card-foreground: hsl(222 80% 8%);
+	--popover: hsl(214 48% 97%);
+	--popover-foreground: hsl(222 80% 8%);
+	--primary: hsl(216 80% 35%);
+	--primary-foreground: hsl(210 40% 98%);
+	--secondary: hsl(214 45% 92%);
+	--secondary-foreground: hsl(216 80% 25%);
+	--muted: hsl(214 40% 93%);
+	--muted-foreground: hsl(215 30% 40%);
+	--accent: hsl(217 50% 88%);
+	--accent-foreground: hsl(216 80% 25%);
+	--destructive: hsl(0 84% 60%);
+	--destructive-foreground: hsl(210 40% 98%);
+	--border: hsl(214 45% 84%);
+	--input: hsl(214 45% 84%);
+	--ring: hsl(216 80% 35%);
+	--chart-1: hsl(204 75% 60%);
+	--chart-2: hsl(173 58% 39%);
+	--chart-3: hsl(197 37% 35%);
+	--chart-4: hsl(230 60% 65%);
+	--chart-5: hsl(180 65% 50%);
+	--radius: 0.6rem;
+
+	/* New Variables for New Classes - Light Mode */
+	--blocklyScrollbarHandle: 214 50% 65%;
+	--blocklyScrollbarBackground: 215 30% 85%;
+	--blocklyFlyoutBackground: 216 35% 75%;
+}
+
+.dark {
+	--background: hsl(222.2 84% 4.9%);
+	--foreground: hsl(210 40% 98%);
+	--card: hsl(222.2 84% 4.9%);
+	--card-foreground: hsl(210 40% 98%);
+	--popover: hsl(222.2 84% 4.9%);
+	--popover-foreground: hsl(210 40% 98%);
+	--primary: hsl(210 40% 98%);
+	--primary-foreground: hsl(222.2 47.4% 11.2%);
+	--secondary: hsl(217.2 32.6% 17.5%);
+	--secondary-foreground: hsl(210 40% 98%);
+	--muted: hsl(217.2 32.6% 17.5%);
+	--muted-foreground: hsl(215 20.2% 65.1%);
+	--accent: hsl(217.2 32.6% 17.5%);
+	--accent-foreground: hsl(210 40% 98%);
+	--destructive: hsl(0 62.8% 30.6%);
+	--destructive-foreground: hsl(210 40% 98%);
+	--border: hsl(217.2 32.6% 17.5%);
+	--input: hsl(217.2 32.6% 17.5%);
+	--ring: hsl(212.7 26.8% 83.9%);
+	--chart-1: hsl(220 70% 50%);
+	--chart-2: hsl(160 60% 45%);
+	--chart-3: hsl(30 80% 55%);
+	--chart-4: hsl(280 65% 60%);
+	--chart-5: hsl(340 75% 55%);
+
+	/* New Variables for New Classes - Dark Mode */
+	--blocklyScrollbarHandle: 220 30% 20%;
+	--blocklyScrollbarBackground: 220 30% 15%;
+	--blocklyFlyoutBackground: 218 33% 25%;
+}
+
+[data-theme="dark"] {
+	--background: hsl(222.2 84% 4.9%);
+	--foreground: hsl(210 40% 98%);
+	--card: hsl(222.2 84% 4.9%);
+	--card-foreground: hsl(210 40% 98%);
+	--popover: hsl(222.2 84% 4.9%);
+	--popover-foreground: hsl(210 40% 98%);
+	--primary: hsl(210 40% 98%);
+	--primary-foreground: hsl(222.2 47.4% 11.2%);
+	--secondary: hsl(217.2 32.6% 17.5%);
+	--secondary-foreground: hsl(210 40% 98%);
+	--muted: hsl(217.2 32.6% 17.5%);
+	--muted-foreground: hsl(215 20.2% 65.1%);
+	--accent: hsl(217.2 32.6% 17.5%);
+	--accent-foreground: hsl(210 40% 98%);
+	--destructive: hsl(0 62.8% 30.6%);
+	--destructive-foreground: hsl(210 40% 98%);
+	--border: hsl(217.2 32.6% 17.5%);
+	--input: hsl(217.2 32.6% 17.5%);
+	--ring: hsl(212.7 26.8% 83.9%);
+	--chart-1: hsl(220 70% 50%);
+	--chart-2: hsl(160 60% 45%);
+	--chart-3: hsl(30 80% 55%);
+	--chart-4: hsl(280 65% 60%);
+	--chart-5: hsl(340 75% 55%);
+
+	/* New Variables for New Classes - Dark Mode */
+	--blocklyScrollbarHandle: 220 30% 20%;
+	--blocklyScrollbarBackground: 220 30% 15%;
+	--blocklyFlyoutBackground: 218 33% 25%;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+}
+
+svg[display="none"] {
+	display: none;
+}
+
+.blocklyScrollbarHandle {
+	fill: hsl(var(--blocklyScrollbarHandle));
+}
+.blocklyScrollbarBackground {
+	fill: hsl(var(--blocklyScrollbarBackground));
+	opacity: 0.3;
+}
+.blocklyFlyoutBackground {
+	fill: hsl(var(--blocklyFlyoutBackground));
+}
+
+.blocklyMainBackground {
+	stroke-width: 1;
+	stroke: hsl(var(--secondary));
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+	width: 14px; /* Adjust scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+	background: hsl(var(--background)); /* Scrollbar track color */
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: hsl(var(--secondary)); /* Scrollbar thumb color */
+	border-radius: var(--radius); /* Scrollbar thumb border radius */
+	border: 3px solid hsl(var(--background)); /* Creates padding around the thumb */
+}
+
+/* Scrollbar styles for dark mode */
+.dark ::-webkit-scrollbar-track {
+	background: hsl(var(--dark-background)); /* Scrollbar track color for dark mode */
+}
+
+.dark ::-webkit-scrollbar-thumb {
+	background-color: hsl(var(--dark-primary)); /* Scrollbar thumb color for dark mode */
+}
+
+/* Modern code display scrollbar */
+.code-display-scrollbar::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+.code-display-scrollbar::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.code-display-scrollbar::-webkit-scrollbar-thumb {
+	background-color: rgba(155, 155, 155, 0.3);
+	border-radius: 20px;
+	border: none;
+	transition: background-color 0.3s ease;
+}
+
+.code-display-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(155, 155, 155, 0.5);
+}
+
+.dark .code-display-scrollbar::-webkit-scrollbar-thumb {
+	background-color: rgba(155, 155, 155, 0.2);
+}
+
+.dark .code-display-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: rgba(155, 155, 155, 0.4);
+}
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+.animate-gradient {
+	background-size: 200% 200%;
+	animation: gradient 8s ease infinite;
+}

@@ -1,0 +1,352 @@
+import { useEffect, useRef, useState } from 'react';
+
+import { loadImages } from '@/utils/imageLoader';
+
+import { drawUtils } from './commands';
+import {
+	CANVAS_HEIGHT,
+	CANVAS_WIDTH,
+	DIVIDER_HEIGHT,
+	PORT_AREA_HEIGHT,
+	PORT_LABEL_OFFSET,
+	PORT_POSITIONS,
+	PORT_SIZE,
+	THEME,
+} from './config';
+
+export const CanvasDisplay = ({
+	commands = [],
+	className = '',
+}: ForthCanvas.CanvasDisplayProps) => {
+	const bgCanvasRef = useRef<HTMLCanvasElement>(null);
+	const fgCanvasRef = useRef<HTMLCanvasElement>(null);
+	const [canvasImages, setCanvasImages] = useState<Record<string, { id: string; base64: string }>>(
+		{},
+	);
+	const [portsConfig, setPortsConfig] = useState<string[]>([
+		'blank',
+		'blank',
+		'blank',
+		'blank',
+		'blank',
+	]);
+	const [imagesLoaded, setImagesLoaded] = useState(false);
+	const [useImageFallback, setUseImageFallback] = useState(false);
+
+	// Load images when component mounts
+	useEffect(() => {
+		loadImages()
+			.then((images) => {
+				setCanvasImages(images as Record<string, { id: string; base64: string }>);
+				setImagesLoaded(true);
+
+				// Check if any images failed to load
+				const hasFailedImages = Object.values(images).some((img) => img === null);
+				setUseImageFallback(hasFailedImages);
+			})
+			.catch((error) => {
+				console.error('Failed to load images:', error);
+				setImagesLoaded(true); // Set to true so we render with fallbacks
+				setUseImageFallback(true);
+			});
+	}, []);
+
+	// Process commands to extract port configuration
+	useEffect(() => {
+		if (commands && commands.length > 0) {
+			// Find the configPorts command
+			const configPortsCommand = commands.find((cmd) => cmd.command === 'configPorts');
+			if (configPortsCommand && Array.isArray(configPortsCommand.args)) {
+				setPortsConfig(configPortsCommand.args as string[]);
+			}
+		}
+	}, [commands]);
+
+	// Function to execute canvas commands
+	const executeCommands = (
+		ctx: CanvasRenderingContext2D,
+		commandList: ForthCanvas.CanvasCommand[],
+	) => {
+		// Skip the configPorts command as we handle it separately
+		const drawingCommands = commandList.filter((cmd) => cmd.command !== 'configPorts');
+
+		if (drawingCommands.length === 0) return;
+
+		// Execute each command
+		drawingCommands.forEach((cmd) => {
+			if (typeof ctx[cmd.command as keyof CanvasRenderingContext2D] === 'function') {
+				try {
+					(ctx[cmd.command as keyof CanvasRenderingContext2D] as (...args: any[]) => void)(
+						...cmd.args,
+					);
+				} catch (error) {
+					console.warn(`Error executing command ${cmd.command}:`, error);
+				}
+			} else if (isCustomCommand(cmd.command)) {
+				executeCustomCommand(ctx, cmd);
+			} else if (isPropertyCommand(cmd.command)) {
+				executePropertyCommand(ctx, cmd);
+			} else {
+				console.warn(`Unknown canvas command: ${cmd.command}`);
+			}
+		});
+	};
+
+	// Handle actual canvas drawing
+	// biome-ignore lint/correctness/useExhaustiveDependencies(drawPorts): suppress dependency drawPorts
+	// biome-ignore lint/correctness/useExhaustiveDependencies(executeCommands): suppress dependency executeCommands
+	useEffect(() => {
+		if (!imagesLoaded) return;
+
+		const setupCanvas = (canvas: HTMLCanvasElement) => {
+			canvas.width = CANVAS_WIDTH;
+			canvas.height = CANVAS_HEIGHT;
+
+			// Enable text anti-aliasing for better readability
+			const ctx = canvas.getContext('2d', {
+				alpha: true,
+				desynchronized: false,
+			});
+			if (ctx) {
+				// @ts-ignore - Applying text rendering quality settings
+				ctx.textRendering = 'optimizeLegibility';
+				// @ts-ignore
+				ctx.fontKerning = 'normal';
+			}
+			return ctx;
+		};
+
+		// Initialize background canvas (device frame)
+		const bgCtx = bgCanvasRef.current && setupCanvas(bgCanvasRef.current);
+		if (bgCtx) {
+			// Create a gradient background for the frame
+			const frameGradient = bgCtx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
+			frameGradient.addColorStop(0, '#1F2937'); // gray-800
+			frameGradient.addColorStop(1, THEME.colors.background);
+
+			bgCtx.fillStyle = frameGradient;
+			bgCtx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+			// Draw device frame with slight inner shadow
+			bgCtx.strokeStyle = THEME.colors.frameStroke;
+			bgCtx.lineWidth = 4;
+			bgCtx.lineJoin = 'round';
+
+			// Add subtle shadow to the stroke
+			bgCtx.shadowColor = 'rgba(0,0,0,0.5)';
+			bgCtx.shadowBlur = 10;
+			bgCtx.shadowOffsetY = 2;
+
+			bgCtx.beginPath();
+			bgCtx.roundRect(10, 10, CANVAS_WIDTH - 20, CANVAS_HEIGHT - 20, 15);
+			bgCtx.stroke();
+
+			// Reset shadow for inner elements
+			bgCtx.shadowColor = 'transparent';
+			bgCtx.shadowBlur = 0;
+			bgCtx.shadowOffsetY = 0;
+
+			// Add device details - power indicator light
+			bgCtx.beginPath();
+			bgCtx.arc(CANVAS_WIDTH - 25, 25, 3, 0, Math.PI * 2);
+			bgCtx.fillStyle = '#10B981'; // emerald-500
+			bgCtx.fill();
+
+			// Add device details - subtle branding/logo
+			bgCtx.fillStyle = 'rgba(255,255,255,0.3)';
+			bgCtx.font = 'bold 9px Arial, sans-serif';
+			bgCtx.textAlign = 'right';
+			bgCtx.fillText('STEM·CONTROLLER', CANVAS_WIDTH - 20, CANVAS_HEIGHT - 15);
+		}
+
+		// Initialize foreground canvas (screen)
+		const fgCtx = fgCanvasRef.current && setupCanvas(fgCanvasRef.current);
+		if (fgCtx) {
+			// Clear canvas
+			fgCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+			// Draw port area with subtle gradient
+			const portAreaGradient = fgCtx.createLinearGradient(0, 0, 0, PORT_AREA_HEIGHT);
+			portAreaGradient.addColorStop(0, '#FFFFFF'); // white
+			portAreaGradient.addColorStop(1, THEME.colors.portArea);
+
+			fgCtx.fillStyle = portAreaGradient;
+			fgCtx.fillRect(0, 0, CANVAS_WIDTH, PORT_AREA_HEIGHT);
+
+			// Draw divider line with subtle shadow effect
+			fgCtx.fillStyle = THEME.colors.divider;
+			fgCtx.fillRect(0, PORT_AREA_HEIGHT, CANVAS_WIDTH, DIVIDER_HEIGHT);
+
+			// Add subtle shadow under the divider
+			fgCtx.fillStyle = 'rgba(0,0,0,0.1)';
+			fgCtx.fillRect(0, PORT_AREA_HEIGHT + DIVIDER_HEIGHT, CANVAS_WIDTH, 2);
+
+			// Fill main area with plain blue color instead of gradient
+			// Use #0000ff as requested, ignoring screenColor parameter
+			fgCtx.fillStyle = '#0000ff';
+			fgCtx.fillRect(
+				0,
+				PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
+				CANVAS_WIDTH,
+				CANVAS_HEIGHT - PORT_AREA_HEIGHT - DIVIDER_HEIGHT,
+			);
+
+			// Draw port images at the top area
+			drawPorts(fgCtx, portsConfig);
+
+			// Execute drawing commands (on the main area)
+			fgCtx.save();
+			// Translate context to main canvas area
+			fgCtx.translate(0, PORT_AREA_HEIGHT + DIVIDER_HEIGHT);
+			executeCommands(fgCtx, commands);
+			fgCtx.restore();
+		}
+	}, [commands, imagesLoaded, portsConfig]);
+
+	// Function to draw ports with fallbacks
+	const drawPorts = (ctx: CanvasRenderingContext2D, portConfig: string[]) => {
+		portConfig.forEach((portType, index) => {
+			const portNumber = index + 1;
+			const position = PORT_POSITIONS[portNumber as keyof typeof PORT_POSITIONS];
+
+			if (useImageFallback || !canvasImages[portType]) {
+				// Draw fallback port representation
+				drawUtils.drawFallbackPort(ctx, position.x, position.y);
+			} else {
+				// Draw port image from canvasImages instead of portImages
+				const image = canvasImages[portType];
+				if (image) {
+					const img = new Image();
+					img.src = image.base64;
+					ctx.drawImage(
+						img,
+						position.x - PORT_SIZE.width / 2,
+						position.y - PORT_SIZE.height / 2,
+						PORT_SIZE.width,
+						PORT_SIZE.height,
+					);
+				}
+			}
+
+			// Draw port label with background for better visibility
+			drawUtils.drawText(ctx, `PORT ${portNumber}`, position.x, position.y + PORT_LABEL_OFFSET, {
+				bgColor: 'rgba(255, 255, 255, 0.85)',
+				borderRadius: 3,
+				fontFamily: 'Arial, sans-serif',
+				fontSize: 11,
+				padding: 4,
+				textColor: THEME.text.primary,
+			});
+		});
+	};
+
+	// Check if a command is a custom command
+	const isCustomCommand = (command: string): boolean => {
+		const customCommands = [
+			'drawButton',
+			'drawSlider',
+			'drawLight',
+			'drawMotor',
+			'drawMeter',
+			'drawCanvasImage',
+		];
+		return customCommands.includes(command);
+	};
+
+	// Check if a command is a property-setting command
+	const isPropertyCommand = (command: string): boolean => {
+		const propertyCommands = [
+			'setFillStyle',
+			'setFont',
+			'setTextAlign',
+			'setTextBaseline',
+			'setLineWidth',
+			'setLineCap',
+			'setStrokeStyle',
+			'setShadowColor',
+			'setShadowBlur',
+			'setShadowOffsetX',
+			'setShadowOffsetY',
+		];
+		return propertyCommands.includes(command);
+	};
+
+	// Execute property-setting commands
+	const executePropertyCommand = (
+		ctx: CanvasRenderingContext2D,
+		cmd: ForthCanvas.CanvasCommand,
+	) => {
+		// Strip 'set' prefix and convert first character to lowercase to get the actual property name
+		const propertyName = cmd.command.substring(3, 4).toLowerCase() + cmd.command.substring(4);
+
+		try {
+			// Set the property value directly
+			(ctx as any)[propertyName] = cmd.args[0];
+		} catch (error) {
+			console.warn(`Error setting property ${propertyName}:`, error);
+		}
+	};
+
+	// Execute custom commands
+	const executeCustomCommand = (ctx: CanvasRenderingContext2D, cmd: ForthCanvas.CanvasCommand) => {
+		switch (cmd.command) {
+			case 'drawButton':
+				drawUtils.drawButton(ctx, ...(cmd.args as [number, number, number, boolean]));
+				break;
+			case 'drawSlider':
+				drawUtils.drawSlider(ctx, ...(cmd.args as [number, number, number, number, number]));
+				break;
+			case 'drawLight':
+				drawUtils.drawLight(ctx, ...(cmd.args as [number, number, number, number]));
+				break;
+			case 'drawMotor':
+				drawUtils.drawMotor(ctx, ...(cmd.args as [number, number, number, number]));
+				break;
+			case 'drawCanvasImage': {
+				const [imageId, imgX, imgY, imgWidth, imgHeight] = cmd.args as [
+					string,
+					number,
+					number,
+					number,
+					number,
+				];
+				const image = canvasImages[imageId];
+				if (image) {
+					drawUtils.drawImage(ctx, image, imgX, imgY, imgWidth, imgHeight);
+				} else {
+					console.warn(`Image ${imageId} not found`);
+				}
+				break;
+			}
+			default:
+				console.warn(`Unhandled custom command: ${cmd.command}`);
+		}
+	};
+
+	return (
+		<div
+			className={`relative w-[320px] h-[433px] shadow-lg rounded-xl overflow-hidden ${className}`}
+		>
+			<canvas
+				className="absolute inset-0 rounded-xl"
+				height={CANVAS_HEIGHT}
+				ref={bgCanvasRef}
+				style={{ zIndex: 0 }}
+				width={CANVAS_WIDTH}
+			/>
+			<canvas
+				className="absolute rounded-lg"
+				height={CANVAS_HEIGHT}
+				ref={fgCanvasRef}
+				style={{
+					height: '413px',
+					left: '10px',
+					top: '10px',
+					width: '300px',
+					zIndex: 1,
+				}}
+				width={CANVAS_WIDTH}
+			/>
+		</div>
+	);
+};
