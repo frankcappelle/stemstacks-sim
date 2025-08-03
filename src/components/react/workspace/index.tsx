@@ -11,8 +11,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { PublicNavbar } from '@/components/react/navbar/public';
-// import { SerialTerminal } from '@forth-workspace/SerialTerminal';
-// import { SerialToolbar } from '@forth-workspace/SerialToolbar';
 import { XtermTerminal, type XtermTerminalRef } from '@/components/react/xterm';
 
 // Import our custom hooks

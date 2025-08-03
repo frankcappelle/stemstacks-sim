@@ -23,18 +23,15 @@ import {
 	X,
 } from 'lucide-react';
 
-import { useStore } from '@nanostores/react';
-
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-
-import { $forthCode } from '@forth-state';
 
 // Type definitions
 type NullableDisposable = IDisposable | null;
 
 interface XtermTerminalProps {
+	code?: string;
 	showStatusText?: boolean;
 	showStatusIcon?: boolean;
 	activeTrigger?: boolean;
@@ -46,8 +43,7 @@ export interface XtermTerminalRef {
 }
 
 export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalProps>(
-	({ activeTrigger = true, onResize: _onResize }, ref) => {
-		const forthCode = useStore($forthCode);
+	({ code = '', activeTrigger = true, onResize }, ref) => {
 		const terminalRef = useRef<HTMLDivElement>(null);
 		const terminalInstanceRef = useRef<Terminal | null>(null);
 		const fitAddonRef = useRef<FitAddon | null>(null);
@@ -64,7 +60,6 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const [termDataListener, setTermDataListener] = useState<NullableDisposable>(null);
 		const [isSearchVisible, setIsSearchVisible] = useState(false);
 		const [searchQuery, setSearchQuery] = useState('');
-		const [_isSearching, _setIsSearching] = useState(false);
 		const searchInputRef = useRef<HTMLInputElement>(null);
 
 		// Expose fit function to parent component
@@ -100,10 +95,10 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 		// Call onResize prop when terminal needs to resize
 		useEffect(() => {
-			if (_onResize) {
-				_onResize();
+			if (onResize) {
+				onResize();
 			}
-		}, [_onResize]);
+		}, [onResize]);
 
 		// Handle copy to clipboard
 		const handleCopy = useCallback(() => {
@@ -198,12 +193,10 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 			const term = new Terminal({
 				allowProposedApi: true,
-				cols: 80,
-				convertEol: false,
+				convertEol: true,
 				cursorBlink: true,
 				fontFamily: 'monospace',
-				fontSize: 16,
-				rows: 30,
+				fontSize: 12,
 				scrollback: 5000,
 				theme: {
 					background: '#000000',
@@ -232,8 +225,9 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			term.open(terminalRef.current);
 
 			// Use setTimeout to ensure the container is properly sized
-			fitAddon.fit();
-			setTimeout(() => {}, 100);
+			setTimeout(() => {
+				fitAddon.fit();
+			}, 100);
 
 			term.focus();
 
@@ -299,13 +293,13 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		// Serial command functions
 		const startProgram = useCallback(() => {
 			if (isConnected) {
-				sendCommand(' main ');
+				sendCommand(' main');
 			}
 		}, [isConnected, sendCommand]);
 
 		const stopProgram = useCallback(() => {
 			if (isConnected) {
-				sendCommand(' ');
+				sendCommand(' forget marker\r : marker ;\r startup: main');
 			}
 		}, [isConnected, sendCommand]);
 
@@ -316,21 +310,21 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		}, [isConnected, sendCommand]);
 
 		const postToDevice = useCallback(
-			(_code: string) => {
+			(code: string) => {
 				if (isConnected) {
-					sendCommand(` forget marker\r : marker ;\r ${forthCode}\r startup: main`);
+					sendCommand(` forget marker\r : marker ;\r ${code}\r startup: main`);
 				}
 			},
-			[isConnected, sendCommand, forthCode],
+			[isConnected, sendCommand],
 		);
 
 		const sendToCube = useCallback(
-			(_code: string) => {
+			(code: string) => {
 				if (isConnected) {
-					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${forthCode}`);
+					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${code}`);
 				}
 			},
-			[isConnected, sendCommand, forthCode],
+			[isConnected, sendCommand],
 		);
 
 		// Read loop function
@@ -406,16 +400,12 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 				setIsConnected(true);
 
 				const textEncoder = new TextEncoderStream();
-				if (serialPort.writable) {
-					textEncoder.readable.pipeTo(serialPort.writable);
-				}
+				textEncoder.readable.pipeTo(serialPort.writable);
 				const newWriter = textEncoder.writable.getWriter();
 				setWriter(newWriter);
 
 				const textDecoder = new TextDecoderStream();
-				if (serialPort.readable) {
-					serialPort.readable.pipeTo(textDecoder.writable);
-				}
+				serialPort.readable.pipeTo(textDecoder.writable);
 				const newReader = textDecoder.readable.getReader();
 				setReader(newReader);
 
@@ -476,7 +466,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 										className={`p-2 rounded-md transition-all duration-200 flex items-center justify-center 
 									${isConnected ? 'bg-orange-200 hover:bg-orange-300 border border-orange-300 hover:scale-110 active:scale-95 dark:bg-orange-800/60 dark:hover:bg-orange-700/60 dark:border-orange-700 dark:hover:scale-110 dark:active:scale-95' : 'opacity-50 cursor-not-allowed bg-muted'}`}
 										disabled={!isConnected}
-										onClick={() => sendToCube(forthCode)}
+										onClick={() => sendToCube(code)}
 										type="button"
 									>
 										<SendHorizontal className="h-6 w-6 text-orange-700 dark:text-orange-400" />
@@ -552,7 +542,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 										className={`p-2 rounded-md transition-all duration-200 flex items-center justify-center 
 									${isConnected ? 'bg-yellow-200 hover:bg-yellow-300 border border-yellow-300 hover:scale-110 active:scale-95 dark:bg-yellow-800/60 dark:hover:bg-yellow-700/60 dark:border-yellow-700 dark:hover:scale-110 dark:active:scale-95' : 'opacity-50 cursor-not-allowed bg-muted'}`}
 										disabled={!isConnected}
-										onClick={() => postToDevice(forthCode)}
+										onClick={() => postToDevice(code)}
 										type="button"
 									>
 										<HardDriveDownload className="h-6 w-6 text-yellow-700 dark:text-yellow-400" />
