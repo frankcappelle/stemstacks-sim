@@ -2,23 +2,7 @@ import { Container } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
-import {
-	blockType as frameSetupBlockID,
-	blockJsonDefinition as frameSetupblockJsonDefinition,
-} from './frame-setup';
-import {
-	blockType as functionSetupBlockID,
-	blockJsonDefinition as functionSetupblockJsonDefinition,
-	blockType as newWordsFunctionSetupBlockID,
-	blockJsonDefinition as newWordsFunctionSetupblockJsonDefinition,
-} from './function-setup';
-
-// If want to define separately through defineBlocksJsonArray
-export const categoryBlocks = [
-	frameSetupblockJsonDefinition,
-	functionSetupblockJsonDefinition,
-	newWordsFunctionSetupblockJsonDefinition,
-];
+import { blockType as frameSetupBlockID } from './frame-setup';
 
 export const CONTEXT_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.SETUP.category,
@@ -26,15 +10,15 @@ export const CONTEXT_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	contents: [
 		{
 			kind: 'block',
-			type: frameSetupBlockID,
+			type: 'frame_setup',
 		},
 		{
 			kind: 'block',
-			type: functionSetupBlockID,
+			type: 'function_setup',
 		},
 		{
 			kind: 'block',
-			type: newWordsFunctionSetupBlockID,
+			type: 'new_words_function_setup',
 		},
 	],
 	icon: Container,
