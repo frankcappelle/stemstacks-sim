@@ -315,6 +315,7 @@ const handleBlockChange = (changeEvent: Events.BlockCreate | Events.BlockChange)
 
 	const portValues = getPortValues(block);
 	const nonBlankPorts = portValues.filter((port) => port !== BLANK_PORT_IMAGE.name);
+
 	// remove duplicates
 	const uniquePorts = [...new Set(nonBlankPorts)];
 
