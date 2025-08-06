@@ -400,12 +400,20 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 				setIsConnected(true);
 
 				const textEncoder = new TextEncoderStream();
-				textEncoder.readable.pipeTo(serialPort.writable);
+				if (serialPort.writable) {
+					textEncoder.readable.pipeTo(serialPort.writable);
+				} else {
+					console.error('Serial port writable is not available');
+				}
 				const newWriter = textEncoder.writable.getWriter();
 				setWriter(newWriter);
 
 				const textDecoder = new TextDecoderStream();
-				serialPort.readable.pipeTo(textDecoder.writable);
+				if (serialPort.readable) {
+					serialPort.readable.pipeTo(textDecoder.writable);
+				} else {
+					console.error('Serial port readable is not available');
+				}
 				const newReader = textDecoder.readable.getReader();
 				setReader(newReader);
 
