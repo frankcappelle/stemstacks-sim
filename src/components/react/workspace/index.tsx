@@ -394,7 +394,7 @@ export function ForthWorkspace() {
 											<div
 												className={`flex-1 min-h-0 h-full ${selectedBottomView !== 'terminal' ? 'hidden' : ''}`}
 											>
-												<XtermTerminal ref={terminalRef} />
+												<XtermTerminal code={forthCode} ref={terminalRef} />
 											</div>
 										</div>
 									</div>
