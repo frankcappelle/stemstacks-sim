@@ -85,7 +85,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const text_y_pos = block.getFieldValue('y_pos');
 	const colour_color = block.getFieldValue('color');
 
-	var code = ` z" ${text_label}" ${text_x_pos} ${text_y_pos} ${colour_color.replace('#', '$')}  buildPushButton ${`w_${text_value.replace(/ /g, '_')}`} \r`;
+	var code = ` z" ${text_label}" ${text_x_pos} ${text_y_pos} ${colour_color.replace('#', '$')}  s" buildPushButton  ${`w_${text_value.replace(/ /g, '_')}`}" evaluate `;
 	return code;
 };
 

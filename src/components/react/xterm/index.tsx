@@ -299,7 +299,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 		const stopProgram = useCallback(() => {
 			if (isConnected) {
-				sendCommand(' forget marker\r : marker ;\r startup: main');
+				sendCommand('');
 			}
 		}, [isConnected, sendCommand]);
 

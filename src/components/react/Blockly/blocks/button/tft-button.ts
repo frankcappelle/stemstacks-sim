@@ -60,7 +60,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const colour_button_color = block.getFieldValue('button_color');
 	const text_button_text = block.getFieldValue('value');
 
-	var code = `z" ${text_button_text}" ${number_x} ${number_y} ${colour_button_color.replace('#', '$')}  buildButton get_${text_button_text} \r`;
+	var code = `z" ${text_button_text}" ${number_x} ${number_y} ${colour_button_color.replace('#', '$')}  buildButton get_${text_button_text}  `;
 	return code;
 };
 

@@ -18,6 +18,7 @@ import {
 	LIGHT_LEVEL_PORT_IMAGE,
 	OLED_DISPLAY_PORT_IMAGE,
 	PUSH_BUTTON_PORT_IMAGE,
+	RADAR_PORT_IMAGE,
 	ROTARY_ENCODER_PORT_IMAGE,
 	SERVO_PORT_IMAGE,
 	SLIDE_SWITCH_PORT_IMAGE,
@@ -154,6 +155,15 @@ const PORT_OPTIONS = [
 			width: 60,
 		},
 		STEP_MOTOR_PORT_IMAGE.name,
+	],
+	[
+		{
+			alt: 'Radar',
+			height: 90,
+			src: RADAR_PORT_IMAGE.base64,
+			width: 60,
+		},
+		RADAR_PORT_IMAGE.name,
 	],
 ];
 
@@ -317,7 +327,7 @@ const handleBlockChange = (changeEvent: Events.BlockCreate | Events.BlockChange)
 	const nonBlankPorts = portValues.filter((port) => port !== BLANK_PORT_IMAGE.name);
 
 	// remove duplicates
-	const uniquePorts = [...new Set(nonBlankPorts)];
+	const uniquePorts = Array.from(new Set(nonBlankPorts));
 
 	const newContents = updateCurrentGadgetCategory(uniquePorts);
 	updateToolboxContents(functionWorkspace, DYNAMIC_CATEGORY_NAME, newContents);
@@ -339,7 +349,7 @@ export const updateGadgetsFromFrameWorkspace = (): void => {
 	const portValues = getPortValues(frameSetupBlock);
 	const nonBlankPorts = portValues.filter((port) => port !== BLANK_PORT_IMAGE.name);
 	// remove duplicates
-	const uniquePorts = [...new Set(nonBlankPorts)];
+	const uniquePorts = Array.from(new Set(nonBlankPorts));
 
 	const newContents = updateCurrentGadgetCategory(uniquePorts);
 	updateToolboxContents(functionWorkspace, DYNAMIC_CATEGORY_NAME, newContents);
