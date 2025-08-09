@@ -275,7 +275,7 @@ export const PORT_OPTIONS = [
 	],
 	[
 		{
-			alt: 'Servo',
+			alt: 'Radar',
 			height: 90,
 			src: RADAR_PORT_IMAGE.base64,
 			width: 60,
