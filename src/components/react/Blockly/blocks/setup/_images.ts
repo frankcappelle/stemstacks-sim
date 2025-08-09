@@ -51,7 +51,7 @@ export enum PORT_ID {
 	OLED_DISPLAY = 'oled-display',
 	SPEAKER = 'speaker',
 	STEP_MOTOR = 'step-motor',
-	RADAR = 'radar',
+	RADAR = 'radar-port',
 }
 
 export enum PORT_NAMES {
@@ -153,6 +153,7 @@ export const SPEAKER_PORT_IMAGE = {
 	id: PORT_ID.SPEAKER,
 	name: PORT_NAMES.SPEAKER,
 };
+
 export const STEP_MOTOR_PORT_IMAGE = {
 	base64: STEP_MOTOR_PORT,
 	id: PORT_ID.STEP_MOTOR,
