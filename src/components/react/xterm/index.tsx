@@ -322,8 +322,8 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			(code: string) => {
 				if (isConnected) {
 					if (terminalInstanceRef.current) {
-					terminalInstanceRef.current.write('\x1b[2J\x1b[3J\x1b[H');
-				}
+						terminalInstanceRef.current.write('\x1b[2J\x1b[3J\x1b[H');
+					}
 					sendCommand(` ${code}`);
 					//console.log(`Sent to Cube: ${code}`);
 				}
