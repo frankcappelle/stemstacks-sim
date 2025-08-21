@@ -49,7 +49,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const fitAddonRef = useRef<FitAddon | null>(null);
 		const searchAddonRef = useRef<SearchAddon | null>(null);
 		const commandHistoryRef = useRef<string[]>([]);
-		const commandHistoryIndexRef = useRef<number>(-1);
+		const commandHistoryIndexRef = useRef<number>(0);
 
 		// State variables
 		const [isConnected, setIsConnected] = useState(false);
@@ -278,7 +278,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const sendCommand = useCallback(
 			(command: string) => {
 				if (writer && isConnected) {
-					writer.write(`${command}\r`);
+					writer.write(`${command}`);
 					if (terminalInstanceRef.current) {
 						terminalInstanceRef.current.writeln(`> ${command}`);
 						// Add command to history
@@ -293,19 +293,19 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		// Serial command functions
 		const startProgram = useCallback(() => {
 			if (isConnected) {
-				sendCommand(' main');
+				sendCommand(' main\r');
 			}
 		}, [isConnected, sendCommand]);
 
 		const stopProgram = useCallback(() => {
 			if (isConnected) {
-				sendCommand('');
+				sendCommand('\r');
 			}
 		}, [isConnected, sendCommand]);
 
 		const clearScreen = useCallback(() => {
 			if (isConnected) {
-				sendCommand('bye');
+				sendCommand('bye\r');
 			}
 		}, [isConnected, sendCommand]);
 
@@ -321,7 +321,11 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const sendToCube = useCallback(
 			(code: string) => {
 				if (isConnected) {
-					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${code}`);
+					if (terminalInstanceRef.current) {
+					terminalInstanceRef.current.write('\x1b[2J\x1b[3J\x1b[H');
+				}
+					sendCommand(` ${code}`);
+					//console.log(`Sent to Cube: ${code}`);
 				}
 			},
 			[isConnected, sendCommand],

@@ -29,6 +29,6 @@ export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	],
 	icon: Gauge,
 	kind: 'category',
-	name: 'Meters',
+	name: 'Display Widgets',
 	visible: true,
 };

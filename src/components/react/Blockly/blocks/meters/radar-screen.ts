@@ -8,7 +8,7 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 import { RADAR_SCREEN_IMAGE } from './_images';
 
 // Define meter block ID
-export const blockType = 'radar_screen_function';
+export const blockType = 'radar_screen';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -68,7 +68,7 @@ export const blockJsonDefinition = {
 	message0: 'Radar Screen %1 %2 %3 Name:%4 Size:%5  %6 Position X:%7  Y:%8   ',
 	nextStatement: true,
 	previousStatement: true,
-	tooltip: 'Add an radar screen display with customizable properties',
+	tooltip: 'Add a radar screen display with customizable properties',
 	type: blockType,
 };
 
@@ -80,7 +80,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const meterSize = parseFloat(block.getFieldValue('meter_size'));
 	const posX = parseFloat(block.getFieldValue('pos_x'));
 	const posY = parseFloat(block.getFieldValue('pos_y'));
-	const code = `${posX} ${posY}  ${meterSize}e s" buildRadarScreen ${meterName}" evaluate \r`;
+	const code = `${posX} ${posY} ${meterSize} s" buildRadarScreen ${meterName}" evaluate `;
 	return code;
 };
 
