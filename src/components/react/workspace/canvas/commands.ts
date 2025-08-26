@@ -237,14 +237,6 @@ export const drawUtils = {
 		ctx.fillStyle = '#1F2937'; // gray-800
 		ctx.fill();
 	},
-drawString: (ctx: CanvasRenderingContext2D )=> {
-	
-	ctx.fillStyle = "blue"; // Set fill color
-	ctx.fillText("Hello, Canvas!", 10, 50); // Draw filled text at (10, 50)
-	ctx.strokeStyle = "red"; // Set stroke color
-	ctx.lineWidth = 2; // Set stroke width
-	ctx.strokeText("Hello, Canvas!", 10, 80); // Draw stroked text at (10, 80)
-},
 	// Draw text with background for better visibility
 	drawSlider: (
 		ctx: CanvasRenderingContext2D,
@@ -301,6 +293,13 @@ drawString: (ctx: CanvasRenderingContext2D )=> {
 		ctx.strokeStyle = '#991B1B'; // red-800
 		ctx.lineWidth = 1.5;
 		ctx.stroke();
+	},
+	drawString: (ctx: CanvasRenderingContext2D) => {
+		ctx.fillStyle = 'blue'; // Set fill color
+		ctx.fillText('Hello, Canvas!', 10, 50); // Draw filled text at (10, 50)
+		ctx.strokeStyle = 'red'; // Set stroke color
+		ctx.lineWidth = 2; // Set stroke width
+		ctx.strokeText('Hello, Canvas!', 10, 80); // Draw stroked text at (10, 80)
 	},
 
 	// Draw an image

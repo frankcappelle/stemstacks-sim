@@ -38,13 +38,11 @@ export const blockJsonDefinition = {
 			type: 'field_number',
 			value: 0,
 		},
-
 	],
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0:
-		'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
+	message0: 'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
 
 	nextStatement: true,
 	previousStatement: true,
@@ -70,10 +68,10 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const ssLabel: string = block.getFieldValue('HS_LABEL');
 	const posX = parseFloat(block.getFieldValue('xpos'));
 	const posY = parseFloat(block.getFieldValue('ypos'));
-	
+
 	let code = '';
 
-    	// Begin path for white background
+	// Begin path for white background
 	code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
@@ -92,15 +90,15 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
-		// Set fill style for white background
+	// Set fill style for white background
 	code += '{"command":"setFillStyle","args":["#b8b5b5"]}';
 	code += ',';
-	
+
 	// Draw white rounded rectangle background
 	code += `{"command":"roundRect","args":[${posX},${posY},15,30,3]}`;
 	code += ',';
-	
-	code += `{"command":"roundRect","args":[${posX},${posY+14},110,3,0]}`;
+
+	code += `{"command":"roundRect","args":[${posX},${posY + 14},110,3,0]}`;
 	code += ',';
 
 	// Fill the background
@@ -119,10 +117,9 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw filled text
-	code += `{"command":"fillText","args":["${ssLabel}",${posX+ 50},${posY+ 45}]}`;
+	code += `{"command":"fillText","args":["${ssLabel}",${posX + 50},${posY + 45}]}`;
 
 	return code;
-
 };
 
 // Define the block

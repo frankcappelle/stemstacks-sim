@@ -38,13 +38,11 @@ export const blockJsonDefinition = {
 			type: 'field_number',
 			value: 0,
 		},
-
 	],
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0:
-		'Slide Switch Name:  %1 Slide Switch Label:  %2 %3 Xpos: %4 Ypos: %5 ',
+	message0: 'Slide Switch Name:  %1 Slide Switch Label:  %2 %3 Xpos: %4 Ypos: %5 ',
 
 	nextStatement: true,
 	previousStatement: true,
@@ -68,11 +66,11 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const ssLabel: string = block.getFieldValue('SS_LABEL');
-    const buttonColor = block.getFieldValue('button_color');
+	const buttonColor = block.getFieldValue('button_color');
 	const sliderColor = block.getFieldValue('slider_color');
 	const posX = parseFloat(block.getFieldValue('xpos'));
 	const posY = parseFloat(block.getFieldValue('ypos'));
-let code = '';
+	let code = '';
 
 	// Begin path for white background
 	code += '{"command":"beginPath","args":[]}';
@@ -86,19 +84,19 @@ let code = '';
 	code += `{"command":"roundRect","args":[${posX},${posY},50,18,9]}`;
 	code += ',';
 
-    code += '{"command":"fill","args":[]}';
+	code += '{"command":"fill","args":[]}';
 	code += ',';
-    
-    code += '{"command":"beginPath","args":[]}';
-	code += ',';
-    code += `{"command":"font", args":["30px Arial"]}`; // Sets font to 30px Arial
-    code += ',';
-    code += `{"command":"fillStyle", args":["white"]}`; 
-    code += ',';
-    code += `{"command":"fillText","args":["${ssLabel},  ${posX+ 50}, ${posY + 50}]}`;
-    code += ',';
 
-    code += '{"command":"beginPath","args":[]}';
+	code += '{"command":"beginPath","args":[]}';
+	code += ',';
+	code += `{"command":"font", args":["30px Arial"]}`; // Sets font to 30px Arial
+	code += ',';
+	code += `{"command":"fillStyle", args":["white"]}`;
+	code += ',';
+	code += `{"command":"fillText","args":["${ssLabel},  ${posX + 50}, ${posY + 50}]}`;
+	code += ',';
+
+	code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
 	// Set fill style for white background
@@ -106,15 +104,13 @@ let code = '';
 	code += ',';
 
 	// Draw white rounded rectangle background
-	code += `{"command":"roundRect","args":[${posX+1},${posY+1},17,17,8]}`;
+	code += `{"command":"roundRect","args":[${posX + 1},${posY + 1},17,17,8]}`;
 	code += ',';
-	
-    code += '{"command":"fill","args":[]}';
+
+	code += '{"command":"fill","args":[]}';
 	code += ',';
-	
 
 	return code;
-
 };
 
 // Define the block

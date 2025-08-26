@@ -7,6 +7,10 @@ import {
 	blockJsonDefinition as analogMeterblockJsonDefinition,
 } from './analog-meter';
 import {
+	blockType as horizontalSlideBlockID,
+	blockJsonDefinition as horizontalSlideblockJsonDefinition,
+} from './horizontal-slide';
+import {
 	blockType as radarScreenBlockID,
 	blockJsonDefinition as radarScreenblockJsonDefinition,
 } from './radar-screen';
@@ -18,10 +22,6 @@ import {
 	blockType as verticleSlideBlockID,
 	blockJsonDefinition as verticleSlideblockJsonDefinition,
 } from './verticle-slide';
-import {
-	blockType as horizontalSlideBlockID,
-	blockJsonDefinition as horizontalSlideblockJsonDefinition,
-} from './horizontal-slide';
 
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [

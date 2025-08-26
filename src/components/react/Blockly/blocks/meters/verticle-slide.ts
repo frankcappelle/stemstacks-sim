@@ -42,8 +42,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0:
-		'Verticle Slider Name:  %1 Verticle Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
+	message0: 'Verticle Slider Name:  %1 Verticle Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
 
 	nextStatement: true,
 	previousStatement: true,
@@ -92,15 +91,15 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
-		// Set fill style for white background
+	// Set fill style for white background
 	code += '{"command":"setFillStyle","args":["#b8b5b5"]}';
 	code += ',';
-	
+
 	// Draw white rounded rectangle background
-	code += `{"command":"roundRect","args":[${posX},${posY+ 100},30,15,3]}`;
+	code += `{"command":"roundRect","args":[${posX},${posY + 100},30,15,3]}`;
 	code += ',';
-	
-	code += `{"command":"roundRect","args":[${posX+ 14},${posY},3,110,0]}`;
+
+	code += `{"command":"roundRect","args":[${posX + 14},${posY},3,110,0]}`;
 	code += ',';
 
 	// Fill the background
@@ -119,10 +118,9 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw filled text
-	code += `{"command":"fillText","args":["${vsLabel}",${posX+ 15},${posY+ 130}]}`;
+	code += `{"command":"fillText","args":["${vsLabel}",${posX + 15},${posY + 130}]}`;
 
 	return code;
-
 };
 
 // Define the block
