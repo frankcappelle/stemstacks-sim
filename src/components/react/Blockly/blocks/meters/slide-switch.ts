@@ -77,7 +77,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Set fill style for white background
-	code += '{"command":"setFillStyle","args":["#504f4fff"]}';
+	code += '{"command":"setFillStyle","args":["#526164ff"]}';
 	code += ',';
 
 	// Draw white rounded rectangle background
@@ -87,29 +87,34 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"fill","args":[]}';
 	code += ',';
 
-	code += '{"command":"beginPath","args":[]}';
-	code += ',';
-	code += `{"command":"font", args":["30px Arial"]}`; // Sets font to 30px Arial
-	code += ',';
-	code += `{"command":"fillStyle", args":["white"]}`;
-	code += ',';
-	code += `{"command":"fillText","args":["${ssLabel},  ${posX + 50}, ${posY + 50}]}`;
-	code += ',';
-
-	code += '{"command":"beginPath","args":[]}';
+    code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
 	// Set fill style for white background
-	code += '{"command":"setFillStyle","args":["#b8b5b5ff"]}';
+	code += '{"command":"setFillStyle","args":["#b8b5b5"]}';
 	code += ',';
 
 	// Draw white rounded rectangle background
-	code += `{"command":"roundRect","args":[${posX + 1},${posY + 1},17,17,8]}`;
+	code += `{"command":"roundRect","args":[${posX},${posY},18,18,9]}`;
 	code += ',';
 
 	code += '{"command":"fill","args":[]}';
 	code += ',';
 
+    code += `{"command":"setFillStyle","args":["white"]}`;
+	code += ',';
+
+	// Set font
+	code += `{"command":"setFont","args":[ "12px Arial"]}`;
+	code += ',';
+
+	// Center text horizontally
+	code += `{"command":"setTextAlign","args":["center"]}`;
+	code += ',';
+
+	// Draw filled text
+	code += `{"command":"fillText","args":["${ssLabel}",${posX +25},${posY + 31}]}`;
+	
 	return code;
 };
 
