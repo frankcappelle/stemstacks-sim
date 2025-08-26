@@ -10,9 +10,27 @@ import {
 	blockType as radarScreenBlockID,
 	blockJsonDefinition as radarScreenblockJsonDefinition,
 } from './radar-screen';
+import {
+	blockType as slideswitchBlockID,
+	blockJsonDefinition as slideswitchblockJsonDefinition,
+} from './slide-switch';
+import {
+	blockType as verticleSlideBlockID,
+	blockJsonDefinition as verticleSlideblockJsonDefinition,
+} from './verticle-slide';
+import {
+	blockType as horizontalSlideBlockID,
+	blockJsonDefinition as horizontalSlideblockJsonDefinition,
+} from './horizontal-slide';
 
 // If want to define separately through defineBlocksJsonArray
-export const categoryBlocks = [analogMeterblockJsonDefinition, radarScreenblockJsonDefinition];
+export const categoryBlocks = [
+	analogMeterblockJsonDefinition,
+	radarScreenblockJsonDefinition,
+	slideswitchblockJsonDefinition,
+	verticleSlideblockJsonDefinition,
+	horizontalSlideblockJsonDefinition,
+];
 
 export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.METER.category,
@@ -25,6 +43,18 @@ export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: radarScreenBlockID,
+		},
+		{
+			kind: 'block',
+			type: slideswitchBlockID,
+		},
+		{
+			kind: 'block',
+			type: verticleSlideBlockID,
+		},
+		{
+			kind: 'block',
+			type: horizontalSlideBlockID,
 		},
 	],
 	icon: Gauge,
