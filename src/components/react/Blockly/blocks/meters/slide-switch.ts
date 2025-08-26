@@ -87,7 +87,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"fill","args":[]}';
 	code += ',';
 
-    code += '{"command":"beginPath","args":[]}';
+	code += '{"command":"beginPath","args":[]}';
 	code += ',';
 
 	// Set fill style for white background
@@ -101,7 +101,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"fill","args":[]}';
 	code += ',';
 
-    code += `{"command":"setFillStyle","args":["white"]}`;
+	code += `{"command":"setFillStyle","args":["white"]}`;
 	code += ',';
 
 	// Set font
@@ -113,8 +113,8 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw filled text
-	code += `{"command":"fillText","args":["${ssLabel}",${posX +25},${posY + 31}]}`;
-	
+	code += `{"command":"fillText","args":["${ssLabel}",${posX + 25},${posY + 31}]}`;
+
 	return code;
 };
 
