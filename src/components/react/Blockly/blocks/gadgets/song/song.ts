@@ -39,7 +39,7 @@ export const blockJsonDefinition = {
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
+forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
 	const songName = block.getFieldValue('new_song_name').replace(/ /g, '_');
 	const songnotes = generator.statementToCode(block, 'notes');
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
