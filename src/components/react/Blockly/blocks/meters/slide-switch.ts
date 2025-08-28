@@ -59,7 +59,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const posX = block.getFieldValue('xpos');
 	const posY = block.getFieldValue('ypos');
 
-	const code = `0 z" ${ssLabel}" ${posX} ${posY} s" buildSlideSwitch ${ssName}" evaluate \r`;
+	const code = `0  z" ${ssLabel}" ${posX} ${posY} s" buildSlideSwitch ${ssName}" evaluate \r`;
 	return code;
 };
 
