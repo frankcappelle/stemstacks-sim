@@ -5,6 +5,7 @@ export {
 	DYNAMIC_ACTIONS,
 	handleDynamicDependencies,
 	PUSH_BUTTON_TYPE,
+	RADAR_SCREEN_TYPE,
 	TFT_BUTTON_TYPE,
 	TOGGLE_BUTTON_TYPE,
 } from './dynamic-values';

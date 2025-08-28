@@ -92,12 +92,19 @@ import { blockType as PUSH_BUTTON_TYPE } from '@forth-blockly/blocks/button/push
 import { blockType as TFT_BUTTON_TYPE } from '@forth-blockly/blocks/button/tft-button';
 import { blockType as TOGGLE_BUTTON_TYPE } from '@forth-blockly/blocks/button/toggle-button';
 import { blockType as ANALOG_METER_TYPE } from '@forth-blockly/blocks/meters/analog-meter';
+import { blockType as RADAR_SCREEN_TYPE } from '@forth-blockly/blocks/meters/radar-screen';
 
 import { PortUtils } from '@forth-blockly/utils';
 
 import { $frameWorkspaceRef, $functionWorkspaceRef } from '@forth-state';
 
-export { PUSH_BUTTON_TYPE, TFT_BUTTON_TYPE, TOGGLE_BUTTON_TYPE, ANALOG_METER_TYPE };
+export {
+	PUSH_BUTTON_TYPE,
+	TFT_BUTTON_TYPE,
+	TOGGLE_BUTTON_TYPE,
+	ANALOG_METER_TYPE,
+	RADAR_SCREEN_TYPE,
+};
 
 export enum DYNAMIC_ACTIONS {
 	FRAME_SETUP = 'FRAME_SETUP',

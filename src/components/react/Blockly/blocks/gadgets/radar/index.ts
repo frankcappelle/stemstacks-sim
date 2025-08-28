@@ -1,14 +1,13 @@
 import { PORT_NAMES } from '@forth-blockly/blocks/setup/_images';
 
 import {
-	blockType as push_button_blockID,
-	blockJsonDefinition as radar_blockJsonDefinition,
-} from './radar';
+	blockType as get_radar_blockID,
+	blockJsonDefinition as get_radar_blockJsonDefinition,
+} from './get-radar';
 
-export const categoryBlocks = [radar_blockJsonDefinition];
+export const categoryBlocks = [get_radar_blockJsonDefinition];
 
-export const blockIDs = [push_button_blockID];
-
+export const blockIDs = [get_radar_blockID];
 export const GADGET_NAME = PORT_NAMES.RADAR;
 
 export const GADGET_DATA = {

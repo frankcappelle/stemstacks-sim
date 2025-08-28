@@ -9,6 +9,7 @@ import { GADGET_DATA as LED_BANK_GADGET_DATA } from './led-array';
 import { GADGET_DATA as LIGHT_LEVEL_GADGET_DATA } from './light-sensor';
 import { GADGET_DATA as OLED_DISPLAY_GADGET_DATA } from './oled-display';
 import { GADGET_DATA as PUSH_BUTTON_GADGET_DATA } from './push-button';
+import { GADGET_DATA as RADAR_GADGET_DATA } from './radar';
 import { GADGET_DATA as SERVO_GADGET_DATA } from './rc-servo';
 import { GADGET_DATA as ROTARY_ENCODER_GADGET_DATA } from './rotary-encoder';
 import { GADGET_DATA as SLIDE_SWITCH_GADGET_DATA } from './slide-switch';
@@ -39,6 +40,7 @@ export const GADGET_REGISTRY: Record<string, GadgetData> = {
 	[OLED_DISPLAY_GADGET_DATA.name]: OLED_DISPLAY_GADGET_DATA,
 	[SPEAKER_GADGET_DATA.name]: SPEAKER_GADGET_DATA,
 	[STEP_MOTOR_GADGET_DATA.name]: STEP_MOTOR_GADGET_DATA,
+	[RADAR_GADGET_DATA.name]: RADAR_GADGET_DATA,
 	// Add new gadgets here
 };
 

@@ -302,6 +302,12 @@ export const CanvasDisplay = ({
 			case 'drawMotor':
 				drawUtils.drawMotor(ctx, ...(cmd.args as [number, number, number, number]));
 				break;
+			case 'drawText':
+				drawUtils.drawText(ctx, ...(cmd.args as [string, number, number]));
+				break;
+			case 'drawString':
+				drawUtils.drawString(ctx, ...(cmd.args as []));
+				break;
 			case 'drawCanvasImage': {
 				const [imageId, imgX, imgY, imgWidth, imgHeight] = cmd.args as [
 					string,

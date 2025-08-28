@@ -237,7 +237,6 @@ export const drawUtils = {
 		ctx.fillStyle = '#1F2937'; // gray-800
 		ctx.fill();
 	},
-
 	// Draw text with background for better visibility
 	drawSlider: (
 		ctx: CanvasRenderingContext2D,
@@ -251,7 +250,7 @@ export const drawUtils = {
 		ctx.beginPath();
 		const radius = height / 2;
 		ctx.roundRect(x, y, width, height, radius);
-		ctx.fillStyle = THEME.colors.sliderTrack;
+		ctx.fillStyle = '#44FF55';
 		ctx.fill();
 
 		// Fill in the active part of the slider
@@ -275,7 +274,7 @@ export const drawUtils = {
 		ctx.shadowOffsetY = 2;
 
 		ctx.beginPath();
-		ctx.arc(handlePos, y + height / 2, height * 0.8, 0, Math.PI * 2);
+		ctx.arc(handlePos + 10, y + height / 2, height * 0.5, 0, Math.PI * 2);
 		const handleGradient = ctx.createRadialGradient(
 			handlePos,
 			y + height / 2 - 3,
@@ -285,7 +284,7 @@ export const drawUtils = {
 			height * 0.8,
 		);
 		handleGradient.addColorStop(0, '#FFFFFF');
-		handleGradient.addColorStop(1, THEME.colors.sliderHandle);
+		handleGradient.addColorStop(1, '#0000FF');
 		ctx.fillStyle = handleGradient;
 		ctx.fill();
 
@@ -294,6 +293,13 @@ export const drawUtils = {
 		ctx.strokeStyle = '#991B1B'; // red-800
 		ctx.lineWidth = 1.5;
 		ctx.stroke();
+	},
+	drawString: (ctx: CanvasRenderingContext2D) => {
+		ctx.fillStyle = 'blue'; // Set fill color
+		ctx.fillText('Hello, Canvas!', 10, 50); // Draw filled text at (10, 50)
+		ctx.strokeStyle = 'red'; // Set stroke color
+		ctx.lineWidth = 2; // Set stroke width
+		ctx.strokeText('Hello, Canvas!', 10, 80); // Draw stroked text at (10, 80)
 	},
 
 	// Draw an image
