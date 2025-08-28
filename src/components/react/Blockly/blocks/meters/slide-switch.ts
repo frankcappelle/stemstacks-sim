@@ -66,8 +66,6 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const ssLabel: string = block.getFieldValue('SS_LABEL');
-	const buttonColor = block.getFieldValue('button_color');
-	const sliderColor = block.getFieldValue('slider_color');
 	const posX = parseFloat(block.getFieldValue('xpos'));
 	const posY = parseFloat(block.getFieldValue('ypos'));
 	let code = '';
