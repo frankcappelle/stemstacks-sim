@@ -7,10 +7,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface CodeDisplayProps {
 	code: string;
-	title: string;
 }
 
-export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
+export const CodeDisplay = ({ code }: CodeDisplayProps) => {
 	const [isCopied, setIsCopied] = useState(false);
 
 	const handleCopy = async () => {

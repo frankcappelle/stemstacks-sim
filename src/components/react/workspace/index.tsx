@@ -367,12 +367,7 @@ export function ForthWorkspace() {
 							{/* Flexible Terminal/Code Section */}
 							<div className="flex-1 min-h-0 p-1">
 								<ContentViewer
-									codeContent={
-										<CodeDisplay
-											code={forthCode}
-											title={`${selectedValue === 'frame' ? 'Frame' : 'Function'} Forth Code`}
-										/>
-									}
+									codeContent={<CodeDisplay code={forthCode} />}
 									onValueChange={setSelectedBottomView}
 									selectedValue={selectedBottomView}
 									terminalContent={<XtermTerminal code={forthCode} ref={terminalRef} />}

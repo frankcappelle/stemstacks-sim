@@ -212,50 +212,71 @@ export const CanvasDisplay = ({
 		portConfig: Array<string>,
 		showGadget: boolean,
 	) => {
-		var previewDistance = 0;
-
 		portConfig.forEach((portType, index) => {
 			const portNumber = index + 1;
 			const position = PORT_POSITIONS[portNumber as keyof typeof PORT_POSITIONS];
 
-			if (showGadget) {
-				previewDistance = 64;
-			}
+			// Set preview distance for gadget display
+			const previewDistance = showGadget ? 64 : 0;
 
-			if (useImageFallback || !canvasImages[portType]) {
-				// Draw fallback port representation
-				drawUtils.drawFallbackPort(ctx, position.x, position.y);
-			} else {
-				// Draw port image from canvasImages instead of portImages
+			// Helper function to draw a port at specified position
+			const drawPortAt = (x: number, y: number) => {
+				if (useImageFallback || !canvasImages[portType]) {
+					// Use fallback when image is not available
+					drawUtils.drawFallbackPort(ctx, x, y);
+					return;
+				}
+
 				const image = canvasImages[portType];
-				if (image) {
-					const img = new Image();
-					img.src = image.base64;
+				if (!image) return;
+
+				const img = new Image();
+				img.src = image.base64;
+
+				// Draw image with appropriate cropping based on port type
+				if (portType !== '' && y > position.y) {
+					// For non-empty port types in preview (gadget) mode
+					// Crop the top portion of the image
 					ctx.drawImage(
 						img,
-						position.x - PORT_SIZE.width / 2,
-						position.y - PORT_SIZE.height / 2 + previewDistance,
+						0,
+						30, // Source x, y - start 30px from the top
+						60,
+						60, // Source dimensions - use 60x60 portion
+						x - PORT_SIZE.width / 2,
+						y - PORT_SIZE.height / 2,
+						PORT_SIZE.width,
+						PORT_SIZE.height,
+					);
+				} else {
+					// Standard drawing for main port or empty port type
+					ctx.drawImage(
+						img,
+						x - PORT_SIZE.width / 2,
+						y - PORT_SIZE.height / 2,
 						PORT_SIZE.width,
 						PORT_SIZE.height,
 					);
 				}
+			};
+
+			// Draw main port
+			drawPortAt(position.x, position.y);
+
+			// Draw preview port if gadget is shown
+			if (showGadget) {
+				drawPortAt(position.x, position.y + previewDistance);
 			}
 
 			// Draw port label with background for better visibility
-			drawUtils.drawText(
-				ctx,
-				`PORT ${portNumber}`,
-				position.x,
-				position.y + PORT_LABEL_OFFSET + previewDistance,
-				{
-					bgColor: 'rgba(255, 255, 255, 0.85)',
-					borderRadius: 3,
-					fontFamily: 'Arial, sans-serif',
-					fontSize: 11,
-					padding: 4,
-					textColor: THEME.text.primary,
-				},
-			);
+			drawUtils.drawText(ctx, `PORT ${portNumber}`, position.x, position.y + PORT_LABEL_OFFSET, {
+				bgColor: 'rgba(255, 255, 255, 0.85)',
+				borderRadius: 3,
+				fontFamily: 'Arial, sans-serif',
+				fontSize: 11,
+				padding: 4,
+				textColor: THEME.text.primary,
+			});
 		});
 	};
 
