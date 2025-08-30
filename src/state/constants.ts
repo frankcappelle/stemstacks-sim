@@ -9,6 +9,7 @@ export const defaultFrameWorkspaceJson = {
 					port_3: 'BLANK',
 					port_4: 'BLANK',
 					port_5: 'BLANK',
+					preview: 'FALSE',
 				},
 				id: 'uMKqh`jr)@iw6C9VLU}{',
 				type: 'frame_setup',

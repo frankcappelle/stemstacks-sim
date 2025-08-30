@@ -277,6 +277,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 };
 
 canvasGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
+	const preview = block.getFieldValue('preview') === 'TRUE' ? 'true' : 'false';
 	const dropdown_port_1 = block.getFieldValue('port_1');
 	const dropdown_port_2 = block.getFieldValue('port_2');
 	const dropdown_port_3 = block.getFieldValue('port_3');
@@ -285,7 +286,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =
 
 	const statement_setup_blocks = generator.statementToCode(block, 'setup_blocks');
 	// No whitespace or newlines to ensure valid JSON
-	const code = `{"command":"configPorts","args":["${dropdown_port_1}","${dropdown_port_2}","${dropdown_port_3}","${dropdown_port_4}","${dropdown_port_5}"]}${statement_setup_blocks ? `,${statement_setup_blocks}` : ''}`;
+	const code = `{"command":"configPorts","args":["${preview}","${dropdown_port_1}","${dropdown_port_2}","${dropdown_port_3}","${dropdown_port_4}","${dropdown_port_5}"]}${statement_setup_blocks ? `,${statement_setup_blocks}` : ''}`;
 
 	return code;
 };

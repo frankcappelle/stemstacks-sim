@@ -23,7 +23,8 @@ export const CanvasDisplay = ({
 	const [canvasImages, setCanvasImages] = useState<Record<string, { id: string; base64: string }>>(
 		{},
 	);
-	const [portsConfig, setPortsConfig] = useState<string[]>([
+	const [portsConfig, setPortsConfig] = useState<Array<string | boolean>>([
+		false,
 		'blank',
 		'blank',
 		'blank',
@@ -167,8 +168,8 @@ export const CanvasDisplay = ({
 
 			// Draw port area with subtle gradient
 			const portAreaGradient = fgCtx.createLinearGradient(0, 0, 0, PORT_AREA_HEIGHT);
-			portAreaGradient.addColorStop(0, '#FFFFFF'); // white
-			portAreaGradient.addColorStop(1, THEME.colors.portArea);
+			portAreaGradient.addColorStop(0, THEME.colors.background); // white
+			portAreaGradient.addColorStop(1, THEME.colors.background);
 
 			fgCtx.fillStyle = portAreaGradient;
 			fgCtx.fillRect(0, 0, CANVAS_WIDTH, PORT_AREA_HEIGHT);
@@ -183,7 +184,7 @@ export const CanvasDisplay = ({
 
 			// Fill main area with plain blue color instead of gradient
 			// Use #0000ff as requested, ignoring screenColor parameter
-			fgCtx.fillStyle = '#0000ff';
+			fgCtx.fillStyle = THEME.colors.screen;
 			fgCtx.fillRect(
 				0,
 				PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
@@ -192,7 +193,9 @@ export const CanvasDisplay = ({
 			);
 
 			// Draw port images at the top area
-			drawPorts(fgCtx, portsConfig);
+			const showGadget = portsConfig[0] === 'true';
+			const onlyPortsConfig = portsConfig.slice(1) as Array<string>;
+			drawPorts(fgCtx, onlyPortsConfig, showGadget);
 
 			// Execute drawing commands (on the main area)
 			fgCtx.save();
@@ -204,10 +207,20 @@ export const CanvasDisplay = ({
 	}, [commands, imagesLoaded, portsConfig]);
 
 	// Function to draw ports with fallbacks
-	const drawPorts = (ctx: CanvasRenderingContext2D, portConfig: string[]) => {
+	const drawPorts = (
+		ctx: CanvasRenderingContext2D,
+		portConfig: Array<string>,
+		showGadget: boolean,
+	) => {
+		var previewDistance = 0;
+
 		portConfig.forEach((portType, index) => {
 			const portNumber = index + 1;
 			const position = PORT_POSITIONS[portNumber as keyof typeof PORT_POSITIONS];
+
+			if (showGadget) {
+				previewDistance = 64;
+			}
 
 			if (useImageFallback || !canvasImages[portType]) {
 				// Draw fallback port representation
@@ -221,7 +234,7 @@ export const CanvasDisplay = ({
 					ctx.drawImage(
 						img,
 						position.x - PORT_SIZE.width / 2,
-						position.y - PORT_SIZE.height / 2,
+						position.y - PORT_SIZE.height / 2 + previewDistance,
 						PORT_SIZE.width,
 						PORT_SIZE.height,
 					);
@@ -229,14 +242,20 @@ export const CanvasDisplay = ({
 			}
 
 			// Draw port label with background for better visibility
-			drawUtils.drawText(ctx, `PORT ${portNumber}`, position.x, position.y + PORT_LABEL_OFFSET, {
-				bgColor: 'rgba(255, 255, 255, 0.85)',
-				borderRadius: 3,
-				fontFamily: 'Arial, sans-serif',
-				fontSize: 11,
-				padding: 4,
-				textColor: THEME.text.primary,
-			});
+			drawUtils.drawText(
+				ctx,
+				`PORT ${portNumber}`,
+				position.x,
+				position.y + PORT_LABEL_OFFSET + previewDistance,
+				{
+					bgColor: 'rgba(255, 255, 255, 0.85)',
+					borderRadius: 3,
+					fontFamily: 'Arial, sans-serif',
+					fontSize: 11,
+					padding: 4,
+					textColor: THEME.text.primary,
+				},
+			);
 		});
 	};
 
