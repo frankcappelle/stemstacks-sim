@@ -18,7 +18,7 @@ import { useWorkspaceFileOperations } from '@/hooks/useWorkspaceFileOperations';
 import { debounce } from '@forth-blockly/main/debounce';
 
 import {
-	CodeTerminalToggle,
+	ContentViewer,
 	FileActionButtons,
 	SaveResetButtons,
 	WorkspaceToggle,
@@ -349,58 +349,37 @@ export function ForthWorkspace() {
 					</ResizablePanel>
 					<ResizableHandle withHandle />
 					<ResizablePanel defaultSize={30} maxSize={30} minSize={20} onResize={handleResize}>
-						<ResizablePanelGroup direction="vertical">
-							<div className="h-full w-full flex flex-col space-y-2 bg-gradient-to-b from-background/80 to-background">
-								<ResizablePanel defaultSize={60} maxSize={70} minSize={40}>
-									<div className="rounded-xl border bg-card shadow-sm transition-all duration-300 hover:shadow-md m-1">
-										<div className="flex items-center justify-between border-b px-4 py-1 bg-muted/30">
-											<h3 className="text-lg font-medium">Display Canvas</h3>
-										</div>
-										<div className="p-1 h-full">
-											<div className="overflow-hidden rounded-lg border bg-muted/30 h-full flex items-center justify-center">
-												<CanvasDisplay commands={canvasCommands} screenColor="#0000ff" />
-											</div>
+						<div className="h-full w-full flex flex-col bg-gradient-to-b from-background/80 to-background">
+							{/* Fixed-size Canvas Section */}
+							<div className="flex-shrink-0 p-1">
+								<div className="rounded-xl border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
+									<div className="flex items-center justify-between border-b px-3 py-1.5 bg-muted/30">
+										<h3 className="text-base font-medium">Display Canvas</h3>
+									</div>
+									<div className="p-2">
+										<div className="overflow-hidden rounded-lg border bg-muted/30 h-[433px] w-[320px] mx-auto flex items-center justify-center">
+											<CanvasDisplay commands={canvasCommands} screenColor="#0000ff" />
 										</div>
 									</div>
-								</ResizablePanel>
-								<ResizableHandle withHandle />
-								<ResizablePanel defaultSize={40} maxSize={60} minSize={30}>
-									<div className="flex flex-col h-full">
-										{/* Toggle for Code/Terminal */}
-										<CodeTerminalToggle
-											onValueChange={setSelectedBottomView}
-											selectedValue={selectedBottomView}
-										/>
-
-										{/* Serial Command Toolbar
-											<div className="mx-1">
-												<SerialToolbar
-													code={forthCode}
-													showStatusIcon={false}
-													showStatusText={false}
-												/>
-											</div> */}
-
-										{/* Conditional View Display */}
-										<div className="flex-1 min-h-0 m-1">
-											<div
-												className={`flex-1 min-h-0 h-full ${selectedBottomView !== 'code' ? 'hidden' : ''}`}
-											>
-												<CodeDisplay
-													code={forthCode}
-													title={`${selectedValue === 'frame' ? 'Frame' : 'Function'} Forth Code`}
-												/>
-											</div>
-											<div
-												className={`flex-1 min-h-0 h-full ${selectedBottomView !== 'terminal' ? 'hidden' : ''}`}
-											>
-												<XtermTerminal code={forthCode} ref={terminalRef} />
-											</div>
-										</div>
-									</div>
-								</ResizablePanel>
+								</div>
 							</div>
-						</ResizablePanelGroup>
+
+							{/* Flexible Terminal/Code Section */}
+							<div className="flex-1 min-h-0 p-1">
+								<ContentViewer
+									codeContent={
+										<CodeDisplay
+											code={forthCode}
+											title={`${selectedValue === 'frame' ? 'Frame' : 'Function'} Forth Code`}
+										/>
+									}
+									onValueChange={setSelectedBottomView}
+									selectedValue={selectedBottomView}
+									terminalContent={<XtermTerminal code={forthCode} ref={terminalRef} />}
+									title="Forth Code"
+								/>
+							</div>
+						</div>
 					</ResizablePanel>
 				</ResizablePanelGroup>
 			</div>

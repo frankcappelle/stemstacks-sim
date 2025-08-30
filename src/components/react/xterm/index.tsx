@@ -717,11 +717,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 				)}
 
 				{/* Terminal Container */}
-				<div
-					className="flex-1 bg-black overflow-hidden"
-					ref={terminalRef}
-					style={{ minHeight: '400px' }}
-				/>
+				<div className="flex-1 bg-black overflow-hidden" ref={terminalRef} />
 			</div>
 		);
 	},

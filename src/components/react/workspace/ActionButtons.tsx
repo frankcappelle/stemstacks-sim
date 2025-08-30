@@ -13,7 +13,6 @@ interface WorkspaceToggleProps {
 }
 
 export const WorkspaceToggle = ({ selectedValue, onValueChange }: WorkspaceToggleProps) => {
-	// TODO: Close any open toolbox on the other workspace.
 	return (
 		<div className="absolute top-6 left-1/2 -translate-x-1/2 z-50">
 			<div className="relative group">
@@ -308,6 +307,101 @@ export const CodeTerminalToggle = ({ selectedValue, onValueChange }: ViewToggleP
 						</ToggleGroupItem>
 					</ToggleGroup>
 				</div>
+			</div>
+		</div>
+	);
+};
+
+interface ContentViewerProps {
+	selectedValue: string;
+	onValueChange: Dispatch<SetStateAction<string>>;
+	title: string;
+	codeContent: React.ReactNode;
+	terminalContent: React.ReactNode;
+}
+
+export const ContentViewer = ({
+	selectedValue,
+	onValueChange,
+	title,
+	codeContent,
+	terminalContent,
+}: ContentViewerProps) => {
+	return (
+		<div className="h-full flex flex-col rounded-xl border bg-card shadow-sm">
+			{/* Top Bar with Title and Toggle */}
+			<div className="flex-shrink-0 flex items-center justify-between border-b px-4 py-2 bg-muted/30 rounded-t-xl">
+				<h3 className="text-base font-medium text-foreground">
+					{selectedValue === 'code' ? title : 'Terminal'}
+				</h3>
+
+				{/* Toggle Group */}
+				<div className="relative group">
+					{/* Animated background gradient */}
+					<div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 blur-2xl rounded-full animate-gradient group-hover:from-purple-500/30 group-hover:via-blue-500/30 group-hover:to-purple-500/30 transition-colors duration-500"></div>
+
+					{/* Glass effect container */}
+					<div className="relative backdrop-blur-xl rounded-full p-0.5 shadow-lg shadow-purple-500/5 dark:shadow-purple-500/10 border border-white/20 dark:border-white/10 bg-white/80 dark:bg-black/50 group-hover:bg-white/90 dark:group-hover:bg-black/60 transition-all duration-500">
+						<ToggleGroup
+							className="relative rounded-full flex items-center"
+							onValueChange={(value) => {
+								if (value) onValueChange(value);
+							}}
+							type="single"
+							value={selectedValue}
+						>
+							<ToggleGroupItem
+								aria-label="Toggle code"
+								className={cn(
+									'relative px-3 py-1 rounded-full transition-all duration-500',
+									'text-xs font-semibold tracking-wide',
+									'text-zinc-700 dark:text-zinc-200',
+									'data-[state=on]:bg-gradient-to-r data-[state=on]:from-blue-500 data-[state=on]:via-indigo-500 data-[state=on]:to-blue-500',
+									'data-[state=on]:text-white data-[state=on]:shadow-lg',
+									'data-[state=on]:shadow-blue-500/25',
+									'hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50',
+									'data-[state=on]:hover:shadow-blue-500/40',
+									'data-[state=on]:hover:translate-y-[-1px]',
+									'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50',
+									'active:scale-[0.98] transition-transform',
+									'select-none',
+								)}
+								value="code"
+							>
+								Code
+							</ToggleGroupItem>
+							<ToggleGroupItem
+								aria-label="Toggle terminal"
+								className={cn(
+									'relative px-3 py-1 rounded-full transition-all duration-500',
+									'text-xs font-semibold tracking-wide',
+									'text-zinc-700 dark:text-zinc-200',
+									'data-[state=on]:bg-gradient-to-r data-[state=on]:from-green-500 data-[state=on]:via-emerald-500 data-[state=on]:to-green-500',
+									'data-[state=on]:text-white data-[state=on]:shadow-lg',
+									'data-[state=on]:shadow-green-500/25',
+									'hover:bg-zinc-100/80 dark:hover:bg-zinc-800/50',
+									'data-[state=on]:hover:shadow-green-500/40',
+									'data-[state=on]:hover:translate-y-[-1px]',
+									'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500/50',
+									'active:scale-[0.98] transition-transform',
+									'select-none',
+								)}
+								value="terminal"
+							>
+								Terminal
+							</ToggleGroupItem>
+						</ToggleGroup>
+					</div>
+				</div>
+			</div>
+
+			{/* Content Area */}
+			<div className="flex-1 min-h-0">
+				{/* Code View */}
+				{selectedValue === 'code' && <div className="h-full">{codeContent}</div>}
+
+				{/* Terminal View */}
+				{selectedValue === 'terminal' && <div className="h-full">{terminalContent}</div>}
 			</div>
 		</div>
 	);
