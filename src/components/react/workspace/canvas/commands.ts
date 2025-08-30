@@ -315,6 +315,7 @@ export const drawUtils = {
 			bgColor?: string;
 			padding?: number;
 			borderRadius?: number;
+			fontWeight?: 'bold' | 'normal';
 		} = {},
 	) => {
 		const {
@@ -324,10 +325,11 @@ export const drawUtils = {
 			bgColor = 'rgba(255, 255, 255, 0.8)',
 			padding = 4,
 			borderRadius = 3,
+			fontWeight = 'normal',
 		} = options;
 
-		// Set font
-		ctx.font = `${fontSize}px ${fontFamily}`;
+		// Set font weight
+		ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
 

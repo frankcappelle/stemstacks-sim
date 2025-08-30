@@ -2,7 +2,7 @@
 export const THEME = {
 	colors: {
 		// Using Tailwind gray scale
-		background: '#111827', // gray-900
+		background: '#ffffff', // gray-900
 		buttonActive: '#EF4444', // gray-700
 		buttonInactive: '#D1D5DB', // gray-600
 		defaultScreen: '#2563EB', // gray-100
@@ -61,4 +61,4 @@ export const CANVAS_WIDTH = 320;
 export const CANVAS_HEIGHT = 433; // 110 (port area) + 3 (divider) + 320 (main screen)
 export const PORT_AREA_HEIGHT = 110; // Keeping the same port area height
 export const DIVIDER_HEIGHT = 3; // Keeping the same divider height
-export const PORT_LABEL_OFFSET = -45; // Keeping the same vertical offset for port labels
+export const PORT_LABEL_OFFSET = -66; // Keeping the same vertical offset for port labels
