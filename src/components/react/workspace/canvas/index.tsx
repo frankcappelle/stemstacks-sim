@@ -234,7 +234,7 @@ export const CanvasDisplay = ({
 				img.src = image.base64;
 
 				// Draw image with appropriate cropping based on port type
-				if (portType !== '' && y > position.y) {
+				if (y > position.y) {
 					// For non-empty port types in preview (gadget) mode
 					// Crop the top portion of the image
 					ctx.drawImage(
