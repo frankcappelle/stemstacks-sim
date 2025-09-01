@@ -10,7 +10,7 @@ import {
 	PORT_AREA_HEIGHT,
 	PORT_POSITIONS,
 	PORT_SIZE,
-	THEME
+	THEME,
 } from './config';
 
 export const CanvasDisplay = ({
@@ -123,35 +123,28 @@ export const CanvasDisplay = ({
 			//const frameGradient = bgCtx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
 			//frameGradient.addColorStop(0, '#1F2937'); // gray-800
 			//frameGradient.addColorStop(1, THEME.colors.background);
-
 			//bgCtx.fillStyle = frameGradient;
 			//bgCtx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
 			// Draw device frame with slight inner shadow
 			//bgCtx.strokeStyle = THEME.colors.frameStroke;
 			//bgCtx.lineWidth = 4;
 			//bgCtx.lineJoin = 'round';
-
 			// Add subtle shadow to the stroke
 			//bgCtx.shadowColor = 'rgba(0,0,0,0.5)';
 			//bgCtx.shadowBlur = 10;
 			//bgCtx.shadowOffsetY = 2;
-
 			//bgCtx.beginPath();
 			//bgCtx.roundRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT, 15);
 			//bgCtx.stroke();
-
 			// Reset shadow for inner elements
 			//bgCtx.shadowColor = 'transparent';
 			//bgCtx.shadowBlur = 0;
 			//bgCtx.shadowOffsetY = 0;
-
 			// Add device details - power indicator light
 			//bgCtx.beginPath();
 			//bgCtx.arc(CANVAS_WIDTH - 25, 25, 3, 0, Math.PI * 2);
 			//bgCtx.fillStyle = '#10B981'; // emerald-500
 			//bgCtx.fill();
-
 			// Add device details - subtle branding/logo
 			//bgCtx.fillStyle = 'rgba(255,255,255,0.3)';
 			//bgCtx.font = 'bold 9px Arial, sans-serif';
