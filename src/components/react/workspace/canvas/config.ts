@@ -49,16 +49,15 @@ export const PORT_SIZE = { height: 64, width: 64 }; // Slightly reduced height t
 
 const STARTING_X_POSITION = 32;
 export const PORT_POSITIONS = {
-	1: { x: STARTING_X_POSITION, y: 78 }, // First position at 1/6 of canvas width
-	2: { x: STARTING_X_POSITION + PORT_SIZE.width, y: 78 }, // Second position at 2/6 of canvas width
-	3: { x: STARTING_X_POSITION + PORT_SIZE.width * 2, y: 78 }, // Third position at 3/6 of canvas width
-	4: { x: STARTING_X_POSITION + PORT_SIZE.width * 3, y: 78 }, // Fourth position at 4/6 of canvas width
-	5: { x: STARTING_X_POSITION + PORT_SIZE.width * 4, y: 78 }, // Fifth position at 5/6 of canvas width
+	1: { x: STARTING_X_POSITION, y: 0 }, // First position at 1/6 of canvas width
+	2: { x: STARTING_X_POSITION + PORT_SIZE.width, y: 0 }, // Second position at 2/6 of canvas width
+	3: { x: STARTING_X_POSITION + PORT_SIZE.width * 2, y: 0 }, // Third position at 3/6 of canvas width
+	4: { x: STARTING_X_POSITION + PORT_SIZE.width * 3, y: 0 }, // Fourth position at 4/6 of canvas width
+	5: { x: STARTING_X_POSITION + PORT_SIZE.width * 4, y: 0 }, // Fifth position at 5/6 of canvas width
 };
 
 // Layout constants
 export const CANVAS_WIDTH = 320;
-export const CANVAS_HEIGHT = 433; // 110 (port area) + 3 (divider) + 320 (main screen)
-export const PORT_AREA_HEIGHT = 110; // Keeping the same port area height
-export const DIVIDER_HEIGHT = 3; // Keeping the same divider height
-export const PORT_LABEL_OFFSET = -66; // Keeping the same vertical offset for port labels
+export const CANVAS_HEIGHT = 320; // 110 (port area) + 3 (divider) + 320 (main screen)
+export const PORT_AREA_HEIGHT = 0; // Keeping the same port area height
+export const DIVIDER_HEIGHT = 0; // Keeping the same divider height

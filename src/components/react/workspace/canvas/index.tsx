@@ -8,10 +8,8 @@ import {
 	CANVAS_WIDTH,
 	DIVIDER_HEIGHT,
 	PORT_AREA_HEIGHT,
-	PORT_LABEL_OFFSET,
 	PORT_POSITIONS,
 	PORT_SIZE,
-	THEME,
 } from './config';
 
 export const CanvasDisplay = ({
@@ -121,43 +119,43 @@ export const CanvasDisplay = ({
 		const bgCtx = bgCanvasRef.current && setupCanvas(bgCanvasRef.current);
 		if (bgCtx) {
 			// Create a gradient background for the frame
-			const frameGradient = bgCtx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
-			frameGradient.addColorStop(0, '#1F2937'); // gray-800
-			frameGradient.addColorStop(1, THEME.colors.background);
+			//const frameGradient = bgCtx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
+			//frameGradient.addColorStop(0, '#1F2937'); // gray-800
+			//frameGradient.addColorStop(1, THEME.colors.background);
 
-			bgCtx.fillStyle = frameGradient;
-			bgCtx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+			//bgCtx.fillStyle = frameGradient;
+			//bgCtx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
 			// Draw device frame with slight inner shadow
-			bgCtx.strokeStyle = THEME.colors.frameStroke;
-			bgCtx.lineWidth = 4;
-			bgCtx.lineJoin = 'round';
+			//bgCtx.strokeStyle = THEME.colors.frameStroke;
+			//bgCtx.lineWidth = 4;
+			//bgCtx.lineJoin = 'round';
 
 			// Add subtle shadow to the stroke
-			bgCtx.shadowColor = 'rgba(0,0,0,0.5)';
-			bgCtx.shadowBlur = 10;
-			bgCtx.shadowOffsetY = 2;
+			//bgCtx.shadowColor = 'rgba(0,0,0,0.5)';
+			//bgCtx.shadowBlur = 10;
+			//bgCtx.shadowOffsetY = 2;
 
 			bgCtx.beginPath();
-			bgCtx.roundRect(10, 10, CANVAS_WIDTH - 20, CANVAS_HEIGHT - 20, 15);
+			bgCtx.roundRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT, 15);
 			bgCtx.stroke();
 
 			// Reset shadow for inner elements
-			bgCtx.shadowColor = 'transparent';
-			bgCtx.shadowBlur = 0;
-			bgCtx.shadowOffsetY = 0;
+			//bgCtx.shadowColor = 'transparent';
+			//bgCtx.shadowBlur = 0;
+			//bgCtx.shadowOffsetY = 0;
 
 			// Add device details - power indicator light
-			bgCtx.beginPath();
-			bgCtx.arc(CANVAS_WIDTH - 25, 25, 3, 0, Math.PI * 2);
-			bgCtx.fillStyle = '#10B981'; // emerald-500
-			bgCtx.fill();
+			//bgCtx.beginPath();
+			//bgCtx.arc(CANVAS_WIDTH - 25, 25, 3, 0, Math.PI * 2);
+			//bgCtx.fillStyle = '#10B981'; // emerald-500
+			//bgCtx.fill();
 
 			// Add device details - subtle branding/logo
-			bgCtx.fillStyle = 'rgba(255,255,255,0.3)';
-			bgCtx.font = 'bold 9px Arial, sans-serif';
-			bgCtx.textAlign = 'right';
-			bgCtx.fillText('STEM·CONTROLLER', CANVAS_WIDTH - 20, CANVAS_HEIGHT - 15);
+			//bgCtx.fillStyle = 'rgba(255,255,255,0.3)';
+			//bgCtx.font = 'bold 9px Arial, sans-serif';
+			//bgCtx.textAlign = 'right';
+			//bgCtx.fillText('STEM·CONTROLLER', CANVAS_WIDTH - 20, CANVAS_HEIGHT - 15);
 		}
 
 		// Initialize foreground canvas (screen)
@@ -167,30 +165,30 @@ export const CanvasDisplay = ({
 			fgCtx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
 			// Draw port area with subtle gradient
-			const portAreaGradient = fgCtx.createLinearGradient(0, 0, 0, PORT_AREA_HEIGHT);
-			portAreaGradient.addColorStop(0, THEME.colors.background); // white
-			portAreaGradient.addColorStop(1, THEME.colors.background);
+			//const portAreaGradient = fgCtx.createLinearGradient(0, 0, 0, PORT_AREA_HEIGHT);
+			//portAreaGradient.addColorStop(0, THEME.colors.background); // white
+			//portAreaGradient.addColorStop(1, THEME.colors.background);
 
-			fgCtx.fillStyle = portAreaGradient;
-			fgCtx.fillRect(0, 0, CANVAS_WIDTH, PORT_AREA_HEIGHT);
+			//fgCtx.fillStyle = portAreaGradient;
+			//fgCtx.fillRect(0, 0, CANVAS_WIDTH, PORT_AREA_HEIGHT);
 
 			// Draw divider line with subtle shadow effect
-			fgCtx.fillStyle = THEME.colors.divider;
-			fgCtx.fillRect(0, PORT_AREA_HEIGHT, CANVAS_WIDTH, DIVIDER_HEIGHT);
+			//fgCtx.fillStyle = THEME.colors.divider;
+			//fgCtx.fillRect(0, PORT_AREA_HEIGHT, CANVAS_WIDTH, DIVIDER_HEIGHT);
 
 			// Add subtle shadow under the divider
-			fgCtx.fillStyle = 'rgba(0,0,0,0.1)';
-			fgCtx.fillRect(0, PORT_AREA_HEIGHT + DIVIDER_HEIGHT, CANVAS_WIDTH, 2);
+			//fgCtx.fillStyle = 'rgba(0,0,0,0.1)';
+			//fgCtx.fillRect(0, PORT_AREA_HEIGHT + DIVIDER_HEIGHT, CANVAS_WIDTH, 2);
 
 			// Fill main area with plain blue color instead of gradient
 			// Use #0000ff as requested, ignoring screenColor parameter
-			fgCtx.fillStyle = THEME.colors.screen;
-			fgCtx.fillRect(
-				0,
-				PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
-				CANVAS_WIDTH,
-				CANVAS_HEIGHT - PORT_AREA_HEIGHT - DIVIDER_HEIGHT,
-			);
+			//fgCtx.fillStyle = THEME.colors.screen;
+			//fgCtx.fillRect(
+			//	0,
+			//	PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
+			//	CANVAS_WIDTH,
+			//	CANVAS_HEIGHT - PORT_AREA_HEIGHT - DIVIDER_HEIGHT,
+			//);
 
 			// Draw port images at the top area
 			const showGadget = portsConfig[0] === 'true';
@@ -240,11 +238,11 @@ export const CanvasDisplay = ({
 					ctx.drawImage(
 						img,
 						0,
-						30, // Source x, y - start 30px from the top
-						60,
-						60, // Source dimensions - use 60x60 portion
+						26, // Source x, y - start 30px from the top
+						64,
+						64, // Source dimensions - use 60x60 portion
 						x - width / 2,
-						y - height / 2,
+						y - height,
 						width,
 						height,
 					);
@@ -255,7 +253,7 @@ export const CanvasDisplay = ({
 			};
 
 			// Draw main port
-			drawPortAt(position.x, position.y - 13, PORT_SIZE.width, PORT_SIZE.height + 28);
+			//drawPortAt(position.x, position.y - 13, PORT_SIZE.width, PORT_SIZE.height + 28);
 
 			// Draw preview port if gadget is shown
 			if (showGadget) {
@@ -263,7 +261,7 @@ export const CanvasDisplay = ({
 			}
 
 			// Draw port label with background for better visibility
-			drawUtils.drawText(ctx, `PORT: ${portNumber}`, position.x, position.y + PORT_LABEL_OFFSET, {
+			/* 			drawUtils.drawText(ctx, `PORT: ${portNumber}`, position.x, position.y + PORT_LABEL_OFFSET, {
 				bgColor: 'rgba(255, 255, 255, 0.85)',
 				borderRadius: 3,
 				fontFamily: 'Arial, sans-serif',
@@ -271,7 +269,7 @@ export const CanvasDisplay = ({
 				fontWeight: 'bold',
 				padding: 1,
 				textColor: THEME.text.primary,
-			});
+			}); */
 		});
 	};
 
@@ -366,7 +364,7 @@ export const CanvasDisplay = ({
 
 	return (
 		<div
-			className={`relative w-[320px] h-[433px] shadow-lg rounded-xl overflow-hidden ${className}`}
+			className={`relative w-[320px] h-[320px] shadow-lg rounded-xl overflow-hidden ${className}`}
 		>
 			<canvas
 				className="absolute inset-0 rounded-xl"
@@ -380,10 +378,10 @@ export const CanvasDisplay = ({
 				height={CANVAS_HEIGHT}
 				ref={fgCanvasRef}
 				style={{
-					height: '413px',
-					left: '10px',
-					top: '10px',
-					width: '300px',
+					height: '320px',
+					left: '0px',
+					top: '0px',
+					width: '320px',
 					zIndex: 1,
 				}}
 				width={CANVAS_WIDTH}

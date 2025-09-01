@@ -357,7 +357,7 @@ export function ForthWorkspace() {
 										<h3 className="text-base font-medium">Display Canvas</h3>
 									</div>
 									<div className="p-2">
-										<div className="overflow-hidden rounded-lg border bg-muted/30 h-[433px] w-[320px] mx-auto flex items-center justify-center">
+										<div className="overflow-hidden rounded-lg border bg-muted/30 h-[340px] w-[340px] mx-auto flex items-center justify-center">
 											<CanvasDisplay commands={canvasCommands} screenColor="#0000ff" />
 										</div>
 									</div>
