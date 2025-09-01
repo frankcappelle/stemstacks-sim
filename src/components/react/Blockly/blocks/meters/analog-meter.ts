@@ -161,26 +161,31 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
+
+			
 	const meterSize = parseFloat(block.getFieldValue('meter_size'));
 	const posX = parseFloat(block.getFieldValue('pos_x'));
 	const posY = parseFloat(block.getFieldValue('pos_y'));
 
-	// const meterName = block.getFieldValue('value');
-	// const scaleStart = parseFloat(block.getFieldValue('scale_start'));
-	// const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
-	// const meterLabel = block.getFieldValue('label');
-	// const q0 = parseFloat(block.getFieldValue('q0'));
-	// const q1 = parseFloat(block.getFieldValue('q1'));
-	// const q2 = parseFloat(block.getFieldValue('q2'));
-	// const q3 = parseFloat(block.getFieldValue('q3'));
-	// const q4 = parseFloat(block.getFieldValue('q4'));
+	const meterName = block.getFieldValue('value');
+	const scaleStart = parseFloat(block.getFieldValue('scale_start'));
+	const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
+	const meterLabel = block.getFieldValue('label');
+	const q0 = parseFloat(block.getFieldValue('q0'));
+	const q1 = parseFloat(block.getFieldValue('q1'));
+	const q2 = parseFloat(block.getFieldValue('q2'));
+	const q3 = parseFloat(block.getFieldValue('q3'));
+	const q4 = parseFloat(block.getFieldValue('q4'));
 
 	// Format as a JSON command for the canvas renderer
 	// Use the canvas drawImage function with the "meter" image ID to reference the image in the canvasImages object
-	const code = `{"command": "drawCanvasImage", "args": ["${METER_IMAGE.id}", ${posX}, ${posY}, ${160 * meterSize}, ${80 * meterSize}]}`;
-
+	//const code = `{"command": "drawCanvasImage", "args": ["${METER_IMAGE.id}", ${posX}, ${posY}, ${160 * meterSize}, ${80 * meterSize}]}`;
+	//const code = `{"command": "drawAnalogMeter", "args": [" hello", ${posX}, ${posY}, 50, ${scaleStart}, ${scaleEnd}, 100, ${meterLabel}, ${q0}, ${q1}, ${q2}, ${q3}, ${q4}]}`;
+	const code = `{"command": "drawAnalogMeter", "args": ["${meterName}", ${posX}, ${posY}, ${scaleStart}, ${meterSize} ,${scaleStart}, ${scaleEnd}, "${meterLabel}", "${q0}", "${q1}", "${q2}", "${q3}", "${q4}"]}`;
 	return code;
 };
+
+
 
 // Define the block
 Blocks[blockType] = {
