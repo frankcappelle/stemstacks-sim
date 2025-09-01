@@ -10,6 +10,7 @@ import {
 	PORT_AREA_HEIGHT,
 	PORT_POSITIONS,
 	PORT_SIZE,
+	THEME
 } from './config';
 
 export const CanvasDisplay = ({
@@ -136,9 +137,9 @@ export const CanvasDisplay = ({
 			//bgCtx.shadowBlur = 10;
 			//bgCtx.shadowOffsetY = 2;
 
-			bgCtx.beginPath();
-			bgCtx.roundRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT, 15);
-			bgCtx.stroke();
+			//bgCtx.beginPath();
+			//bgCtx.roundRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT, 15);
+			//bgCtx.stroke();
 
 			// Reset shadow for inner elements
 			//bgCtx.shadowColor = 'transparent';
@@ -182,13 +183,13 @@ export const CanvasDisplay = ({
 
 			// Fill main area with plain blue color instead of gradient
 			// Use #0000ff as requested, ignoring screenColor parameter
-			//fgCtx.fillStyle = THEME.colors.screen;
-			//fgCtx.fillRect(
-			//	0,
-			//	PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
-			//	CANVAS_WIDTH,
-			//	CANVAS_HEIGHT - PORT_AREA_HEIGHT - DIVIDER_HEIGHT,
-			//);
+			fgCtx.fillStyle = THEME.colors.screen;
+			fgCtx.fillRect(
+				0,
+				PORT_AREA_HEIGHT + DIVIDER_HEIGHT,
+				CANVAS_WIDTH,
+				CANVAS_HEIGHT - PORT_AREA_HEIGHT - DIVIDER_HEIGHT,
+			);
 
 			// Draw port images at the top area
 			const showGadget = portsConfig[0] === 'true';
