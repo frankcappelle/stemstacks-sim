@@ -357,9 +357,7 @@ export const CanvasDisplay = ({
 	};
 
 	return (
-		<div
-			className={`relative w-[320px] h-[320px] shadow-lg rounded overflow-hidden ${className}`}
-		>
+		<div className={`relative w-[320px] h-[320px] shadow-lg rounded overflow-hidden ${className}`}>
 			<canvas
 				className="absolute inset-0 rounded"
 				height={CANVAS_HEIGHT}
