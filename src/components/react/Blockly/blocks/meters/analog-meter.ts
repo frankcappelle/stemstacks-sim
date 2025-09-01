@@ -161,8 +161,6 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-
-			
 	const meterSize = parseFloat(block.getFieldValue('meter_size'));
 	const posX = parseFloat(block.getFieldValue('pos_x'));
 	const posY = parseFloat(block.getFieldValue('pos_y'));
@@ -184,8 +182,6 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const code = `{"command": "drawAnalogMeter", "args": ["${meterName}", ${posX}, ${posY}, ${scaleStart}, ${meterSize} ,${scaleStart}, ${scaleEnd}, "${meterLabel}", "${q0}", "${q1}", "${q2}", "${q3}", "${q4}"]}`;
 	return code;
 };
-
-
 
 // Define the block
 Blocks[blockType] = {

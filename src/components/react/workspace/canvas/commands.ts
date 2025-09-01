@@ -2,6 +2,130 @@ import { THEME } from './config';
 
 // Custom drawing functions for interactive elements
 export const drawUtils = {
+	drawAnalogMeter: (
+		ctx: CanvasRenderingContext2D,
+		text: string,
+		x: number,
+		y: number,
+		val: number,
+		M_SIZE: number,
+		startScale: number,
+		endScale: number,
+		units: string,
+		s0: string,
+		s1: string,
+		s2: string,
+		s3: string,
+		s4: string,
+	) => {
+		// Helper constant for degrees-to-radians conversion
+		const degToRad = Math.PI / 180;
+
+		// --- Set up drawing styles ---
+		// tft.setTextSize(M_SIZE * 0.75);
+		// In canvas, we set the font size directly. The '10' is a scaling multiplier to get a readable size.
+		const fontSize = M_SIZE * 0.75 * 10;
+		ctx.font = `${fontSize}px sans-serif`;
+
+		// --- Draw the meter body ---
+		// tft.fillRect(x, y, M_SIZE*159, M_SIZE*79, 0xBDF7);
+		ctx.fillStyle = '#BDE7F7'; // A light blue-grey similar to the Arduino color
+		ctx.fillRect(x, y, M_SIZE * 159, M_SIZE * 79);
+
+		// tft.fillRect(x+M_SIZE*5, y+M_SIZE*4, M_SIZE*149, M_SIZE*71, TFT_WHITE);
+		ctx.fillStyle = '#FFFFFF';
+		ctx.fillRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 149, M_SIZE * 71);
+
+		// Set styles for ticks, labels, and borders
+		ctx.fillStyle = '#000000'; // tft.setTextColor(TFT_BLACK)
+		ctx.strokeStyle = '#000000';
+		ctx.lineWidth = M_SIZE > 1 ? M_SIZE : 1; // Scale line width for larger meters
+
+		// --- Draw Ticks, Arc, and Labels in a Loop ---
+		// The loop iterates from -50 to +50 degrees to draw the 100-degree arc.
+		for (let i = -50; i <= 50; i += 5) {
+			const angleRad = (i - 90) * degToRad; // -90 degrees to orient the arc correctly
+			const sx = Math.cos(angleRad);
+			const sy = Math.sin(angleRad);
+
+			// Define the pivot point and radius for the arc
+			const pivotX = x + M_SIZE * 80;
+			const pivotY = y + M_SIZE * 100;
+			const radius = M_SIZE * 75;
+
+			// Determine if it's a long or short tick mark
+			const tickLength = i % 25 === 0 ? M_SIZE * 8 : M_SIZE * 4;
+
+			const x_outer = pivotX + sx * (radius + tickLength);
+			const y_outer = pivotY + sy * (radius + tickLength);
+			const x_inner = pivotX + sx * radius;
+			const y_inner = pivotY + sy * radius;
+
+			// Draw tick: tft.drawLine(...)
+			ctx.beginPath();
+			ctx.moveTo(x_outer, y_outer);
+			ctx.lineTo(x_inner, y_inner);
+			ctx.stroke();
+
+			// Draw labels at major tick marks (every 25 degrees)
+			if (i % 25 === 0) {
+				const labelX = pivotX + sx * (radius + tickLength + 10);
+				const labelY = pivotY + sy * (radius + tickLength + 10);
+				let labelText = '';
+
+				// The 'setTextDatum' function from Arduino sets the text alignment anchor.
+				// We replicate this using ctx.textAlign and ctx.textBaseline.
+				switch (i / 25) {
+					case -2: // Leftmost label
+						ctx.textAlign = 'left'; // Datum 3: Middle Left
+						ctx.textBaseline = 'middle';
+						labelText = s0;
+						break;
+					case -1:
+					case 0:
+					case 1: // Center labels
+						ctx.textAlign = 'center'; // Datum 1: Top Center
+						ctx.textBaseline = 'top';
+						labelText = i / 25 === -1 ? s1 : i / 25 === 0 ? s2 : s3;
+						break;
+					case 2: // Rightmost label
+						ctx.textAlign = 'right'; // Datum 8: Bottom Right
+						ctx.textBaseline = 'bottom';
+						labelText = s4;
+						break;
+				}
+				if (labelText) {
+					ctx.fillText(labelText, labelX, labelY);
+				}
+			}
+
+			// Draw the arc segment by connecting the inner points of the ticks
+			if (i < 50) {
+				const nextAngleRad = (i + 5 - 90) * degToRad;
+				const next_sx = Math.cos(nextAngleRad);
+				const next_sy = Math.sin(nextAngleRad);
+				const next_x_inner = pivotX + next_sx * radius;
+				const next_y_inner = pivotY + next_sy * radius;
+
+				ctx.beginPath();
+				ctx.moveTo(x_inner, y_inner); // Current inner point
+				ctx.lineTo(next_x_inner, next_y_inner); // Next inner point
+				ctx.stroke();
+			}
+		}
+
+		// --- Final Details ---
+		// Draw the units text at the bottom right
+		// tft.setTextDatum(8) -> Bottom Right
+		ctx.textAlign = 'right';
+		ctx.textBaseline = 'bottom';
+		ctx.fillText(units, x + M_SIZE * 152, y + M_SIZE * 74);
+		ctx.textAlign = 'center';
+		ctx.fillText(text, x + M_SIZE * 80, y + M_SIZE * 70);
+		// Draw bezel line: tft.drawRect(...)
+		ctx.strokeStyle = '#000000';
+		ctx.strokeRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 150, M_SIZE * 72);
+	},
 	// Draw a button with proper styling and shadow
 	drawButton: (
 		ctx: CanvasRenderingContext2D,
@@ -353,126 +477,4 @@ export const drawUtils = {
 		ctx.fillStyle = textColor;
 		ctx.fillText(text, x, y);
 	},
-	drawAnalogMeter: (	ctx: CanvasRenderingContext2D,
-						text: string,
-						x: number,
-						y: number,
-						val: number, 
-						M_SIZE: number,
-						startScale: number, 
-						endScale: number, 
-						units: string, 
-						s0: string, 
-						s1: string, 
-						s2: string, 
-						s3: string, 
-						s4: string ) =>
-						 {
-				// Helper constant for degrees-to-radians conversion
-				const degToRad = Math.PI / 180;
-	
-				// --- Set up drawing styles ---
-				// tft.setTextSize(M_SIZE * 0.75);
-				// In canvas, we set the font size directly. The '10' is a scaling multiplier to get a readable size.
-				const fontSize = M_SIZE * 0.75 * 10;
-				ctx.font = `${fontSize}px sans-serif`;
-	
-				// --- Draw the meter body ---
-				// tft.fillRect(x, y, M_SIZE*159, M_SIZE*79, 0xBDF7);
-				ctx.fillStyle = '#BDE7F7'; // A light blue-grey similar to the Arduino color
-				ctx.fillRect(x, y, M_SIZE * 159, M_SIZE * 79);
-	
-				// tft.fillRect(x+M_SIZE*5, y+M_SIZE*4, M_SIZE*149, M_SIZE*71, TFT_WHITE);
-				ctx.fillStyle = '#FFFFFF';
-				ctx.fillRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 149, M_SIZE * 71);
-				
-				// Set styles for ticks, labels, and borders
-				ctx.fillStyle = '#000000';   // tft.setTextColor(TFT_BLACK)
-				ctx.strokeStyle = '#000000';
-				ctx.lineWidth = M_SIZE > 1 ? M_SIZE : 1; // Scale line width for larger meters
-	
-				// --- Draw Ticks, Arc, and Labels in a Loop ---
-				// The loop iterates from -50 to +50 degrees to draw the 100-degree arc.
-				for (let i = -50; i <= 50; i += 5) {
-					const angleRad = (i - 90) * degToRad; // -90 degrees to orient the arc correctly
-					const sx = Math.cos(angleRad);
-					const sy = Math.sin(angleRad);
-					
-					// Define the pivot point and radius for the arc
-					const pivotX = x + M_SIZE * 80;
-					const pivotY = y + M_SIZE * 100;
-					const radius = M_SIZE * 75;
-	
-					// Determine if it's a long or short tick mark
-					const tickLength = (i % 25 === 0) ? M_SIZE * 8 : M_SIZE * 4;
-	
-					const x_outer = pivotX + sx * (radius + tickLength);
-					const y_outer = pivotY + sy * (radius + tickLength);
-					const x_inner = pivotX + sx * radius;
-					const y_inner = pivotY + sy * radius;
-	
-					// Draw tick: tft.drawLine(...)
-					ctx.beginPath();
-					ctx.moveTo(x_outer, y_outer);
-					ctx.lineTo(x_inner, y_inner);
-					ctx.stroke();
-	
-					// Draw labels at major tick marks (every 25 degrees)
-					if (i % 25 === 0) {
-						const labelX = pivotX + sx * (radius + tickLength + 10);
-						const labelY = pivotY + sy * (radius + tickLength + 10);
-						let labelText = '';
-	
-						// The 'setTextDatum' function from Arduino sets the text alignment anchor.
-						// We replicate this using ctx.textAlign and ctx.textBaseline.
-						switch (i / 25) {
-							case -2: // Leftmost label
-								ctx.textAlign = 'left';    // Datum 3: Middle Left
-								ctx.textBaseline = 'middle';
-								labelText = s0;
-								break;
-							case -1: case 0: case 1: // Center labels
-								ctx.textAlign = 'center';  // Datum 1: Top Center
-								ctx.textBaseline = 'top';
-								labelText = (i / 25 === -1) ? s1 : (i / 25 === 0) ? s2 : s3;
-								break;
-							case 2: // Rightmost label
-								ctx.textAlign = 'right';   // Datum 8: Bottom Right
-								ctx.textBaseline = 'bottom';
-								labelText = s4;
-								break;
-						}
-						if (labelText) {
-							ctx.fillText(labelText, labelX, labelY);
-						}
-					}
-	
-					// Draw the arc segment by connecting the inner points of the ticks
-					if (i < 50) {
-						const nextAngleRad = (i + 5 - 90) * degToRad;
-						const next_sx = Math.cos(nextAngleRad);
-						const next_sy = Math.sin(nextAngleRad);
-						const next_x_inner = pivotX + next_sx * radius;
-						const next_y_inner = pivotY + next_sy * radius;
-						
-						ctx.beginPath();
-						ctx.moveTo(x_inner, y_inner); // Current inner point
-						ctx.lineTo(next_x_inner, next_y_inner); // Next inner point
-						ctx.stroke();
-					}
-				}
-				
-				// --- Final Details ---
-				// Draw the units text at the bottom right
-				// tft.setTextDatum(8) -> Bottom Right
-				ctx.textAlign = 'right';
-				ctx.textBaseline = 'bottom';
-				ctx.fillText(units, x + M_SIZE * 152, y + M_SIZE * 74);
-	            ctx.textAlign = 'center';
-				ctx.fillText(text, x + M_SIZE * 80, y + (M_SIZE * 70));
-				// Draw bezel line: tft.drawRect(...)
-				ctx.strokeStyle = '#000000';
-				ctx.strokeRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 150, M_SIZE * 72);
-			}
-	
 };

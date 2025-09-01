@@ -337,7 +337,24 @@ export const CanvasDisplay = ({
 				drawUtils.drawString(ctx, ...(cmd.args as []));
 				break;
 			case 'drawAnalogMeter':
-				drawUtils.drawAnalogMeter(ctx, ...(cmd.args as [string, number, number, number, number, number, number, string, string, string, string, string, string]));
+				drawUtils.drawAnalogMeter(
+					ctx,
+					...(cmd.args as [
+						string,
+						number,
+						number,
+						number,
+						number,
+						number,
+						number,
+						string,
+						string,
+						string,
+						string,
+						string,
+						string,
+					]),
+				);
 				break;
 			case 'drawCanvasImage': {
 				const [imageId, imgX, imgY, imgWidth, imgHeight] = cmd.args as [
