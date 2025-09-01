@@ -358,17 +358,17 @@ export const CanvasDisplay = ({
 
 	return (
 		<div
-			className={`relative w-[320px] h-[320px] shadow-lg rounded-xl overflow-hidden ${className}`}
+			className={`relative w-[320px] h-[320px] shadow-lg rounded overflow-hidden ${className}`}
 		>
 			<canvas
-				className="absolute inset-0 rounded-xl"
+				className="absolute inset-0 rounded"
 				height={CANVAS_HEIGHT}
 				ref={bgCanvasRef}
 				style={{ zIndex: 0 }}
 				width={CANVAS_WIDTH}
 			/>
 			<canvas
-				className="absolute rounded-lg"
+				className="absolute rounded"
 				height={CANVAS_HEIGHT}
 				ref={fgCanvasRef}
 				style={{
