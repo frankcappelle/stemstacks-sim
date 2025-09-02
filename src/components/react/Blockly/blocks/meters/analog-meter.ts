@@ -35,9 +35,6 @@ export const blockJsonDefinition = {
 			type: 'field_input',
 		},
 		{
-			type: 'input_dummy',
-		},
-		{
 			name: 'meter_size',
 			options: [
 				['Small', '1.0'],
@@ -46,6 +43,11 @@ export const blockJsonDefinition = {
 				['Extra Large', '2.0'],
 			],
 			type: 'field_dropdown',
+		},
+		{
+			name: 'label',
+			text: 'RPM',
+			type: 'field_input',
 		},
 		{
 			type: 'input_dummy',
@@ -65,9 +67,6 @@ export const blockJsonDefinition = {
 			value: 64,
 		},
 		{
-			type: 'input_dummy',
-		},
-		{
 			max: 100,
 			min: 0,
 			name: 'scale_start',
@@ -84,15 +83,7 @@ export const blockJsonDefinition = {
 		{
 			type: 'input_dummy',
 		},
-		{
-			name: 'label',
-			text: 'RPM',
-			type: 'field_input',
-		},
-		{
-			type: 'input_dummy',
-		},
-		{
+/* 		{
 			max: 100,
 			min: 0,
 			name: 'q0',
@@ -126,13 +117,13 @@ export const blockJsonDefinition = {
 			name: 'q4',
 			type: 'field_slider',
 			value: 100,
-		},
+		}, */
 	],
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	inputsInline: false,
 	message0:
-		'Analog Meter %1 %2 %3 Name: %4 %5 Size: %6 %7 Position X: %8 Y: %9 %10 Scale: From %11 To %12 %13 Label: %14 %15 Quadrant Values: %16 %17 %18 %19 %20',
+		'Analog Meter %1 %2 %3 Name: %4 Size: %5 Label: %6 %7 Position X: %8 Y: %9  Scale: From %10 To %11 %12',
 	nextStatement: true,
 	previousStatement: true,
 	tooltip: 'Add an analog meter display with customizable properties',
@@ -150,12 +141,17 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const scaleStart = parseFloat(block.getFieldValue('scale_start'));
 	const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
 	const meterLabel = block.getFieldValue('label');
-	const q0 = block.getFieldValue('q0');
-	const q1 = block.getFieldValue('q1');
-	const q2 = block.getFieldValue('q2');
-	const q3 = block.getFieldValue('q3');
-	const q4 = block.getFieldValue('q4');
-	const code = `${posX} ${posY} ${scaleStart}e ${meterSize}e ${scaleStart}e ${scaleEnd}e z" ${meterLabel}" z" ${q0}" z" ${q1}" z" ${q2}" z" ${q3}" z" ${q4}" s" buildAmeter ${meterName}" evaluate \r`;
+    let quad = new Array(5);
+	//const q0 = parseFloat(block.getFieldValue('q0'));
+	//const q1 = parseFloat(block.getFieldValue('q1'));
+	//const q2 = parseFloat(block.getFieldValue('q2'));
+	//const q3 = parseFloat(block.getFieldValue('q3'));
+	//const q4 = parseFloat(block.getFieldValue('q4'));
+    
+	for (let i = 0; i < 5; i++) {
+           quad[i]=(scaleStart + (scaleEnd - scaleStart) * i / 4);
+	}
+	const code = `${posX} ${posY} ${scaleStart}e ${meterSize}e ${scaleStart}e ${scaleEnd}e z" ${meterLabel}" z" ${quad[0]}" z" ${quad[1]}" z" ${quad[2]}" z" ${quad[3]}" z" ${quad[4]}" s" buildAmeter ${meterName}" evaluate \r`;
 	return code;
 };
 
@@ -169,17 +165,21 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const scaleStart = parseFloat(block.getFieldValue('scale_start'));
 	const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
 	const meterLabel = block.getFieldValue('label');
-	const q0 = parseFloat(block.getFieldValue('q0'));
-	const q1 = parseFloat(block.getFieldValue('q1'));
-	const q2 = parseFloat(block.getFieldValue('q2'));
-	const q3 = parseFloat(block.getFieldValue('q3'));
-	const q4 = parseFloat(block.getFieldValue('q4'));
-
+	let quad = new Array(5);
+	//const q0 = parseFloat(block.getFieldValue('q0'));
+	//const q1 = parseFloat(block.getFieldValue('q1'));
+	//const q2 = parseFloat(block.getFieldValue('q2'));
+	//const q3 = parseFloat(block.getFieldValue('q3'));
+	//const q4 = parseFloat(block.getFieldValue('q4'));
+    
+	for (let i = 0; i < 5; i++) {
+           quad[i]=(scaleStart + (scaleEnd - scaleStart) * i / 4);
+	}
 	// Format as a JSON command for the canvas renderer
 	// Use the canvas drawImage function with the "meter" image ID to reference the image in the canvasImages object
 	//const code = `{"command": "drawCanvasImage", "args": ["${METER_IMAGE.id}", ${posX}, ${posY}, ${160 * meterSize}, ${80 * meterSize}]}`;
 	//const code = `{"command": "drawAnalogMeter", "args": [" hello", ${posX}, ${posY}, 50, ${scaleStart}, ${scaleEnd}, 100, ${meterLabel}, ${q0}, ${q1}, ${q2}, ${q3}, ${q4}]}`;
-	const code = `{"command": "drawAnalogMeter", "args": ["${meterName}", ${posX}, ${posY}, ${scaleStart}, ${meterSize} ,${scaleStart}, ${scaleEnd}, "${meterLabel}", "${q0}", "${q1}", "${q2}", "${q3}", "${q4}"]}`;
+	const code = `{"command": "drawAnalogMeter", "args": ["${meterName}", ${posX}, ${posY}, ${scaleStart}, ${meterSize} ,${scaleStart}, ${scaleEnd}, "${meterLabel}", "${quad[0]}", "${quad[1]}", "${quad[2]}", "${quad[3]}", "${quad[4]}"]}`;
 	return code;
 };
 
