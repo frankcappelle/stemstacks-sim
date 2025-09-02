@@ -2,6 +2,7 @@ import { THEME } from './config';
 
 // Custom drawing functions for interactive elements
 export const drawUtils = {
+	// Draw an analog meter with customizable styling
 	drawAnalogMeter: (
 		ctx: CanvasRenderingContext2D,
 		text: string,
@@ -126,6 +127,7 @@ export const drawUtils = {
 		ctx.strokeStyle = '#000000';
 		ctx.strokeRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 150, M_SIZE * 72);
 	},
+
 	// Draw a button with proper styling and shadow
 	drawButton: (
 		ctx: CanvasRenderingContext2D,
@@ -265,23 +267,6 @@ export const drawUtils = {
 		ctx.stroke();
 	},
 
-	// Draw an analog meter with customizable styling
-	drawMeter: (
-		ctx: CanvasRenderingContext2D,
-		x: number,
-		y: number,
-		size: number,
-		meterImage?: HTMLImageElement | null,
-	) => {
-		// Use provided meter image if available
-		const width = 160 * size;
-		const height = 80 * size;
-
-		if (meterImage) {
-			ctx.drawImage(meterImage, x, y, width, height);
-		}
-	},
-
 	// Draw fallback port representation with improved styling
 	drawMotor: (
 		ctx: CanvasRenderingContext2D,
@@ -418,6 +403,7 @@ export const drawUtils = {
 		ctx.lineWidth = 1.5;
 		ctx.stroke();
 	},
+
 	drawString: (ctx: CanvasRenderingContext2D) => {
 		ctx.fillStyle = 'blue'; // Set fill color
 		ctx.fillText('Hello, Canvas!', 10, 50); // Draw filled text at (10, 50)

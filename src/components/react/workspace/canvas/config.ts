@@ -47,13 +47,13 @@ export const PORT_SIZE = { height: 64, width: 64 }; // Slightly reduced height t
 
 // Define port positions on the canvas - spread evenly across top area
 
-const STARTING_X_POSITION = 32;
+const STARTING_X_POSITION = 34;
 export const PORT_POSITIONS = {
-	1: { x: STARTING_X_POSITION, y: 0 }, // First position at 1/6 of canvas width
-	2: { x: STARTING_X_POSITION + PORT_SIZE.width, y: 0 }, // Second position at 2/6 of canvas width
-	3: { x: STARTING_X_POSITION + PORT_SIZE.width * 2, y: 0 }, // Third position at 3/6 of canvas width
-	4: { x: STARTING_X_POSITION + PORT_SIZE.width * 3, y: 0 }, // Fourth position at 4/6 of canvas width
-	5: { x: STARTING_X_POSITION + PORT_SIZE.width * 4, y: 0 }, // Fifth position at 5/6 of canvas width
+	1: { x: STARTING_X_POSITION, y: 64 }, // First position at 1/6 of canvas width
+	2: { x: STARTING_X_POSITION + PORT_SIZE.width, y: 64 }, // Second position at 2/6 of canvas width
+	3: { x: STARTING_X_POSITION + PORT_SIZE.width * 2, y: 64 }, // Third position at 3/6 of canvas width
+	4: { x: STARTING_X_POSITION + PORT_SIZE.width * 3, y: 64 }, // Fourth position at 4/6 of canvas width
+	5: { x: STARTING_X_POSITION + PORT_SIZE.width * 4, y: 64 }, // Fifth position at 5/6 of canvas width
 };
 
 // Layout constants
