@@ -83,7 +83,7 @@ export const blockJsonDefinition = {
 		{
 			type: 'input_dummy',
 		},
-/* 		{
+		/* 		{
 			max: 100,
 			min: 0,
 			name: 'q0',
@@ -141,15 +141,15 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const scaleStart = parseFloat(block.getFieldValue('scale_start'));
 	const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
 	const meterLabel = block.getFieldValue('label');
-    let quad = new Array(5);
+	const quad = new Array(5);
 	//const q0 = parseFloat(block.getFieldValue('q0'));
 	//const q1 = parseFloat(block.getFieldValue('q1'));
 	//const q2 = parseFloat(block.getFieldValue('q2'));
 	//const q3 = parseFloat(block.getFieldValue('q3'));
 	//const q4 = parseFloat(block.getFieldValue('q4'));
-    
+
 	for (let i = 0; i < 5; i++) {
-           quad[i]=(scaleStart + (scaleEnd - scaleStart) * i / 4);
+		quad[i] = scaleStart + ((scaleEnd - scaleStart) * i) / 4;
 	}
 	const code = `${posX} ${posY} ${scaleStart}e ${meterSize}e ${scaleStart}e ${scaleEnd}e z" ${meterLabel}" z" ${quad[0]}" z" ${quad[1]}" z" ${quad[2]}" z" ${quad[3]}" z" ${quad[4]}" s" buildAmeter ${meterName}" evaluate \r`;
 	return code;
@@ -165,15 +165,15 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const scaleStart = parseFloat(block.getFieldValue('scale_start'));
 	const scaleEnd = parseFloat(block.getFieldValue('scale_end'));
 	const meterLabel = block.getFieldValue('label');
-	let quad = new Array(5);
+	const quad = new Array(5);
 	//const q0 = parseFloat(block.getFieldValue('q0'));
 	//const q1 = parseFloat(block.getFieldValue('q1'));
 	//const q2 = parseFloat(block.getFieldValue('q2'));
 	//const q3 = parseFloat(block.getFieldValue('q3'));
 	//const q4 = parseFloat(block.getFieldValue('q4'));
-    
+
 	for (let i = 0; i < 5; i++) {
-           quad[i]=(scaleStart + (scaleEnd - scaleStart) * i / 4);
+		quad[i] = scaleStart + ((scaleEnd - scaleStart) * i) / 4;
 	}
 	// Format as a JSON command for the canvas renderer
 	// Use the canvas drawImage function with the "meter" image ID to reference the image in the canvasImages object
