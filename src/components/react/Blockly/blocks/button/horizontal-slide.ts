@@ -6,18 +6,18 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils';
 
 // Define meter block ID
-export const blockType = 'verticle_slide';
+export const blockType = 'horizonat_slide';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
 			name: 'SS_NAME',
-			text: 'vs1',
+			text: 'hs1',
 			type: 'field_input',
 		},
 		{
-			name: 'VS_LABEL',
-			text: 'VSlider',
+			name: 'HS_LABEL',
+			text: 'HSlider',
 			type: 'field_input',
 		},
 		{
@@ -39,10 +39,10 @@ export const blockJsonDefinition = {
 			value: 0,
 		},
 	],
-	colour: COLOR_MAP.METER.block,
+	colour: COLOR_MAP.BUTTON.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Verticle Slider Name:  %1 Verticle Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
+	message0: 'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
 
 	nextStatement: true,
 	previousStatement: true,
@@ -55,21 +55,20 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	generator.STATEMENT_PREFIX = '';
 
 	const ssName = `w_${block.getFieldValue('SS_NAME').replace(/ /g, '_')}`;
-	const vslabel = block.getFieldValue('VS_LABEL');
+	const ssLabel = block.getFieldValue('HS_LABEL');
 	const posX = block.getFieldValue('xpos');
 	const posY = block.getFieldValue('ypos');
 
-	const code = `z" ${vslabel}" 0 ${posX} ${posY}  s" buildVSlide ${ssName}" evaluate \r`;
+	const code = `z" ${ssLabel}" 0 ${posX} ${posY}  s" buildHslide ${ssName}" evaluate \r`;
 	return code;
 };
 
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const vsLabel: string = block.getFieldValue('VS_LABEL');
-	const posX = block.getFieldValue('xpos');
-	const posY = block.getFieldValue('ypos');
+	const ssLabel: string = block.getFieldValue('HS_LABEL');
+	const posX = parseFloat(block.getFieldValue('xpos'));
+	const posY = parseFloat(block.getFieldValue('ypos'));
 
-	// Generate properly formatted individual JSON command strings
 	let code = '';
 
 	// Begin path for white background
@@ -80,7 +79,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += '{"command":"setFillStyle","args":["#504f4f"]}';
 	code += ',';
 
-	code += `{"command":"roundRect","args":[${posX},${posY},30,110,3]}`;
+	code += `{"command":"roundRect","args":[${posX},${posY},110,30,3]}`;
 	code += ',';
 
 	// Fill the background
@@ -96,10 +95,10 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw white rounded rectangle background
-	code += `{"command":"roundRect","args":[${posX},${posY + 100},30,15,3]}`;
+	code += `{"command":"roundRect","args":[${posX},${posY},15,30,3]}`;
 	code += ',';
 
-	code += `{"command":"roundRect","args":[${posX + 14},${posY},3,110,0]}`;
+	code += `{"command":"roundRect","args":[${posX},${posY + 14},110,3,0]}`;
 	code += ',';
 
 	// Fill the background
@@ -118,7 +117,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw filled text
-	code += `{"command":"fillText","args":["${vsLabel}",${posX + 15},${posY + 130}]}`;
+	code += `{"command":"fillText","args":["${ssLabel}",${posX + 50},${posY + 45}]}`;
 
 	return code;
 };

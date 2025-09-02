@@ -39,7 +39,7 @@ export const blockJsonDefinition = {
 			value: 0,
 		},
 	],
-	colour: COLOR_MAP.METER.block,
+	colour: COLOR_MAP.BUTTON.block,
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Slide Switch Name:  %1 Slide Switch Label:  %2 %3 Xpos: %4 Ypos: %5 ',

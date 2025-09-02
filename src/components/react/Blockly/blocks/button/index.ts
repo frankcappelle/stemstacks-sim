@@ -12,11 +12,26 @@ import {
 	blockJsonDefinition as toggle_button_blockJsonDefinition,
 } from '@forth-blockly/blocks/button/toggle-button';
 
+import {blockType as slide_switch_blockID,
+blockJsonDefinition as slide_switch_blockJsonDefinition
+} from '@/components/react/Blockly/blocks/button/slide-switch';
+
+import {blockType as horizontal_slide_blockID,
+blockJsonDefinition as horizontal_slide_blockJsonDefinition
+} from '@/components/react/Blockly/blocks/button/horizontal-slide';
+
+import {blockType as verticle_slide_blockID,
+blockJsonDefinition as verticle_slide_blockJsonDefinition
+} from '@/components/react/Blockly/blocks/button/verticle-slide';
+
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [
 	tft_button_blockJsonDefinition,
 	push_button_blockJsonDefinition,
 	toggle_button_blockJsonDefinition,
+	slide_switch_blockJsonDefinition,
+	horizontal_slide_blockJsonDefinition,
+	verticle_slide_blockJsonDefinition
 ];
 
 export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
@@ -31,9 +46,21 @@ export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
 			kind: 'block',
 			type: toggle_button_blockID,
 		},
+		{
+			kind: 'block',
+			type: slide_switch_blockID,
+		},
+		{
+			kind: 'block',
+			type: horizontal_slide_blockID,
+		},
+		{
+			kind: 'block',
+			type: verticle_slide_blockID,
+		},
 	],
 	icon: SquarePower,
 	kind: 'category',
-	name: 'Button',
+	name: 'Switches & Sliders',
 	visible: true,
 };
