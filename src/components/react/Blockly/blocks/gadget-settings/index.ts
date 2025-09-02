@@ -22,5 +22,5 @@ export const SHOW_GADGETS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	icon: SquarePower,
 	kind: 'category',
 	name: 'Show Gadgets',
-	visible: true,
+	visible: false,
 };

@@ -242,7 +242,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.SETUP.block,
 	helpUrl: '',
 	message0:
-		' Show Gadgets:%1 %2 PORT - 1          PORT - 2        PORT - 3         PORT - 4         PORT - 5  %3 %4 %5 %6 %7 %8  %9 Pick-a-Gadget %10 %11  %12 %13  ',
+		' Show Gadgets on Cube:%1 %2 PORT - 1          PORT - 2        PORT - 3         PORT - 4         PORT - 5  %3 %4 %5 %6 %7 %8  %9 Pick-a-Gadget %10 %11  %12 %13  ',
 	tooltip: '',
 	type: blockType,
 };
