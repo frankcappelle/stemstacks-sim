@@ -354,7 +354,7 @@ export function ForthWorkspace() {
 							<div className="flex-shrink-0 p-1">
 								<div className="rounded-xl border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
 									<div className="flex items-center justify-between border-b px-3 py-1.5 bg-muted/30">
-										<h3 className="text-base font-medium">Display Canvas</h3>
+										<h3 className="text-base font-medium">StemCube Display</h3>
 									</div>
 									<div className="p-8">
 										<div className="overflow-hidden rounded-lg outline-black outline-10  h-[320px] w-[320px] mx-auto flex items-center justify-center">
@@ -371,7 +371,7 @@ export function ForthWorkspace() {
 									onValueChange={setSelectedBottomView}
 									selectedValue={selectedBottomView}
 									terminalContent={<XtermTerminal code={forthCode} ref={terminalRef} />}
-									title="Forth Code"
+									title="StemStacks Code"
 								/>
 							</div>
 						</div>
