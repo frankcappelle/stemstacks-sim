@@ -1,5 +1,18 @@
 import { SquarePower } from 'lucide-react';
 
+import {
+	blockType as horizontal_slide_blockID,
+	blockJsonDefinition as horizontal_slide_blockJsonDefinition,
+} from '@/components/react/Blockly/blocks/button/horizontal-slide';
+import {
+	blockType as slide_switch_blockID,
+	blockJsonDefinition as slide_switch_blockJsonDefinition,
+} from '@/components/react/Blockly/blocks/button/slide-switch';
+import {
+	blockType as verticle_slide_blockID,
+	blockJsonDefinition as verticle_slide_blockJsonDefinition,
+} from '@/components/react/Blockly/blocks/button/verticle-slide';
+
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
 import {
@@ -12,18 +25,6 @@ import {
 	blockJsonDefinition as toggle_button_blockJsonDefinition,
 } from '@forth-blockly/blocks/button/toggle-button';
 
-import {blockType as slide_switch_blockID,
-blockJsonDefinition as slide_switch_blockJsonDefinition
-} from '@/components/react/Blockly/blocks/button/slide-switch';
-
-import {blockType as horizontal_slide_blockID,
-blockJsonDefinition as horizontal_slide_blockJsonDefinition
-} from '@/components/react/Blockly/blocks/button/horizontal-slide';
-
-import {blockType as verticle_slide_blockID,
-blockJsonDefinition as verticle_slide_blockJsonDefinition
-} from '@/components/react/Blockly/blocks/button/verticle-slide';
-
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [
 	tft_button_blockJsonDefinition,
@@ -31,7 +32,7 @@ export const categoryBlocks = [
 	toggle_button_blockJsonDefinition,
 	slide_switch_blockJsonDefinition,
 	horizontal_slide_blockJsonDefinition,
-	verticle_slide_blockJsonDefinition
+	verticle_slide_blockJsonDefinition,
 ];
 
 export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {

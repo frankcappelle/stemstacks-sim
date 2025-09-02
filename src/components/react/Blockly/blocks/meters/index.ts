@@ -6,19 +6,13 @@ import {
 	blockType as analogMeterBlockID,
 	blockJsonDefinition as analogMeterblockJsonDefinition,
 } from './analog-meter';
-
 import {
 	blockType as radarScreenBlockID,
 	blockJsonDefinition as radarScreenblockJsonDefinition,
 } from './radar-screen';
 
-
-
 // If want to define separately through defineBlocksJsonArray
-export const categoryBlocks = [
-	analogMeterblockJsonDefinition,
-	radarScreenblockJsonDefinition,
-];
+export const categoryBlocks = [analogMeterblockJsonDefinition, radarScreenblockJsonDefinition];
 
 export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.METER.category,
