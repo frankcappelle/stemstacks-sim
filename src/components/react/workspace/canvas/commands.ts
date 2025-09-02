@@ -29,7 +29,7 @@ export const drawUtils = {
 
 		// --- Draw the meter body ---
 		// tft.fillRect(x, y, M_SIZE*159, M_SIZE*79, 0xBDF7);
-		ctx.fillStyle = '#BDE7F7'; // A light blue-grey similar to the Arduino color
+		ctx.fillStyle = '#F7F7F7';
 		ctx.fillRect(x, y, M_SIZE * 159, M_SIZE * 79);
 
 		// tft.fillRect(x+M_SIZE*5, y+M_SIZE*4, M_SIZE*149, M_SIZE*71, TFT_WHITE);
@@ -119,9 +119,9 @@ export const drawUtils = {
 		// tft.setTextDatum(8) -> Bottom Right
 		ctx.textAlign = 'right';
 		ctx.textBaseline = 'bottom';
-		ctx.fillText(units, x + M_SIZE * 152, y + M_SIZE * 74);
-		ctx.textAlign = 'center';
-		ctx.fillText(text, x + M_SIZE * 80, y + M_SIZE * 70);
+		ctx.fillText(units, x + M_SIZE * 150, y + M_SIZE * 70);
+		ctx.textAlign = 'left';
+		ctx.fillText(text, x + M_SIZE * 10, y + M_SIZE * 70);
 		// Draw bezel line: tft.drawRect(...)
 		ctx.strokeStyle = '#000000';
 		ctx.strokeRect(x + M_SIZE * 5, y + M_SIZE * 4, M_SIZE * 150, M_SIZE * 72);

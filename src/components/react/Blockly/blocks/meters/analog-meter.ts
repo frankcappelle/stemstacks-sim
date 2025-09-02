@@ -123,7 +123,7 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0:
-		'Analog Meter %1 %2 %3 Name: %4 Size: %5 Label: %6 %7 Position X: %8 Y: %9  Scale: From %10 To %11 %12',
+		'Analog Meter %1 %2 %3 Name: %4 ..... Size: %5 ..... Label: %6 %7 Position X: %8 Y: %9  ... Scale: From %10 To %11 %12',
 	nextStatement: true,
 	previousStatement: true,
 	tooltip: 'Add an analog meter display with customizable properties',
