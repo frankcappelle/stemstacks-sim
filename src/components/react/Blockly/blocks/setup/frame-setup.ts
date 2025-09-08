@@ -19,6 +19,7 @@ import {
 	OLED_DISPLAY_PORT_IMAGE,
 	PUSH_BUTTON_PORT_IMAGE,
 	RADAR_PORT_IMAGE,
+	REMOTE_SOCKET_PORT_IMAGE,
 	ROTARY_ENCODER_PORT_IMAGE,
 	SERVO_PORT_IMAGE,
 	SLIDE_SWITCH_PORT_IMAGE,
@@ -92,6 +93,15 @@ const PORT_OPTIONS = [
 			width: 60,
 		},
 		DC_MOTOR_PORT_IMAGE.name,
+	],
+	[
+		{
+			alt: 'Remote Socket',
+			height: 90,
+			src: REMOTE_SOCKET_PORT_IMAGE.base64,
+			width: 60,
+		},
+		REMOTE_SOCKET_PORT_IMAGE.name,
 	],
 	[
 		{
@@ -185,31 +195,31 @@ export const blockJsonDefinition = {
 			type: 'input_dummy',
 		},
 		{
-			columns: '5',
+			columns: '6',
 			name: 'port_1',
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',
 		},
 		{
-			columns: '5',
+			columns: '6',
 			name: 'port_2',
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',
 		},
 		{
-			columns: '5',
+			columns: '6',
 			name: 'port_3',
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',
 		},
 		{
-			columns: '5',
+			columns: '6',
 			name: 'port_4',
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',
 		},
 		{
-			columns: '5',
+			columns: '6',
 			name: 'port_5',
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',

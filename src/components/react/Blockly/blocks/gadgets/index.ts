@@ -16,6 +16,9 @@ import { GADGET_DATA as SLIDE_SWITCH_GADGET_DATA } from './slide-switch';
 import { GADGET_DATA as SPEAKER_GADGET_DATA } from './song';
 import { GADGET_DATA as STEP_MOTOR_GADGET_DATA } from './stepper';
 import { GADGET_DATA as TEMPERATURE_GADGET_DATA } from './temperature-probe';
+import { GADGET_DATA as REMOTE_SOCKET_GADGET_DATA } from './remote-socket';
+
+// Define the dynamic category name
 export const DYNAMIC_CATEGORY_NAME = 'Gadgets';
 
 // Define a type for gadget data
@@ -41,6 +44,7 @@ export const GADGET_REGISTRY: Record<string, GadgetData> = {
 	[SPEAKER_GADGET_DATA.name]: SPEAKER_GADGET_DATA,
 	[STEP_MOTOR_GADGET_DATA.name]: STEP_MOTOR_GADGET_DATA,
 	[RADAR_GADGET_DATA.name]: RADAR_GADGET_DATA,
+	[REMOTE_SOCKET_GADGET_DATA.name]: REMOTE_SOCKET_GADGET_DATA,
 	// Add new gadgets here
 };
 
