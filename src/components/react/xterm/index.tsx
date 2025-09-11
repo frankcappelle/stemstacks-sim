@@ -176,7 +176,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 				if (commandHistoryIndexRef.current >= 0 && terminalInstanceRef.current) {
 					const command = history[history.length - 1 - commandHistoryIndexRef.current];
-					terminalInstanceRef.current.write(`\x1b[2K\r> ${command}`);
+					//terminalInstanceRef.current.write(`\x1b[2K\r> ${command}`);
 				}
 			}
 		}, []);

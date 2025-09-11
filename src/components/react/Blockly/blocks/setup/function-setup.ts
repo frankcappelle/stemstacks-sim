@@ -47,7 +47,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 		statement_setup +
 		': main cls initStemStacks begin ' +
 		statement_loop +
-		'KEY? if EXIT THEN again init_ports ;\r ';
+		'KEY? if EXIT THEN again ;\r ';
 
 	return code;
 };
