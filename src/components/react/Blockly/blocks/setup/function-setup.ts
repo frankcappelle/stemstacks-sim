@@ -43,11 +43,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const statement_setup = generator.statementToCode(block, 'setup');
 	const statement_loop = generator.statementToCode(block, 'loop');
 
-	const code =
-		statement_setup +
-		': main cls initStemStacks begin ' +
-		statement_loop +
-		'KEY? if EXIT THEN again init_ports ;\r ';
+	const code = statement_setup + ': main begin ' + statement_loop + 'KEY? if EXIT THEN again ;\r ';
 
 	return code;
 };

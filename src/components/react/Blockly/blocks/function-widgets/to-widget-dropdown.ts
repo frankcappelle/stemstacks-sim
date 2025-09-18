@@ -4,7 +4,7 @@ import { Blocks, type CodeGenerator, FieldDropdown } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { ANALOG_METER_TYPE, RADAR_SCREEN_TYPE } from '@forth-blockly/utils';
+import { ANALOG_METER_TYPE, GYRO_SCREEN_TYPE, RADAR_SCREEN_TYPE } from '@forth-blockly/utils';
 
 import { $frameWorkspaceRef } from '@forth-state';
 
@@ -43,7 +43,7 @@ Blocks[blockType] = {
 		if (!frameWorkspace) return blocksNAME;
 
 		// Get all relevant block types in one go
-		const blockTypes = [ANALOG_METER_TYPE, RADAR_SCREEN_TYPE];
+		const blockTypes = [ANALOG_METER_TYPE, RADAR_SCREEN_TYPE, GYRO_SCREEN_TYPE];
 
 		// Process each block type
 		blockTypes.forEach((blockType) => {

@@ -19,7 +19,7 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
-	message0: ' Show Gadget 0n Cube:  %1 %2',
+	message0: ' Show Gadget On Cube:  %1 %2',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',

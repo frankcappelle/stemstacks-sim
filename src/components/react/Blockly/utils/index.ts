@@ -3,6 +3,7 @@ export { ALL_PORTS, FRAME_SETUP_TYPE, PORT_NAMES } from '@forth-blockly/blocks/s
 export {
 	ANALOG_METER_TYPE,
 	DYNAMIC_ACTIONS,
+	GYRO_SCREEN_TYPE,
 	handleDynamicDependencies,
 	PUSH_BUTTON_TYPE,
 	RADAR_SCREEN_TYPE,

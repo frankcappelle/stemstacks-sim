@@ -15,6 +15,10 @@ import {
 	blockJsonDefinition as if_else_then_blockJsonDefinition,
 } from './if-else-then';
 import {
+	blockType as if_then_BlockID,
+	blockJsonDefinition as if_then_blockJsonDefinition,
+} from './if-then';
+import {
 	blockType as loop_index_BlockID,
 	blockJsonDefinition as loop_index_blockJsonDefinition,
 } from './loop-index';
@@ -28,6 +32,7 @@ export const categoryBlocks = [
 	begin_until_blockJsonDefinition,
 	do_loop_blockJsonDefinition,
 	if_else_then_blockJsonDefinition,
+	if_then_blockJsonDefinition,
 	loop_index_blockJsonDefinition,
 	loop_words_blockJsonDefinition,
 ];
@@ -51,6 +56,10 @@ export const COMPARISON_FUNCTION_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: if_else_then_BlockID,
+		},
+		{
+			kind: 'block',
+			type: if_then_BlockID,
 		},
 		{
 			kind: 'block',

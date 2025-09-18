@@ -32,7 +32,7 @@ export const blockJsonDefinition = {
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
-	const code = `${dropdown_ddgc} drop getRadar `;
+	const code = `${dropdown_ddgc} drop getRadar 100 ms `;
 	return code;
 };
 

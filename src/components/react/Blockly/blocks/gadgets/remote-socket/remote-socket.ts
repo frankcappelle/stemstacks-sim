@@ -42,7 +42,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const ON_OFF = block.getFieldValue('ONOFF');
 	let code: string;
-	if (ON_OFF === 1) {
+	if (ON_OFF === '1') {
 		code = `${dropdown_ddgc} socketOn `;
 	} else {
 		code = `${dropdown_ddgc} socketOff `;

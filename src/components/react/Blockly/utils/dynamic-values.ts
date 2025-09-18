@@ -92,6 +92,7 @@ import { blockType as PUSH_BUTTON_TYPE } from '@forth-blockly/blocks/button/push
 import { blockType as TFT_BUTTON_TYPE } from '@forth-blockly/blocks/button/tft-button';
 import { blockType as TOGGLE_BUTTON_TYPE } from '@forth-blockly/blocks/button/toggle-button';
 import { blockType as ANALOG_METER_TYPE } from '@forth-blockly/blocks/meters/analog-meter';
+import { blockType as GYRO_SCREEN_TYPE } from '@forth-blockly/blocks/meters/gyro-screen';
 import { blockType as RADAR_SCREEN_TYPE } from '@forth-blockly/blocks/meters/radar-screen';
 
 import { PortUtils } from '@forth-blockly/utils';
@@ -104,6 +105,7 @@ export {
 	TOGGLE_BUTTON_TYPE,
 	ANALOG_METER_TYPE,
 	RADAR_SCREEN_TYPE,
+	GYRO_SCREEN_TYPE,
 };
 
 export enum DYNAMIC_ACTIONS {
