@@ -5,7 +5,7 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
-export const blockType = 'oled_display_function';
+export const blockType = 'oled_print_string_function';
 
 const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
 
@@ -26,11 +26,6 @@ export const blockJsonDefinition = {
 			value: 0,
 		},
 		{
-			name: 'display_text',
-			text: '..Show Something..',
-			type: 'field_input',
-		},
-		{
 			name: 'font',
 			options: [
 				['1', '0'],
@@ -49,7 +44,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Xpos:  %1 Ypos:  %2 Text: %3 FontSz:%4  Port: %5',
+	message0: 'Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
@@ -58,14 +53,13 @@ export const blockJsonDefinition = {
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const port_dd = block.getFieldValue(dynamicFields.port_dropdown);
-	const oled_display_text = block.getFieldValue('display_text');
 	const oled_xscroll = '0'; // This is a constant value, as per the original code
 	const oled_xpos = block.getFieldValue('x');
 	const oled_ypos = block.getFieldValue('y');
 	const oled_font = block.getFieldValue('font');
 	const oled_invert = '0';
 	const oled_render = '1';
-	const code = `z" ${oled_display_text}" ${port_dd} c@ 1- 4 / 1+  ${oled_xscroll} ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} ss_oledwritestring `;
+	const code = ` ${port_dd} c@ 1- 4 / 1+  ${oled_xscroll} ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} ss_oledwritestring `;
 	return code;
 };
 

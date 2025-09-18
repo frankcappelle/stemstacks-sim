@@ -18,8 +18,8 @@ export const blockJsonDefinition = {
 		{
 			name: 'light_sensor_dd',
 			options: [
-				['LS1', '1'],
-				['LS2', '2'],
+				['LS1', '0'],
+				['LS2', '1'],
 			],
 			type: 'field_dropdown',
 		},
