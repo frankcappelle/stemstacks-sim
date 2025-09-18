@@ -416,9 +416,68 @@ $fffff bgColor setTextColor
 	 r@ 12 + @ 	( new y )
 	 r@ 8 + @   ( xOffset )
 	 r@ 4 + @   ( yOffset )
-	 r> @   ( size )
+	 r> @       ( size )
 	 plotRadar   (  )
 ;
+
+: drawGyroScreen { x y size }
+    x y 100 size * 100 size * 0 fillRect  ( tft_black )
+	x y 100 size * 100 size * $ffffff drawRect 
+	10 0 do x   y i 10 size * * +   100 size *   $ffffff Hline loop
+	10 0 do x i 10 size * * +   y   100 size *    $ffffff Vline loop
+;
+
+: plotOldGyro { x y xOffset yOffset size }
+      x 90 > if 90 to x then
+	  y 90 > if 90 to y then
+	  x -90 < if -90 to x then
+	  y -90 < if -90 to y then
+	  xOffset 50 size * +   x 2 / size * +  3 - 
+	  yOffset 50 size * +   y 2 /  size * -  3 -
+	  6 6 $000000 fillRect
+	  10 0 do xOffset yOffset i 10 size * * +    100 size *   $ffffff Hline loop
+	  10 0 do xOffset i 10 size * * +  yOffset   100 size *   $ffffff Vline loop  
+;
+
+: plotNewGyro { x y xOffset yOffset size }
+		x 90 > if 90 to x then
+	  y 90 > if 90 to y then
+	  x -90 < if -90 to x then
+	  y -90 < if -90 to y then
+	  xOffset 50 size * +    x 2 /  size * + 3 -   
+	  yOffset 50 size * +    y 2 /  size * - 3 -
+	  6 6 $ffffff fillRect
+;
+
+: buildGyroScreen ( x y size )
+	 0 0 4 pick 4 pick 4 pick  	
+     create , , , , ,
+	 drawGyroScreen
+	 
+	 DOES>
+	 >r
+	 r@ 16 + @	( oldx )
+	 r@ 12 + @ 	( oldy )
+	 r@ 8 + @   ( xOffset )
+	 r@ 4 + @   ( yOffset )
+	 r@ 0 + @   ( size ) 
+	PlotOldGyro
+	 
+	 r@ 12 + !  ( new y to oldy )
+	 r@ 16 + !  ( new x to oldx )
+	 
+	 r@ 16 + @	( new x )
+	 r@ 12 + @ 	( new y )
+	 r@ 8 + @   ( xOffset )
+	 r@ 4 + @   ( yOffset )
+	 r> @       ( size )
+	 plotNewGyro   (  )
+;
+
+
+
+
+
            
 \ =================================================== 
 ( void tftdrawGraph ( uint32_t x, uint32_t y, uint32_t w, uint32_t h, uint32_t bgColor, float xMin, float xMax, float yMin, float yMax, float xStart, float yStart, float cols, float rows, float xInc, uint32_t gridColor )
@@ -785,7 +844,8 @@ forth definitions
 							port c@ 1- 4 / 1+  mcpwmConfig ;
 : DC-MOTOR-INIT { port }    previewGadgets if z" /dc-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then
 							port c@ 1- 4 / 1+  mcpwmConfig ;
-: GYROSCOPE-INIT { port }   previewGadgets if z" /accelerometer.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+: GYROSCOPE-INIT { port }   previewGadgets if z" /accelerometer.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
+                            port 3 + c@  port 2 + c@  accel_I2C_Setup ;
 : LED-ARRAY-INIT { port }   previewGadgets if z" /led-array.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : HALL-EFFECT-INIT { port } previewGadgets if z" /hall-effect.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : RADAR-INIT { port }       previewGadgets if z" /radar.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
@@ -836,8 +896,6 @@ serial also
 			 then ;
 			 
           
-
-: readaccel 4 3 accel_i2c_setup 5 ms accel_read ;
 : autoload 
 	s" /sd/main.sst" file-exists? if 
 	s" /sd/main.sst" included  then 

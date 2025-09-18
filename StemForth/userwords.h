@@ -324,9 +324,6 @@ ESP32Encoder encoderP2;
 ESP32Encoder encoderP3;
 ESP32Encoder encoderP4;
 
-
-
-
 #define USER_WORDS\
   XV(Wire, "Wire1.begin", WIRE1_BEGIN, Wire1.begin(n1, n0); DROPn(2))\
   XV(Wire, "Wire1.begin0", WIRE1_BEGIN0, Wire1.begin(); DROP)\
@@ -419,7 +416,7 @@ ESP32Encoder encoderP4;
   Y(setBacklight, mcpwm_set_duty(MCPWM_UNIT_0, MCPWM_TIMER_2, MCPWM_OPR_B, n0 * 1.0);DROP)\
   Y(mcpwm_setDuty, mcpwm_set_duty(mcpwm_unit_t(n3), mcpwm_timer_t(n2), mcpwm_generator_t(n1), n0 *1.0);DROPn(4))\
   Y(accel_I2C_Setup,imu.init(n1, n0, true, 100000L); imu.start(50, MODE_ACCEL); DROPn(2))\
-  Y(accel_read, IMU_SAMPLE samp; imu.getSample(&samp);\
+  Y(getGyroscopeXY, IMU_SAMPLE samp; delay(100); imu.getSample(&samp);\
     PUSH -(atan2(samp.accel[0], sqrt(samp.accel[1]*samp.accel[1] + samp.accel[2]*samp.accel[2]))*180)/PI;\
     PUSH  (atan2(samp.accel[1], samp.accel[2])*180)/PI;)\
   Y(setupRadar,radar_setup(n1,n0);DROPn(2))\
