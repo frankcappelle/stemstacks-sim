@@ -45,7 +45,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 
 	const code =
 		statement_setup +
-		': main cls initStemStacks begin ' +
+		': main begin ' +
 		statement_loop +
 		'KEY? if EXIT THEN again ;\r ';
 

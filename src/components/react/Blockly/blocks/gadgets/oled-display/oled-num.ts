@@ -56,7 +56,9 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const oled_xpos = block.getFieldValue('x');
 	const oled_ypos = block.getFieldValue('y');
 	const oled_font = block.getFieldValue('font');
-	const code = ` ufixed s>Z ${port_dd} c@ 1- 4 / 1+  0 ${oled_xpos} ${oled_ypos} ${oled_font} ss_oledwritestring `;
+	const oled_invert = '0';
+	const oled_render = '1';
+	const code = ` str s>Z ${port_dd} c@ 1- 4 / 1+  0 ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} ss_oledwritestring `;
 	return code;
 };
 

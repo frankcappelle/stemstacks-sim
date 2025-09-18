@@ -83,7 +83,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const text_x_pos = block.getFieldValue('x_pos');
 	const text_y_pos = block.getFieldValue('y_pos');
 	const colour_color = block.getFieldValue('color');
-	var code = `0 z" ${text_label}" ${text_x_pos} ${text_y_pos} ${colour_color.replace('#', '$')} s" buildToggleButton ${text_value.replace(' ', '_')}" evaluate `;
+	var code = `0 z" ${text_label}" ${text_x_pos} ${text_y_pos} ${colour_color.replace('#', '$')} s" buildToggleButton ${`w_${text_value.replace(/ /g, '_')}`}" evaluate `;
 	return code;
 };
 
@@ -134,7 +134,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Set font
-	code += '{"command":"setFont","args":["16px arial"]}';
+	code += '{"command":"setFont","args":["9px arial"]}';
 	code += ',';
 
 	// Center text horizontally

@@ -281,7 +281,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	}
 
 	const statement_setup_blocks = generator.statementToCode(block, 'setup_blocks');
-	const code = `: initStemStacks init_ports ${preview} setPreviewGadgets drawrj45   ${dropdown_port_1}${dropdown_port_2}${dropdown_port_3}${dropdown_port_4}${dropdown_port_5}${statement_setup_blocks} ;\n`;
+	const code = `: initStemStacks init_ports cls  ${preview} setPreviewGadgets drawrj45   ${dropdown_port_1}${dropdown_port_2}${dropdown_port_3}${dropdown_port_4}${dropdown_port_5}${statement_setup_blocks} ; \ninitStemStacks \n`;
 
 	return code;
 };
