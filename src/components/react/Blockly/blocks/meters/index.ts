@@ -10,9 +10,13 @@ import {
 	blockType as radarScreenBlockID,
 	blockJsonDefinition as radarScreenblockJsonDefinition,
 } from './radar-screen';
+import {
+	blockType as gyroScreenBlockID,
+	blockJsonDefinition as gyroScreenblockJsonDefinition,
+} from './gyro-screen';
 
 // If want to define separately through defineBlocksJsonArray
-export const categoryBlocks = [analogMeterblockJsonDefinition, radarScreenblockJsonDefinition];
+export const categoryBlocks = [analogMeterblockJsonDefinition, radarScreenblockJsonDefinition, gyroScreenblockJsonDefinition];
 
 export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.METER.category,
@@ -25,6 +29,10 @@ export const METER_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: radarScreenBlockID,
+		},
+		{
+			kind: 'block',
+			type: gyroScreenBlockID,
 		},
 	],
 	icon: Gauge,
