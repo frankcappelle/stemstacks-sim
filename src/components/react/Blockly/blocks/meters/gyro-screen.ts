@@ -40,7 +40,6 @@ export const blockJsonDefinition = {
 				['Small', '1.0'],
 				['Medium', '2.0'],
 				['Large', '3.0'],
-				['Extra Large', '4.0'],
 			],
 			type: 'field_dropdown',
 		},
@@ -92,7 +91,7 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 
 	// Format as a JSON command for the canvas renderer
 	// Use the canvas drawImage function with the "meter" image ID to reference the image in the canvasImages object
-	const code = `{"command": "drawCanvasImage", "args": ["${GYRO_SCREEN_IMAGE.id}", ${posX}, ${posY}, ${90 * meterSize}, ${90 * meterSize}]}`;
+	const code = `{"command": "drawCanvasImage", "args": ["${GYRO_SCREEN_IMAGE.id}", ${posX}, ${posY}, ${100 * meterSize}, ${100 * meterSize}]}`;
 
 	return code;
 };
