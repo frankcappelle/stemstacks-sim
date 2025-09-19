@@ -199,7 +199,13 @@ $fffff bgColor setTextColor
 ( x y --  )
 : buildHSlide 2dup
    0 drawHorizSlide 0
-   create , , , DOES> >r r@ 8 + @ r@ 4 + @ r@ @  hslide dup r> ! ;
+   create , , , DOES> 
+   >r 
+   r@ 8 + @ 
+   r@ 4 + @ 
+   r@ @  
+   hslide dup 
+   r> ! ;
 
 : vSlide ( x y vol )
     TO _val
@@ -251,11 +257,13 @@ $fffff bgColor setTextColor
 ( n3,n2,fp[-1],*fp,n1,n0 )
 ( : updateAnalogMeter ; )
 ( float msz,  uint16_t x, uint16_t y, float val, float startScale, float endScale, const char *units, const char *s0, const char *s1, const char *s2, const char *s3, const char *s4 )
-( 0 0 0.0e 0.0e 100.0e z" Volts" z" 0" z" 25" z" 50" z" 75" z" 100" buildAMeter m1 )
+
 
 
 : getLightSensor { ls port }
 	port c@ ls +  analogRead ;
+
+( 0 0 0.0e 0.0e 100.0e z" Volts" z" 0" z" 25" z" 50" z" 75" z" 100" buildAMeter m1 )	
 : buildAmeter  7 pick 7 pick 3 fpick 3 fpick 3 fpick 3 fpick 0.0e create sf, sf, sf, sf, sf, , , drawAnalogMeter
 	 DOES>
 		>r  s>f 100e f/   ( change 4 digit fixed point to floating point number )
@@ -773,7 +781,7 @@ ledc
  ;
 forth definitions
 
-: readButton + c@ dup input_pullup pinmode digitalread ;
+: readButton + c@ digitalread ;
 
 
 : mcpwmConfig 
@@ -834,10 +842,18 @@ forth definitions
 	41  OF  pinnum mcpwmGPIO 0 1 1 duty mcpwm_SetDuty ENDOF
 	42  OF  pinnum mcpwmGPIO 0 1 1 duty mcpwm_SetDuty ENDOF
 	ENDCASE ;
+	
 : setPreviewGadgets to previewGadgets ;	
+
 ( GADGET INIT WORDS )
 : TEMPERATURE-INIT { port } previewGadgets if z" /temp-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
-: PUSH-BUTTON-INIT { port } previewGadgets if z" /push-button.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+: PUSH-BUTTON-INIT { port } previewGadgets if z" /push-button.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
+                            port 0 + c@ input_pullup pinmode
+							port 1 + c@ input_pullup pinmode
+							port 2 + c@ input_pullup pinmode
+							port 3 + c@ input_pullup pinmode ;
+							
+							
 : SLIDE-SWITCH-INIT { port } previewGadgets if z" /slide-switch.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : LIGHT-LEVEL-INIT { port } previewGadgets if z" /light-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : BRICK-MOTOR-INIT { port } previewGadgets if z" /brick-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
