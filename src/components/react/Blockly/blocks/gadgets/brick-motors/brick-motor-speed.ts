@@ -50,7 +50,6 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const motor_dd = block.getFieldValue('motor');
 	const direction_dd = block.getFieldValue('DIRECTION');
 	const port_dd = block.getFieldValue(dynamicFields.port_dropdown);
-	const speed_dd = block.getFieldValue('SPEED');
 	let code: string;
 	code = `${port_dd} ${direction_dd} + + ${motor_dd} + c@ swap mcpwmSetDuty `;
 	return code;
