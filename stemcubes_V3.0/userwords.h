@@ -5,9 +5,9 @@ ST7796
 #define TFT_MISO 37
 #define TFT_MOSI 35
 #define TFT_SCLK 36
-#define TFT_CS   46  // Chip select control pin
+#define TFT_CS    46   // Chip select control pin
 #define TFT_DC    45  // Data Command control pin
-#define TFT_RST   47// 47  // Reset pin (could connect to RST pin)
+#define TFT_RST   47  // Reset pin (could connect to RST pin)
 /*#define OUTPUT            0x03 
 //#define PULLUP            0x04
 //#define INPUT_PULLUP      0x05
@@ -43,10 +43,10 @@ ST7796
 TFT_eSPI tft = TFT_eSPI(320,320);
 //TFT_eSPI tft = TFT_eSPI();
 #include <TAMC_GT911.h>
-TFT_eSprite rdr = TFT_eSprite(&tft); // radar dot
+//TFT_eSprite rdr = TFT_eSprite(&tft); // radar dot
 TFT_eSprite bgSprite(&tft);
 TFT_eSprite btnSprite(&tft);
-TFT_eSprite canvas(&tft);
+//TFT_eSprite canvas(&tft);
 TFT_eSprite bar = TFT_eSprite(&tft);
 #include "ameterfloat.h" 
 #include "digiDisplay.h"

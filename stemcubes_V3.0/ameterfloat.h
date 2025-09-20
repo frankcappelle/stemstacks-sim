@@ -23,10 +23,10 @@ void drawAnalogMeter( uint16_t x, uint16_t y, float val, float M_SIZE, float sta
     if (i % 25 != 0) tl = M_SIZE*4;
 
     // Recalculate coords incase tick lenght changed
-    x0 = x + (sx * (M_SIZE*75 + tl) + M_SIZE*80);
-    y0 = y + (sy * (M_SIZE*75 + tl) + M_SIZE*100);
-    x1 = x + (sx * M_SIZE*75 + M_SIZE*80);
-    y1 = y + (sy * M_SIZE*75 + M_SIZE*100);
+    x0 = x + (sx * (M_SIZE*73 + tl) + M_SIZE*80);
+    y0 = y + (sy * (M_SIZE*73 + tl) + M_SIZE*100);
+    x1 = x + (sx * M_SIZE*73 + M_SIZE*80);
+    y1 = y + (sy * M_SIZE*73 + M_SIZE*100);
 
     // Draw tick
     tft.drawLine(x0, y0, x1, y1, TFT_BLACK);
@@ -50,8 +50,8 @@ void drawAnalogMeter( uint16_t x, uint16_t y, float val, float M_SIZE, float sta
     // Now draw the arc of the scale
     sx = cos((i + 5 - 90) * 0.0174532925);
     sy = sin((i + 5 - 90) * 0.0174532925);
-    x0 = x + (sx * M_SIZE*75 + M_SIZE*80);
-    y0 = y + (sy * M_SIZE*75 + M_SIZE*100);
+    x0 = x + (sx * M_SIZE*73 + M_SIZE*80);
+    y0 = y + (sy * M_SIZE*73 + M_SIZE*100);
     // Draw scale arc, don't draw the last part
     if (i < 50) tft.drawLine(x0, y0, x1, y1, TFT_BLACK);
   }

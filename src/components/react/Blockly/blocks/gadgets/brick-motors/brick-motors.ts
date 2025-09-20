@@ -16,7 +16,7 @@ export const dynamicFields = {
 export const blockJsonDefinition = {
 	args0: [
 		{
-			name: 'motor',
+			name: 'MOTOR',
 			options: [
 				['A', '0'],
 				['B', '1'],
@@ -26,9 +26,9 @@ export const blockJsonDefinition = {
 		{
 			name: 'DIRECTION',
 			options: [
-				['STOP', '0 0'],
-				['CW', '0 1'],
-				['CCW', '1 0'],
+				['STOP', '-1  '],
+				['CW', '1 '],
+				['CCW', '0 '],
 			],
 			type: 'field_dropdown',
 		},
@@ -47,7 +47,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Set BRICK Motor%1%2 Speed%3 At Port%4',
+	message0: 'Set BRICK Motor%1 %2 Speed%3 At Port%4',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
@@ -55,16 +55,11 @@ export const blockJsonDefinition = {
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const motor_dd = block.getFieldValue('motor');
+	const motor_dd = block.getFieldValue('MOTOR');
 	const direction_dd = block.getFieldValue('DIRECTION');
 	const port_dd = block.getFieldValue(dynamicFields.port_dropdown);
 	const speed_dd = block.getFieldValue('SPEED');
-	let code: string;
-	if (direction_dd !== -1) {
-		code = `${port_dd} ${direction_dd} + + ${motor_dd} + c@ ${speed_dd} mcpwmSetDuty `;
-	} else {
-		code = `${port_dd} ${motor_dd} + c@ 0 mcpwmSetDuty `;
-	}
+	const code = `${port_dd} ${direction_dd} + ${motor_dd} + c@ ${speed_dd} mcpwmSetDuty `;
 	return code;
 };
 

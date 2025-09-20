@@ -10,8 +10,8 @@ export const blockJsonDefinition = {
 		{
 			name: 'true_false',
 			options: [
-				['TRUE?', '0 <>'],
-				['FALSE?', '0 ='],
+				['TRUE?', '0 <> '],
+				['FALSE?', '0 = '],
 			],
 			type: 'field_dropdown',
 		},

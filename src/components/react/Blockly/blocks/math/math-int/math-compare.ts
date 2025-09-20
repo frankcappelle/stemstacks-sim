@@ -11,10 +11,10 @@ export const blockJsonDefinition = {
 			name: 'mathcompare',
 			options: [
 				['( n1 n2 -- f ) =', '= '],
-				['are not equal <>', '<> '],
-				['greater than or equal >=', '>= '],
+				['are not equal <> ', '<> '],
+				['greater than or equal >= ', '>= '],
 				['greater than >', '> '],
-				['less than or equal <=', '<= '],
+				['less than or equal <= ', '<= '],
 				['less than <', '< '],
 			],
 			type: 'field_dropdown',
@@ -35,7 +35,7 @@ export const blockJsonDefinition = {
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const dropdown_mathcompare = block.getFieldValue('mathcompare');
-	var code = `${dropdown_mathcompare}`;
+	var code = `${dropdown_mathcompare} `;
 	return code;
 };
 

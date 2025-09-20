@@ -18,10 +18,10 @@ export const blockJsonDefinition = {
 		{
 			name: 'button_pressed',
 			options: [
-				['PB1', '1'],
-				['PB2', '2'],
-				['PB3', '3'],
-				['PB4', '4'],
+				['PB1', '0'],
+				['PB2', '1'],
+				['PB3', '2'],
+				['PB4', '3'],
 			],
 			type: 'field_dropdown',
 		},
