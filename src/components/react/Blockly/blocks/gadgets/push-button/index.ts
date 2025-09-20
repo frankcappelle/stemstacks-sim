@@ -4,13 +4,15 @@ import {
 	blockType as push_button_blockID,
 	blockJsonDefinition as push_button_blockJsonDefinition,
 } from './push-button';
-
 import {
 	blockType as push_button_pushed_blockID,
 	blockJsonDefinition as push_button_pushed_blockJsonDefinition,
 } from './push-button-pushed';
 
-export const categoryBlocks = [push_button_blockJsonDefinition, push_button_pushed_blockJsonDefinition];
+export const categoryBlocks = [
+	push_button_blockJsonDefinition,
+	push_button_pushed_blockJsonDefinition,
+];
 
 export const blockIDs = [push_button_blockID, push_button_pushed_blockID];
 

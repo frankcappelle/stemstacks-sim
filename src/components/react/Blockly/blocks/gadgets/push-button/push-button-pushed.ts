@@ -7,11 +7,10 @@ export const blockType = 'push_button_pushed';
 
 export const blockJsonDefinition = {
 	args0: [
-		
-    {
-      "type": "input_dummy",
-      "name": "PUSHED?"
-    }
+		{
+			name: 'PUSHED?',
+			type: 'input_dummy',
+		},
 	],
 	colour: COLOR_MAP.GADGET.block,
 	message0: 'Push Button Pushed? %1 ',
