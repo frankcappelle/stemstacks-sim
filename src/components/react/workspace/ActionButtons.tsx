@@ -398,10 +398,12 @@ export const ContentViewer = ({
 			{/* Content Area */}
 			<div className="flex-1 min-h-0">
 				{/* Code View */}
-				{selectedValue === 'code' && <div className="h-full">{codeContent}</div>}
+				<div className={`h-full ${selectedValue !== 'code' ? 'hidden' : ''}`}>{codeContent}</div>
 
 				{/* Terminal View */}
-				{selectedValue === 'terminal' && <div className="h-full">{terminalContent}</div>}
+				<div className={`h-full ${selectedValue !== 'terminal' ? 'hidden' : ''}`}>
+					{terminalContent}
+				</div>
 			</div>
 		</div>
 	);

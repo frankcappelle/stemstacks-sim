@@ -58,6 +58,8 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const [reader, setReader] = useState<ReadableStreamDefaultReader<string> | null>(null);
 		const [writer, setWriter] = useState<WritableStreamDefaultWriter<string> | null>(null);
 		const [termDataListener, setTermDataListener] = useState<NullableDisposable>(null);
+		const [isReadLoopActive, setIsReadLoopActive] = useState(false);
+		const readLoopControllerRef = useRef<AbortController | null>(null);
 		const [isSearchVisible, setIsSearchVisible] = useState(false);
 		const [searchQuery, setSearchQuery] = useState('');
 		const searchInputRef = useRef<HTMLInputElement>(null);
@@ -327,32 +329,49 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			[isConnected, sendCommand],
 		);
 
-		// Read loop function
-		const readLoop = useCallback(async () => {
-			try {
-				while (port?.readable && reader) {
-					const { value, done } = await reader.read();
-					if (done) break;
-					if (value && terminalInstanceRef.current) {
-						terminalInstanceRef.current.write(value);
+		// Read loop function with abort controller support
+		const readLoop = useCallback(
+			async (abortController: AbortController) => {
+				try {
+					setIsReadLoopActive(true);
+					while (port?.readable && reader && !abortController.signal.aborted) {
+						const { value, done } = await reader.read();
+						if (done || abortController.signal.aborted) break;
+						if (value && terminalInstanceRef.current) {
+							terminalInstanceRef.current.write(value);
+						}
+					}
+				} catch (error) {
+					if (
+						error instanceof Error &&
+						error.name !== 'NetworkError' &&
+						!abortController.signal.aborted
+					) {
+						console.error(error);
+						if (terminalInstanceRef.current) {
+							terminalInstanceRef.current.writeln(`\r\n[ERROR] Read loop failed: ${error.message}`);
+						}
+					}
+				} finally {
+					setIsReadLoopActive(false);
+					if (!abortController.signal.aborted) {
+						reader?.releaseLock();
 					}
 				}
-			} catch (error) {
-				if (error instanceof Error && error.name !== 'NetworkError') {
-					console.error(error);
-					if (terminalInstanceRef.current) {
-						terminalInstanceRef.current.writeln(`\r\n[ERROR] Read loop failed: ${error.message}`);
-					}
-				}
-			} finally {
-				reader?.releaseLock();
-			}
-		}, [port, reader]);
+			},
+			[port, reader],
+		);
 
 		// Disconnect function
 		const disconnect = useCallback(async () => {
 			setIsConnected(false);
 			setIsConnecting(false);
+
+			// Abort the read loop
+			if (readLoopControllerRef.current) {
+				readLoopControllerRef.current.abort();
+				readLoopControllerRef.current = null;
+			}
 
 			if (termDataListener) {
 				termDataListener.dispose();
@@ -361,6 +380,13 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 			if (terminalInstanceRef.current) {
 				terminalInstanceRef.current.writeln('\r\n[SYSTEM] Port released.');
+			}
+
+			// Wait for read loop to finish before closing port
+			let attempts = 0;
+			while (isReadLoopActive && attempts < 10) {
+				await new Promise((resolve) => setTimeout(resolve, 50));
+				attempts++;
 			}
 
 			// Best-effort attempt to close the port
@@ -373,7 +399,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			setTimeout(() => {
 				location.reload();
 			}, 500); // 0.5-second delay
-		}, [termDataListener, port]);
+		}, [termDataListener, port, isReadLoopActive]);
 
 		// Connect function
 		const connect = useCallback(async () => {
@@ -447,10 +473,12 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			}
 		}, [port, connect, disconnect]);
 
-		// Start read loop when reader is available
+		// Effect to start reading when reader and port are available
 		useEffect(() => {
 			if (reader && port?.readable) {
-				readLoop();
+				// Start reading from the port with abort controller
+				readLoopControllerRef.current = new AbortController();
+				readLoop(readLoopControllerRef.current);
 			}
 		}, [reader, port, readLoop]);
 
