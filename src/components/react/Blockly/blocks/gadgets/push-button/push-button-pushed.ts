@@ -19,7 +19,7 @@ export const blockJsonDefinition = {
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
+forthGenerator.forBlock[blockType] = (_block: Block, _generator: CodeGenerator) => {
 	const code = ` 0 = `;
 	return code;
 };
