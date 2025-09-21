@@ -14,8 +14,7 @@ export const dynamicFields = {
 };
 
 export const blockJsonDefinition = {
-	args0: [
-	],
+	args0: [],
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,

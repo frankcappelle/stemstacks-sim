@@ -7,6 +7,7 @@ import { GADGET_DATA as DC_MOTOR_GADGET_DATA } from './dc-motors';
 import { GADGET_DATA as GYROSCOPE_GADGET_DATA } from './gyroscope';
 import { GADGET_DATA as LED_BANK_GADGET_DATA } from './led-array';
 import { GADGET_DATA as LIGHT_LEVEL_GADGET_DATA } from './light-sensor';
+import { GADGET_DATA as MOISTURE_GADGET_DATA } from './moisture-sensor';
 import { GADGET_DATA as OLED_DISPLAY_GADGET_DATA } from './oled-display';
 import { GADGET_DATA as PUSH_BUTTON_GADGET_DATA } from './push-button';
 import { GADGET_DATA as RADAR_GADGET_DATA } from './radar';
@@ -17,7 +18,6 @@ import { GADGET_DATA as SLIDE_SWITCH_GADGET_DATA } from './slide-switch';
 import { GADGET_DATA as SPEAKER_GADGET_DATA } from './song';
 import { GADGET_DATA as STEP_MOTOR_GADGET_DATA } from './stepper';
 import { GADGET_DATA as TEMPERATURE_GADGET_DATA } from './temperature-probe';
-import { GADGET_DATA as MOISTURE_GADGET_DATA } from './moisture-sensor';
 
 // Define the dynamic category name
 export const DYNAMIC_CATEGORY_NAME = 'Gadgets';
