@@ -21,6 +21,7 @@ import {
 	SPEAKER_PORT_IMAGE,
 	STEP_MOTOR_PORT_IMAGE,
 	TEMPERATURE_PORT_IMAGE,
+	MOISTURE_PORT_IMAGE,
 } from '@forth-blockly/blocks/setup/_images';
 
 // Define image types and their images
@@ -45,6 +46,7 @@ export const IMAGE_TYPES = {
 	SPEAKER: SPEAKER_PORT_IMAGE.name,
 	STEP_MOTOR: STEP_MOTOR_PORT_IMAGE.name,
 	TEMPERATURE: TEMPERATURE_PORT_IMAGE.name,
+	MOISTURE: MOISTURE_PORT_IMAGE.name,
 };
 
 // Store base64 images for each port type
@@ -69,6 +71,7 @@ export const IMAGES: Record<string, { id: string; base64: string }> = {
 	[IMAGE_TYPES.SPEAKER]: SPEAKER_PORT_IMAGE,
 	[IMAGE_TYPES.STEP_MOTOR]: STEP_MOTOR_PORT_IMAGE,
 	[IMAGE_TYPES.REMOTE_SOCKET]: REMOTE_SOCKET_PORT_IMAGE,
+	[IMAGE_TYPES.MOISTURE]: MOISTURE_PORT_IMAGE,
 };
 
 // Pre-load images with better error handling

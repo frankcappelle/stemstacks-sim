@@ -16,6 +16,7 @@ import {
 	GYROSCOPE_PORT_IMAGE,
 	LED_BANK_PORT_IMAGE,
 	LIGHT_LEVEL_PORT_IMAGE,
+	MOISTURE_PORT_IMAGE,
 	OLED_DISPLAY_PORT_IMAGE,
 	PUSH_BUTTON_PORT_IMAGE,
 	RADAR_PORT_IMAGE,
@@ -174,6 +175,15 @@ const PORT_OPTIONS = [
 			width: 60,
 		},
 		RADAR_PORT_IMAGE.name,
+	],
+	[
+		{
+			alt: 'Moisture',
+			height: 90,
+			src: MOISTURE_PORT_IMAGE.base64,
+			width: 60,
+		},
+		MOISTURE_PORT_IMAGE.name,
 	],
 ];
 

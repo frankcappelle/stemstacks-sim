@@ -258,7 +258,8 @@ $fffff bgColor setTextColor
 ( : updateAnalogMeter ; )
 ( float msz,  uint16_t x, uint16_t y, float val, float startScale, float endScale, const char *units, const char *s0, const char *s1, const char *s2, const char *s3, const char *s4 )
 
-
+: getMoistureSensor { port }
+	port c@ analogRead ;
 
 : getLightSensor { ls port }
 	port c@ ls +  analogRead ;
@@ -856,6 +857,7 @@ forth definitions
 							
 : SLIDE-SWITCH-INIT { port } previewGadgets if z" /slide-switch.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : LIGHT-LEVEL-INIT { port } previewGadgets if z" /light-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+: MOISTURE-SENSOR-INIT { port } previewGadgets if z" /moisture-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 : BRICK-MOTOR-INIT { port } previewGadgets if z" /brick-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
 							port c@ 1- 4 / 1+  mcpwmConfig ;
 : DC-MOTOR-INIT { port }    previewGadgets if z" /dc-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then
@@ -904,7 +906,16 @@ serial also
     LOOP 
 ; 
 			
-			
+: noType  
+     2drop  ; 
+ 
+visual  
+: xEdit 
+     ['] noType is  type  
+    edit  
+    [']  default-type  is  type  
+  ; 
+  
 
 : mountSD 40 sdinit s" /sd/main.sst" file-exists? if
              ." SD-Card Mounted! " 
