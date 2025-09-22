@@ -258,6 +258,8 @@ $fffff bgColor setTextColor
 ( : updateAnalogMeter ; )
 ( float msz,  uint16_t x, uint16_t y, float val, float startScale, float endScale, const char *units, const char *s0, const char *s1, const char *s2, const char *s3, const char *s4 )
 
+: getRotaryEncoderButton { port } port 2 + c@ digitalRead ;
+
 : getMoistureSensor { port }
 	port c@ analogRead ;
 
@@ -856,8 +858,11 @@ forth definitions
 							
 							
 : SLIDE-SWITCH-INIT { port } previewGadgets if z" /slide-switch.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : LIGHT-LEVEL-INIT { port } previewGadgets if z" /light-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : MOISTURE-SENSOR-INIT { port } previewGadgets if z" /moisture-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : BRICK-MOTOR-INIT { port } previewGadgets if z" /brick-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
 							port c@ 1- 4 / 1+  mcpwmConfig ;
 : DC-MOTOR-INIT { port }    previewGadgets if z" /dc-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then
@@ -865,7 +870,9 @@ forth definitions
 : GYROSCOPE-INIT { port }   previewGadgets if z" /accelerometer.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
                             port 3 + c@  port 2 + c@  accel_I2C_Setup ;
 : LED-ARRAY-INIT { port }   previewGadgets if z" /led-array.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : HALL-EFFECT-INIT { port } previewGadgets if z" /hall-effect.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : RADAR-INIT { port }       previewGadgets if z" /radar.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
 							port 1 + c@ port 0 + c@ setupRadar ;
 ledc also
@@ -884,6 +891,7 @@ forth
 							 port c@ 1- 4 / 1+ port 3 + c@ port 2 + c@ ss_oledInit ;
 
 : ROTARY-ENCODER-INIT { port } previewGadgets if z" /rotary-encoder.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then
+        port 2 + c@ input_pullup pinmode
 		port c@ 1 - 4 / 1 +  CASE
 				1 OF  2 1 encoderAttachP1 ENDOF
 				2 OF  6 5 encoderAttachP2 ENDOF

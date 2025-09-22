@@ -5,6 +5,10 @@ import {
 	blockJsonDefinition as preset_count_blockJsonDefinition,
 } from './preset-count';
 import {
+	blockType as re_button_blockID,
+	blockJsonDefinition as re_button_blockJsonDefinition,
+} from './re-button';
+import {
 	blockType as re_min_max_blockID,
 	blockJsonDefinition as re_min_max_blockJsonDefinition,
 } from './re-min-max';
@@ -22,6 +26,7 @@ export const categoryBlocks = [
 	preset_count_blockJsonDefinition,
 	re_min_max_blockJsonDefinition,
 	store_re_value_blockJsonDefinition,
+	re_button_blockJsonDefinition,
 ];
 
 export const blockIDs = [
@@ -29,6 +34,7 @@ export const blockIDs = [
 	preset_count_blockID,
 	re_min_max_blockID,
 	store_re_value_blockID,
+	re_button_blockID,
 ];
 
 export const GADGET_NAME = PORT_NAMES.ROTARY_ENCODER;
