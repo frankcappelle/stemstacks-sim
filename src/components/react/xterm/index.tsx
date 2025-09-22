@@ -314,7 +314,9 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const postToDevice = useCallback(
 			(code: string) => {
 				if (isConnected) {
-					sendCommand(` forget marker\r : marker ;\r ${code}\r startup: main`);
+					sendCommand(
+						` mountsd forget marker\r : marker ;\r cls\r drawrj45\r ${code} : run initstemstacks main ; startup: run\r`,
+					);
 				}
 			},
 			[isConnected, sendCommand],

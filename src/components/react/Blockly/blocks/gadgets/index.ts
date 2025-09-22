@@ -7,6 +7,7 @@ import { GADGET_DATA as DC_MOTOR_GADGET_DATA } from './dc-motors';
 import { GADGET_DATA as GYROSCOPE_GADGET_DATA } from './gyroscope';
 import { GADGET_DATA as LED_BANK_GADGET_DATA } from './led-array';
 import { GADGET_DATA as LIGHT_LEVEL_GADGET_DATA } from './light-sensor';
+import { GADGET_DATA as MOISTURE_GADGET_DATA } from './moisture-sensor';
 import { GADGET_DATA as OLED_DISPLAY_GADGET_DATA } from './oled-display';
 import { GADGET_DATA as PUSH_BUTTON_GADGET_DATA } from './push-button';
 import { GADGET_DATA as RADAR_GADGET_DATA } from './radar';
@@ -45,6 +46,8 @@ export const GADGET_REGISTRY: Record<string, GadgetData> = {
 	[STEP_MOTOR_GADGET_DATA.name]: STEP_MOTOR_GADGET_DATA,
 	[RADAR_GADGET_DATA.name]: RADAR_GADGET_DATA,
 	[REMOTE_SOCKET_GADGET_DATA.name]: REMOTE_SOCKET_GADGET_DATA,
+	[MOISTURE_GADGET_DATA.name]: MOISTURE_GADGET_DATA,
+	// Add new gadgets here
 	// Add new gadgets here
 };
 
