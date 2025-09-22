@@ -35,7 +35,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const term_word = block.getFieldValue('term_ops');
 	var code = `${term_word} `;
 	return code;
-}
+};
 
 // Define the block
 Blocks[blockType] = {

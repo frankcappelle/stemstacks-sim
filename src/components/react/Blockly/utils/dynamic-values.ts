@@ -60,6 +60,10 @@ import {
 	blockType as preset_count_type,
 } from '@/components/react/Blockly/blocks/gadgets/rotary-encoder/preset-count';
 import {
+	dynamicFields as re_button_value_dynamicFields,
+	blockType as re_button_value_type,
+} from '@/components/react/Blockly/blocks/gadgets/rotary-encoder/re-button';
+import {
 	dynamicFields as re_min_max_dynamicFields,
 	blockType as re_min_max_type,
 } from '@/components/react/Blockly/blocks/gadgets/rotary-encoder/re-min-max';
@@ -67,10 +71,6 @@ import {
 	dynamicFields as re_store_value_dynamicFields,
 	blockType as re_store_value_type,
 } from '@/components/react/Blockly/blocks/gadgets/rotary-encoder/re-store-revlaue';
-import {
-	dynamicFields as re_button_value_dynamicFields,
-	blockType as re_button_value_type,
-} from '@/components/react/Blockly/blocks/gadgets/rotary-encoder/re-button';
 import {
 	dynamicFields as rotary_encoder_dynamicFields,
 	blockType as rotary_encoder_type,
@@ -169,7 +169,7 @@ export const DEPENDENT_BLOCKS = {
 			TYPE: re_button_value_type,
 			VALUE: re_button_value_dynamicFields,
 		},
-		
+
 		// OLED Display blocks
 		{
 			TYPE: oled_circ_type,
