@@ -1,324 +1,324 @@
 {
-  "exportDate": "2025-09-17T19:48:19.142Z",
-  "frameWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "frame_setup",
-          "id": "uMKqh`jr)@iw6C9VLU}{",
-          "x": 163,
-          "y": 163,
-          "deletable": false,
-          "movable": false,
-          "fields": {
-            "preview": true,
-            "port_1": "LIGHT-LEVEL",
-            "port_2": "RC-SERVO",
-            "port_3": "",
-            "port_4": "",
-            "port_5": ""
-          }
-        }
-      ]
-    }
-  },
-  "functionWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "new_words_function_setup",
-          "id": "uMKqh`jr)@iw6C9VLU",
-          "x": 100,
-          "y": 150,
-          "deletable": false,
-          "movable": false
-        },
-        {
-          "type": "function_setup",
-          "id": "F+67UanLGDo5my:%8+ll",
-          "x": 700,
-          "y": 150,
-          "deletable": false,
-          "movable": false,
-          "inputs": {
-            "setup": {
-              "block": {
-                "type": "create_variables",
-                "id": "qea5t,Vp9dc9rk6`Ny[`",
-                "fields": {
-                  "var": "servo_pos",
-                  "var_value": 90
-                }
-              }
-            },
-            "loop": {
-              "block": {
-                "type": "light_sensor_function",
-                "id": "s;$gS]U{{TW6ecMrN(Cb",
-                "fields": {
-                  "light_sensor_dd": "0",
-                  "port_dropdown": "P1"
-                },
-                "next": {
-                  "block": {
-                    "type": "light_sensor_function",
-                    "id": "bZB$aZq?jB]NW(zlo;Ds",
-                    "fields": {
-                      "light_sensor_dd": "1",
-                      "port_dropdown": "P1"
-                    },
-                    "next": {
-                      "block": {
-                        "type": "manual_entry",
-                        "id": "LQ![|q9N{@ys!Nu+B9)q",
-                        "fields": {
-                          "my_code": "2dup"
-                        },
-                        "next": {
-                          "block": {
-                            "type": "math_words",
-                            "id": "YKYk(L[?XW=-vblP9dT;",
-                            "fields": {
-                              "mathwords": "- "
-                            },
-                            "next": {
-                              "block": {
-                                "type": "math_number",
-                                "id": "e+eEf`h],@i53b(.Ov-E",
-                                "fields": {
-                                  "get_number": 10
-                                },
-                                "next": {
-                                  "block": {
-                                    "type": "math_compare",
-                                    "id": "~IM`/+eWi[jVI*WjGy,H",
-                                    "fields": {
-                                      "mathcompare": "> "
-                                    },
-                                    "next": {
-                                      "block": {
-                                        "type": "if_then",
-                                        "id": "D#3--fG@8b5lw#DHTDEd",
-                                        "fields": {
-                                          "true_false": "0 <>"
-                                        },
-                                        "inputs": {
-                                          "if_true": {
-                                            "block": {
-                                              "type": "get_variable",
-                                              "id": "(%}S~3_4~v-x}a:dHqQ%",
-                                              "fields": {
-                                                "var_name": "servo_pos"
-                                              },
-                                              "next": {
-                                                "block": {
-                                                  "type": "math_number",
-                                                  "id": "t^Siq]h|O:mhH~lxanex",
-                                                  "fields": {
-                                                    "get_number": 1
-                                                  },
-                                                  "next": {
-                                                    "block": {
-                                                      "type": "math_words",
-                                                      "id": "16qr@`@1Vl#_Nf57uu1f",
-                                                      "fields": {
-                                                        "mathwords": "- "
-                                                      },
-                                                      "next": {
-                                                        "block": {
-                                                          "type": "set_min_max",
-                                                          "id": "5[*CIpg-7b77ALu%a`$U",
-                                                          "fields": {
-                                                            "min": 0,
-                                                            "max": 180
-                                                          },
-                                                          "next": {
-                                                            "block": {
-                                                              "type": "to_variable",
-                                                              "id": "DuLwITWJ$|8*}jiTj^]}",
-                                                              "fields": {
-                                                                "var_name": "servo_pos"
-                                                              },
-                                                              "next": {
-                                                                "block": {
-                                                                  "type": "get_variable",
-                                                                  "id": "A!Gzx=6^tk@?GTnRG~|W",
-                                                                  "fields": {
-                                                                    "var_name": "servo_pos"
-                                                                  },
-                                                                  "next": {
-                                                                    "block": {
-                                                                      "type": "rc_servo_stack",
-                                                                      "id": "EFij25a:G)NiMZiy6?Rc",
-                                                                      "fields": {
-                                                                        "rc_servo": "1",
-                                                                        "port_dropdown": "P2"
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "next": {
-                                          "block": {
-                                            "type": "math_words",
-                                            "id": "}D~)RfYOc(8nAHlxfRp!",
-                                            "fields": {
-                                              "mathwords": "- "
-                                            },
-                                            "next": {
-                                              "block": {
-                                                "type": "math_number",
-                                                "id": "D]gb5Qc`C6k#FA6Q3:+Y",
-                                                "fields": {
-                                                  "get_number": -10
-                                                },
-                                                "next": {
-                                                  "block": {
-                                                    "type": "math_compare",
-                                                    "id": "n+gsG}P#`oqaQa1Rcj+T",
-                                                    "fields": {
-                                                      "mathcompare": "< "
-                                                    },
-                                                    "next": {
-                                                      "block": {
-                                                        "type": "if_then",
-                                                        "id": "x;[dNR/y{5g-hP,U,t#n",
-                                                        "fields": {
-                                                          "true_false": "0 <>"
-                                                        },
-                                                        "inputs": {
-                                                          "if_true": {
-                                                            "block": {
-                                                              "type": "get_variable",
-                                                              "id": "}a4d3BV?AmoZ/;}s`)(0",
-                                                              "fields": {
-                                                                "var_name": "servo_pos"
-                                                              },
-                                                              "next": {
-                                                                "block": {
-                                                                  "type": "math_number",
-                                                                  "id": "p]p^ZJ#:O$P+#jeK;V+0",
-                                                                  "fields": {
-                                                                    "get_number": 1
-                                                                  },
-                                                                  "next": {
-                                                                    "block": {
-                                                                      "type": "math_words",
-                                                                      "id": "xUqxWIU9qA*asrY90X%6",
-                                                                      "fields": {
-                                                                        "mathwords": "+ "
-                                                                      },
-                                                                      "next": {
-                                                                        "block": {
-                                                                          "type": "set_min_max",
-                                                                          "id": "SQ|LZ3gOwYUNhjhBLwrC",
-                                                                          "fields": {
-                                                                            "min": 0,
-                                                                            "max": 180
-                                                                          },
-                                                                          "next": {
-                                                                            "block": {
-                                                                              "type": "to_variable",
-                                                                              "id": "/A]S!.Lq8sEZ)(%.F!/j",
-                                                                              "fields": {
-                                                                                "var_name": "servo_pos"
-                                                                              },
-                                                                              "next": {
-                                                                                "block": {
-                                                                                  "type": "get_variable",
-                                                                                  "id": "%GthQk:n/.i4Cfs,k!.n",
-                                                                                  "fields": {
-                                                                                    "var_name": "servo_pos"
-                                                                                  },
-                                                                                  "next": {
-                                                                                    "block": {
-                                                                                      "type": "rc_servo_stack",
-                                                                                      "id": "K1^gRS5pa],;@!TcpA5a",
-                                                                                      "fields": {
-                                                                                        "rc_servo": "1",
-                                                                                        "port_dropdown": "P2"
-                                                                                      }
-                                                                                    }
-                                                                                  }
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "next": {
-                                                          "block": {
-                                                            "type": "ms_delay",
-                                                            "id": "|A0qu]oro^A=j~V/S{;N",
-                                                            "fields": {
-                                                              "ms_delay": 50
-                                                            },
-                                                            "next": {
-                                                              "block": {
-                                                                "type": "get_variable",
-                                                                "id": ")y,}WIH973t[r)4:k2_3",
-                                                                "fields": {
-                                                                  "var_name": "servo_pos"
-                                                                },
-                                                                "next": {
-                                                                  "block": {
-                                                                    "type": "manual_entry",
-                                                                    "id": "aMHWE4yp32meMLbDIh3n",
-                                                                    "fields": {
-                                                                      "my_code": ". cr"
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "version": "1.0"
+	"exportDate": "2025-09-17T19:48:19.142Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "LIGHT-LEVEL",
+						"port_2": "RC-SERVO",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"light_sensor_dd": "0",
+									"port_dropdown": "P1"
+								},
+								"id": "s;$gS]U{{TW6ecMrN(Cb",
+								"next": {
+									"block": {
+										"fields": {
+											"light_sensor_dd": "1",
+											"port_dropdown": "P1"
+										},
+										"id": "bZB$aZq?jB]NW(zlo;Ds",
+										"next": {
+											"block": {
+												"fields": {
+													"my_code": "2dup"
+												},
+												"id": "LQ![|q9N{@ys!Nu+B9)q",
+												"next": {
+													"block": {
+														"fields": {
+															"mathwords": "- "
+														},
+														"id": "YKYk(L[?XW=-vblP9dT;",
+														"next": {
+															"block": {
+																"fields": {
+																	"get_number": 10
+																},
+																"id": "e+eEf`h],@i53b(.Ov-E",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"mathcompare": "> "
+																		},
+																		"id": "~IM`/+eWi[jVI*WjGy,H",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"true_false": "0 <>"
+																				},
+																				"id": "D#3--fG@8b5lw#DHTDEd",
+																				"inputs": {
+																					"if_true": {
+																						"block": {
+																							"fields": {
+																								"var_name": "servo_pos"
+																							},
+																							"id": "(%}S~3_4~v-x}a:dHqQ%",
+																							"next": {
+																								"block": {
+																									"fields": {
+																										"get_number": 1
+																									},
+																									"id": "t^Siq]h|O:mhH~lxanex",
+																									"next": {
+																										"block": {
+																											"fields": {
+																												"mathwords": "- "
+																											},
+																											"id": "16qr@`@1Vl#_Nf57uu1f",
+																											"next": {
+																												"block": {
+																													"fields": {
+																														"max": 180,
+																														"min": 0
+																													},
+																													"id": "5[*CIpg-7b77ALu%a`$U",
+																													"next": {
+																														"block": {
+																															"fields": {
+																																"var_name": "servo_pos"
+																															},
+																															"id": "DuLwITWJ$|8*}jiTj^]}",
+																															"next": {
+																																"block": {
+																																	"fields": {
+																																		"var_name": "servo_pos"
+																																	},
+																																	"id": "A!Gzx=6^tk@?GTnRG~|W",
+																																	"next": {
+																																		"block": {
+																																			"fields": {
+																																				"port_dropdown": "P2",
+																																				"rc_servo": "1"
+																																			},
+																																			"id": "EFij25a:G)NiMZiy6?Rc",
+																																			"type": "rc_servo_stack"
+																																		}
+																																	},
+																																	"type": "get_variable"
+																																}
+																															},
+																															"type": "to_variable"
+																														}
+																													},
+																													"type": "set_min_max"
+																												}
+																											},
+																											"type": "math_words"
+																										}
+																									},
+																									"type": "math_number"
+																								}
+																							},
+																							"type": "get_variable"
+																						}
+																					}
+																				},
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"mathwords": "- "
+																						},
+																						"id": "}D~)RfYOc(8nAHlxfRp!",
+																						"next": {
+																							"block": {
+																								"fields": {
+																									"get_number": -10
+																								},
+																								"id": "D]gb5Qc`C6k#FA6Q3:+Y",
+																								"next": {
+																									"block": {
+																										"fields": {
+																											"mathcompare": "< "
+																										},
+																										"id": "n+gsG}P#`oqaQa1Rcj+T",
+																										"next": {
+																											"block": {
+																												"fields": {
+																													"true_false": "0 <>"
+																												},
+																												"id": "x;[dNR/y{5g-hP,U,t#n",
+																												"inputs": {
+																													"if_true": {
+																														"block": {
+																															"fields": {
+																																"var_name": "servo_pos"
+																															},
+																															"id": "}a4d3BV?AmoZ/;}s`)(0",
+																															"next": {
+																																"block": {
+																																	"fields": {
+																																		"get_number": 1
+																																	},
+																																	"id": "p]p^ZJ#:O$P+#jeK;V+0",
+																																	"next": {
+																																		"block": {
+																																			"fields": {
+																																				"mathwords": "+ "
+																																			},
+																																			"id": "xUqxWIU9qA*asrY90X%6",
+																																			"next": {
+																																				"block": {
+																																					"fields": {
+																																						"max": 180,
+																																						"min": 0
+																																					},
+																																					"id": "SQ|LZ3gOwYUNhjhBLwrC",
+																																					"next": {
+																																						"block": {
+																																							"fields": {
+																																								"var_name": "servo_pos"
+																																							},
+																																							"id": "/A]S!.Lq8sEZ)(%.F!/j",
+																																							"next": {
+																																								"block": {
+																																									"fields": {
+																																										"var_name": "servo_pos"
+																																									},
+																																									"id": "%GthQk:n/.i4Cfs,k!.n",
+																																									"next": {
+																																										"block": {
+																																											"fields": {
+																																												"port_dropdown": "P2",
+																																												"rc_servo": "1"
+																																											},
+																																											"id": "K1^gRS5pa],;@!TcpA5a",
+																																											"type": "rc_servo_stack"
+																																										}
+																																									},
+																																									"type": "get_variable"
+																																								}
+																																							},
+																																							"type": "to_variable"
+																																						}
+																																					},
+																																					"type": "set_min_max"
+																																				}
+																																			},
+																																			"type": "math_words"
+																																		}
+																																	},
+																																	"type": "math_number"
+																																}
+																															},
+																															"type": "get_variable"
+																														}
+																													}
+																												},
+																												"next": {
+																													"block": {
+																														"fields": {
+																															"ms_delay": 50
+																														},
+																														"id": "|A0qu]oro^A=j~V/S{;N",
+																														"next": {
+																															"block": {
+																																"fields": {
+																																	"var_name": "servo_pos"
+																																},
+																																"id": ")y,}WIH973t[r)4:k2_3",
+																																"next": {
+																																	"block": {
+																																		"fields": {
+																																			"my_code": ". cr"
+																																		},
+																																		"id": "aMHWE4yp32meMLbDIh3n",
+																																		"type": "manual_entry"
+																																	}
+																																},
+																																"type": "get_variable"
+																															}
+																														},
+																														"type": "ms_delay"
+																													}
+																												},
+																												"type": "if_then"
+																											}
+																										},
+																										"type": "math_compare"
+																									}
+																								},
+																								"type": "math_number"
+																							}
+																						},
+																						"type": "math_words"
+																					}
+																				},
+																				"type": "if_then"
+																			}
+																		},
+																		"type": "math_compare"
+																	}
+																},
+																"type": "math_number"
+															}
+														},
+														"type": "math_words"
+													}
+												},
+												"type": "manual_entry"
+											}
+										},
+										"type": "light_sensor_function"
+									}
+								},
+								"type": "light_sensor_function"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"var": "servo_pos",
+									"var_value": 90
+								},
+								"id": "qea5t,Vp9dc9rk6`Ny[`",
+								"type": "create_variables"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
 }

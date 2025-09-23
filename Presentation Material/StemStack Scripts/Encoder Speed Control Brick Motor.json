@@ -1,111 +1,111 @@
 {
-  "exportDate": "2025-09-19T15:27:42.403Z",
-  "frameWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "frame_setup",
-          "id": "uMKqh`jr)@iw6C9VLU}{",
-          "x": 163,
-          "y": 163,
-          "deletable": false,
-          "movable": false,
-          "fields": {
-            "preview": false,
-            "port_1": "ROTARY-ENCODER",
-            "port_2": "BRICK-MOTOR",
-            "port_3": "",
-            "port_4": "",
-            "port_5": ""
-          }
-        }
-      ]
-    }
-  },
-  "functionWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "new_words_function_setup",
-          "id": "uMKqh`jr)@iw6C9VLU",
-          "x": 100,
-          "y": 150,
-          "deletable": false,
-          "movable": false
-        },
-        {
-          "type": "function_setup",
-          "id": "F+67UanLGDo5my:%8+ll",
-          "x": 700,
-          "y": 150,
-          "deletable": false,
-          "movable": false,
-          "inputs": {
-            "setup": {
-              "block": {
-                "type": "preset_count",
-                "id": "9@:2RO9gbs8F1#mjC808",
-                "fields": {
-                  "precount": 0,
-                  "port_dropdown": "P1"
-                }
-              }
-            },
-            "loop": {
-              "block": {
-                "type": "rotary-encoder_function",
-                "id": "%jrAc3kx.})0/pmRK#k^",
-                "fields": {
-                  "port_dropdown": "P1"
-                },
-                "next": {
-                  "block": {
-                    "type": "re_min_max",
-                    "id": "crmOD$6Lrw#yYhB.|2!8",
-                    "fields": {
-                      "min": 0,
-                      "max": 100,
-                      "port_dropdown": "P1"
-                    },
-                    "next": {
-                      "block": {
-                        "type": "manual_entry",
-                        "id": "2|[7q[PnaVNolV[:Y4!Y",
-                        "fields": {
-                          "my_code": "dup . cr"
-                        },
-                        "next": {
-                          "block": {
-                            "type": "brick_motor_speed",
-                            "id": "X[;,0=}HYE$s9$Q`_DGB",
-                            "fields": {
-                              "motor": "0",
-                              "DIRECTION": "0 1",
-                              "port_dropdown": "P2"
-                            },
-                            "next": {
-                              "block": {
-                                "type": "ms_delay",
-                                "id": "J2ieIx=)|_m6-::MRIt{",
-                                "fields": {
-                                  "ms_delay": 25
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "version": "1.0"
+	"exportDate": "2025-09-19T15:27:42.403Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "ROTARY-ENCODER",
+						"port_2": "BRICK-MOTOR",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": false
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1"
+								},
+								"id": "%jrAc3kx.})0/pmRK#k^",
+								"next": {
+									"block": {
+										"fields": {
+											"max": 100,
+											"min": 0,
+											"port_dropdown": "P1"
+										},
+										"id": "crmOD$6Lrw#yYhB.|2!8",
+										"next": {
+											"block": {
+												"fields": {
+													"my_code": "dup . cr"
+												},
+												"id": "2|[7q[PnaVNolV[:Y4!Y",
+												"next": {
+													"block": {
+														"fields": {
+															"DIRECTION": "0 1",
+															"motor": "0",
+															"port_dropdown": "P2"
+														},
+														"id": "X[;,0=}HYE$s9$Q`_DGB",
+														"next": {
+															"block": {
+																"fields": {
+																	"ms_delay": 25
+																},
+																"id": "J2ieIx=)|_m6-::MRIt{",
+																"type": "ms_delay"
+															}
+														},
+														"type": "brick_motor_speed"
+													}
+												},
+												"type": "manual_entry"
+											}
+										},
+										"type": "re_min_max"
+									}
+								},
+								"type": "rotary-encoder_function"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1",
+									"precount": 0
+								},
+								"id": "9@:2RO9gbs8F1#mjC808",
+								"type": "preset_count"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
 }

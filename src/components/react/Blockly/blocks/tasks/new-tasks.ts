@@ -12,34 +12,34 @@ export const blockJsonDefinition = {
 			text: 'NewTask',
 			type: 'field_input',
 		},
-    {
-      "type": "input_dummy",
-      "name": "LABEL_BEGIN"
-    },
-	 {
-      "type": "input_dummy",
-      "name": "LABEL"
-    },
-    {
-      "type": "input_statement",
-      "name": "task"
-    },
-    {
-      "type": "input_dummy",
-      "name": "LABEL_AGAIN"
-    },
-    {
-      "type": "field_number",
-      "name": "INTERVAL",
-      "value": 1000,
-      "min": 50
-    },
-    {
-      "type": "input_dummy",
-      "name": "REPEAT"
-    }
-  ],
-  colour: COLOR_MAP.WORDS.block,
+		{
+			name: 'LABEL_BEGIN',
+			type: 'input_dummy',
+		},
+		{
+			name: 'LABEL',
+			type: 'input_dummy',
+		},
+		{
+			name: 'task',
+			type: 'input_statement',
+		},
+		{
+			name: 'LABEL_AGAIN',
+			type: 'input_dummy',
+		},
+		{
+			min: 50,
+			name: 'INTERVAL',
+			type: 'field_number',
+			value: 1000,
+		},
+		{
+			name: 'REPEAT',
+			type: 'input_dummy',
+		},
+	],
+	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: ' New Task : %1  %2 Begin%3  %4 Again ;  %5Task Interval:%6 %7',
 	nextStatement: null,
@@ -47,7 +47,6 @@ export const blockJsonDefinition = {
 	tooltip: 'Task Name',
 	type: blockType,
 };
-
 
 forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
 	const text_new_task = block.getFieldValue('new_task_name');
