@@ -1,0 +1,231 @@
+{
+  "exportDate": "2025-09-20T12:40:22.981Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "TEMPERATURE",
+            "port_2": "ROTARY-ENCODER",
+            "port_3": "BRICK-MOTOR",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "analog_meter",
+                "id": "bu#I$3$STI%e~!t!W6$K",
+                "fields": {
+                  "value": "M1",
+                  "meter_size": "2.0",
+                  "label": "C",
+                  "pos_x": 0,
+                  "pos_y": 160,
+                  "scale_start": 0,
+                  "scale_end": 100
+                },
+                "next": {
+                  "block": {
+                    "type": "analog_meter",
+                    "id": "i?n!kGT:IOPAZdiGx7|-",
+                    "fields": {
+                      "value": "M2",
+                      "meter_size": "2.0",
+                      "label": "Set C",
+                      "pos_x": 0,
+                      "pos_y": 0,
+                      "scale_start": 0,
+                      "scale_end": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "setup": {
+              "block": {
+                "type": "preset_count",
+                "id": "_f[8^H~@|(UUTUFs]Hhq",
+                "fields": {
+                  "precount": 50,
+                  "port_dropdown": "P2"
+                }
+              }
+            },
+            "loop": {
+              "block": {
+                "type": "temperature_probe",
+                "id": "*=!,+HF!fCO9xc:JP?$T",
+                "fields": {
+                  "OPTION": "0",
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "stack_ops",
+                    "id": "A;?Gf1YxO6+DFR]CoDT+",
+                    "fields": {
+                      "stack_ops": "DUP"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "set_widget_words_dropdown",
+                        "id": "2OK*0M,kc#Kg0hc0?gm_",
+                        "fields": {
+                          "set_widget_dropdown": "w_M1"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "rotary-encoder_function",
+                            "id": "I,2/MENJ5cblF;cBWhU%",
+                            "fields": {
+                              "port_dropdown": "P2"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "re_min_max",
+                                "id": "y,3@XmUSRV%G/2#ba_}X",
+                                "fields": {
+                                  "min": 0,
+                                  "max": 100,
+                                  "port_dropdown": "P2"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "DGeEbq5JiWQAgZ$$xRxQ",
+                                    "fields": {
+                                      "get_number": 50
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "math_words",
+                                        "id": "Zfqs0vM:n}`p51eg}=BU",
+                                        "fields": {
+                                          "mathwords": "* "
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "stack_ops",
+                                            "id": "?9TSZ_+1q,g4kYKzQEf|",
+                                            "fields": {
+                                              "stack_ops": "DUP"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "set_widget_words_dropdown",
+                                                "id": ";#jb,A4%FB~ax[-m:qd%",
+                                                "fields": {
+                                                  "set_widget_dropdown": "w_M2"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "math_compare",
+                                                    "id": "tIFSs5^2,|wog]2Z=Hr~",
+                                                    "fields": {
+                                                      "mathcompare": ">= "
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "if_else_then",
+                                                        "id": "aP5Y$u8!mVr;7iFWElWR",
+                                                        "fields": {
+                                                          "true_false": "0 <> "
+                                                        },
+                                                        "inputs": {
+                                                          "if_true": {
+                                                            "block": {
+                                                              "type": "brick_motor_control",
+                                                              "id": "*mD0[,F:Fzh%:[WZ0@a$",
+                                                              "fields": {
+                                                                "MOTOR": "0",
+                                                                "DIRECTION": "1 ",
+                                                                "SPEED": 100,
+                                                                "port_dropdown": "P3"
+                                                              }
+                                                            }
+                                                          },
+                                                          "if_false": {
+                                                            "block": {
+                                                              "type": "brick_motor_control",
+                                                              "id": "a%x{4;paL3M?***lG`gt",
+                                                              "fields": {
+                                                                "MOTOR": "0",
+                                                                "DIRECTION": "1 ",
+                                                                "SPEED": 0,
+                                                                "port_dropdown": "P3"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "ms_delay",
+                                                            "id": "Eke^H948^b!x^9597yFC",
+                                                            "fields": {
+                                                              "ms_delay": 100
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

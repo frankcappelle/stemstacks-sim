@@ -1,0 +1,93 @@
+{
+  "exportDate": "2025-09-19T14:02:34.242Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "GYROSCOPE",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "gyro_screen",
+                "id": "TeFS/Mh2/9-dG}@g5{C|",
+                "fields": {
+                  "value": "GYRO1",
+                  "meter_size": "1.0",
+                  "pos_x": 0,
+                  "pos_y": 64
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "gyroscope_function",
+                "id": "YNZW7MSSPs6l.qAa.UAs",
+                "fields": {
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "set_widget_words_dropdown",
+                    "id": "8l+-9lrFGEzI_qNgJ-r?",
+                    "fields": {
+                      "set_widget_dropdown": "w_GYRO1"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "ms_delay",
+                        "id": "aVCqAR3sZ8gUNl^rE-]=",
+                        "fields": {
+                          "ms_delay": 100
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

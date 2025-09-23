@@ -1,0 +1,174 @@
+{
+  "exportDate": "2025-09-15T13:38:19.796Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "RADAR",
+            "port_2": "LED-ARRAY",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "radar_screen",
+                "id": "P$CE*l-_apD+Y`SJQU}$",
+                "fields": {
+                  "value": "RDR1",
+                  "meter_size": "4.0",
+                  "pos_x": 0,
+                  "pos_y": 64
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "get_radar_function",
+                "id": "m../FapX!gF@qD|kUF}:",
+                "fields": {
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "set_widget_words_dropdown",
+                    "id": "2Wa~99h=EqA.xX,S5b+`",
+                    "fields": {
+                      "set_widget_dropdown": "w_RDR1"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "get_radar_function",
+                        "id": "^u-+}EMyq)_XFo*yYMO.",
+                        "fields": {
+                          "port_dropdown": "P1"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "stack_ops",
+                            "id": "g22yCP2UY?;3h=.UyVyM",
+                            "fields": {
+                              "stack_ops": "SWAP"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "stack_ops",
+                                "id": "P?$061!Il?{?U}eK#Ld;",
+                                "fields": {
+                                  "stack_ops": "DROP"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "math_number",
+                                    "id": "ql:N$BZyYpi8J,3Tr{1H",
+                                    "fields": {
+                                      "get_number": 2000
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "math_compare",
+                                        "id": "f$:YoS0#0wBtXn]}KyT~",
+                                        "fields": {
+                                          "mathcompare": "<= "
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "if_else_then",
+                                            "id": "^Pm,YTjI1z}qN}fd:b3W",
+                                            "fields": {
+                                              "true_false": "0 <>"
+                                            },
+                                            "inputs": {
+                                              "if_true": {
+                                                "block": {
+                                                  "type": "bit_grid_led_array",
+                                                  "id": "^*}~6RB!0mCIqC{RyxNf",
+                                                  "fields": {
+                                                    "FIELDNAME": [
+                                                      [
+                                                        1,
+                                                        1,
+                                                        1,
+                                                        1
+                                                      ]
+                                                    ],
+                                                    "port_dropdown": "P2"
+                                                  }
+                                                }
+                                              },
+                                              "if_false": {
+                                                "block": {
+                                                  "type": "bit_grid_led_array",
+                                                  "id": "}1QOTaOew!++d%w@wMz_",
+                                                  "fields": {
+                                                    "FIELDNAME": [
+                                                      [
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        0
+                                                      ]
+                                                    ],
+                                                    "port_dropdown": "P2"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

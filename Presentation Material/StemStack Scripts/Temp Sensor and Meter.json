@@ -1,0 +1,97 @@
+{
+  "exportDate": "2025-09-19T14:44:24.170Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "TEMPERATURE",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "analog_meter",
+                "id": "x3j@Lbip8s4h8.{7/$9c",
+                "fields": {
+                  "value": "TEMP",
+                  "meter_size": "2.0",
+                  "label": "C",
+                  "pos_x": 0,
+                  "pos_y": 115,
+                  "scale_start": 15,
+                  "scale_end": 35
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "temperature_probe",
+                "id": "66;jUcQIJ4a$q$4Ka6KY",
+                "fields": {
+                  "OPTION": "0",
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "set_widget_words_dropdown",
+                    "id": "4rG:n~`sk,0=+N6f4HZC",
+                    "fields": {
+                      "set_widget_dropdown": "w_TEMP"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "ms_delay",
+                        "id": "v3,;4D?:zmc{pqqR$o:=",
+                        "fields": {
+                          "ms_delay": 100
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

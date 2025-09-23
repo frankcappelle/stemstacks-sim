@@ -1,0 +1,101 @@
+{
+  "exportDate": "2025-09-17T20:58:46.487Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "TEMPERATURE",
+            "port_2": "OLED-DISPLAY",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "setup": {
+              "block": {
+                "type": "oled_cls_function",
+                "id": "*XwIyIB}awFG?;dKlG{+",
+                "fields": {
+                  "port_dropdown": "P2"
+                }
+              }
+            },
+            "loop": {
+              "block": {
+                "type": "temperature_probe",
+                "id": "-+lj9P-.|8JXa-ESw{yF",
+                "fields": {
+                  "OPTION": "0",
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "manual_entry",
+                    "id": "7Xa{K_m{}ciA~kB/tuEq",
+                    "fields": {
+                      "my_code": "<# # # 46 hold #S #>  s>z"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "oled_print_string_function",
+                        "id": "71L4Nk3|$T;,J-ppiOpI",
+                        "fields": {
+                          "x": 0,
+                          "y": 0,
+                          "font": "4",
+                          "port_dropdown": "P2"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "ms_delay",
+                            "id": "xX_Bl0C9lH|[siOC=xd2",
+                            "fields": {
+                              "ms_delay": 200
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

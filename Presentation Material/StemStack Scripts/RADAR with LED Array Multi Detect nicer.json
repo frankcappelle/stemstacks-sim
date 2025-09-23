@@ -1,0 +1,340 @@
+{
+  "exportDate": "2025-09-15T19:29:25.387Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": false,
+            "port_1": "RADAR",
+            "port_2": "LED-ARRAY",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "radar_screen",
+                "id": "P$CE*l-_apD+Y`SJQU}$",
+                "fields": {
+                  "value": "RDR1",
+                  "meter_size": "4.0",
+                  "pos_x": 0,
+                  "pos_y": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "get_radar_function",
+                "id": "m../FapX!gF@qD|kUF}:",
+                "fields": {
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "stack_ops",
+                    "id": "6R(5/Ogcg-Z2Kf^G1g$g",
+                    "fields": {
+                      "stack_ops": "DUP"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "stack_ops",
+                        "id": "P?$061!Il?{?U}eK#Ld;",
+                        "fields": {
+                          "stack_ops": "ROT"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "stack_ops",
+                            "id": "g22yCP2UY?;3h=.UyVyM",
+                            "fields": {
+                              "stack_ops": "ROT"
+                            },
+                            "next": {
+                              "block": {
+                                "type": "set_widget_words_dropdown",
+                                "id": "2Wa~99h=EqA.xX,S5b+`",
+                                "fields": {
+                                  "set_widget_dropdown": "w_RDR1"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "stack_ops",
+                                    "id": "jWte#JBthnV|NK+3N~j2",
+                                    "fields": {
+                                      "stack_ops": "DUP"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": ":Ddbx+:99PMZe}7:LeYF",
+                                        "fields": {
+                                          "get_number": 1000
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "math_compare",
+                                            "id": "uw*3jf)5i,y!r[/975l7",
+                                            "fields": {
+                                              "mathcompare": "<= "
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "if_else_then",
+                                                "id": "hC+vt0SxBea]hY6x{v(]",
+                                                "fields": {
+                                                  "true_false": "0 <>"
+                                                },
+                                                "inputs": {
+                                                  "if_true": {
+                                                    "block": {
+                                                      "type": "bit_grid_led_array",
+                                                      "id": "Vj7Fgz/6m@[cqBJPS^O|",
+                                                      "fields": {
+                                                        "FIELDNAME": [
+                                                          [
+                                                            1,
+                                                            0,
+                                                            0,
+                                                            0
+                                                          ]
+                                                        ],
+                                                        "port_dropdown": "P2"
+                                                      }
+                                                    }
+                                                  },
+                                                  "if_false": {
+                                                    "block": {
+                                                      "type": "stack_ops",
+                                                      "id": "P#/Vz%hmd}cT?;{Gv$dc",
+                                                      "fields": {
+                                                        "stack_ops": "DUP"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "math_number",
+                                                          "id": "ZCOJ?,pHdvOfWbul@.t#",
+                                                          "fields": {
+                                                            "get_number": 2000
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "math_compare",
+                                                              "id": ")MDZQviWpv|+A2#SeM42",
+                                                              "fields": {
+                                                                "mathcompare": "<= "
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "if_else_then",
+                                                                  "id": "~CZZfa7RwG9jF!9gxKf!",
+                                                                  "fields": {
+                                                                    "true_false": "0 <>"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "if_true": {
+                                                                      "block": {
+                                                                        "type": "bit_grid_led_array",
+                                                                        "id": "lc=qg=~UZbBUPK-BB9U4",
+                                                                        "fields": {
+                                                                          "FIELDNAME": [
+                                                                            [
+                                                                              0,
+                                                                              1,
+                                                                              0,
+                                                                              0
+                                                                            ]
+                                                                          ],
+                                                                          "port_dropdown": "P2"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "if_false": {
+                                                                      "block": {
+                                                                        "type": "stack_ops",
+                                                                        "id": "UM}Bg:;G3P:(?@]2D|wl",
+                                                                        "fields": {
+                                                                          "stack_ops": "DUP"
+                                                                        },
+                                                                        "next": {
+                                                                          "block": {
+                                                                            "type": "math_number",
+                                                                            "id": "d`Kg)p^.DUJQb|1.vjuT",
+                                                                            "fields": {
+                                                                              "get_number": 3000
+                                                                            },
+                                                                            "next": {
+                                                                              "block": {
+                                                                                "type": "math_compare",
+                                                                                "id": "guNu+MSVM!%Tzy31}}IL",
+                                                                                "fields": {
+                                                                                  "mathcompare": "<= "
+                                                                                },
+                                                                                "next": {
+                                                                                  "block": {
+                                                                                    "type": "if_else_then",
+                                                                                    "id": "Pl;1`t!vNXS/l#y{N//P",
+                                                                                    "fields": {
+                                                                                      "true_false": "0 <>"
+                                                                                    },
+                                                                                    "inputs": {
+                                                                                      "if_true": {
+                                                                                        "block": {
+                                                                                          "type": "bit_grid_led_array",
+                                                                                          "id": "Sat`2d#@N%8A69tN}.zx",
+                                                                                          "fields": {
+                                                                                            "FIELDNAME": [
+                                                                                              [
+                                                                                                0,
+                                                                                                0,
+                                                                                                1,
+                                                                                                0
+                                                                                              ]
+                                                                                            ],
+                                                                                            "port_dropdown": "P2"
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "if_false": {
+                                                                                        "block": {
+                                                                                          "type": "stack_ops",
+                                                                                          "id": "9b%Xq$w(-W@_lM,}veB|",
+                                                                                          "fields": {
+                                                                                            "stack_ops": "DUP"
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "math_number",
+                                                                                              "id": "|G`l[R6k{Ct$8E$x9{.j",
+                                                                                              "fields": {
+                                                                                                "get_number": 4000
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "math_compare",
+                                                                                                  "id": "K8U/.JCo;Yem(3ka$y;L",
+                                                                                                  "fields": {
+                                                                                                    "mathcompare": "<= "
+                                                                                                  },
+                                                                                                  "next": {
+                                                                                                    "block": {
+                                                                                                      "type": "if_else_then",
+                                                                                                      "id": "m4j7Xs{@FZ{)zfAsN:0P",
+                                                                                                      "fields": {
+                                                                                                        "true_false": "0 <>"
+                                                                                                      },
+                                                                                                      "inputs": {
+                                                                                                        "if_true": {
+                                                                                                          "block": {
+                                                                                                            "type": "bit_grid_led_array",
+                                                                                                            "id": "w-Y8RPEwAWV.SZT(*RO^",
+                                                                                                            "fields": {
+                                                                                                              "FIELDNAME": [
+                                                                                                                [
+                                                                                                                  0,
+                                                                                                                  0,
+                                                                                                                  0,
+                                                                                                                  1
+                                                                                                                ]
+                                                                                                              ],
+                                                                                                              "port_dropdown": "P2"
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "stack_ops",
+                                                                      "id": "W+J)AWFLq)0)#l?_Emrl",
+                                                                      "fields": {
+                                                                        "stack_ops": "DROP"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}
