@@ -52,7 +52,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const text_new_task = block.getFieldValue('new_task_name');
 	const text_interval = block.getFieldValue('INTERVAL');
 	const statements_container = generator.statementToCode(block, 'task');
-	const code = `: _${text_new_task.replace(/ /g, '_')} Begin ${statements_container.replace(/ /, '')} ${text_interval} ms Again ;\n`;
+	const code = `: _${text_new_task.replace(/ /g, '_')} Begin ${statements_container.replace(/ /, '')} ${text_interval} ms Again ;\r`;
 	return code;
 };
 

@@ -314,8 +314,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const postToDevice = useCallback(
 			(code: string) => {
 				if (isConnected) {
-					sendCommand(
-						` mountsd forget marker\r : marker ;\r cls\r drawrj45\r ${code} : run initstemstacks main ; startup: run\r`,
+					sendCommand(` mountsd forget marker\r : marker ;\r cls\r drawrj45\r ${code} : run initstemstacks main ; startup: run\r\n`,
 					);
 				}
 			},
@@ -325,7 +324,8 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 		const sendToCube = useCallback(
 			(code: string) => {
 				if (isConnected) {
-					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${code}`);
+					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${code} `);
+					console.log('Sent to Cube:', code);
 				}
 			},
 			[isConnected, sendCommand],

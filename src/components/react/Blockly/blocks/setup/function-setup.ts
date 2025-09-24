@@ -43,7 +43,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator): s
 	const statement_setup: string = generator.statementToCode(block, 'setup');
 	const statement_loop: string = generator.statementToCode(block, 'loop');
 
-	const code = ` ${statement_setup} : main  begin ${statement_loop}KEY? if init_ports EXIT  THEN again ;\r `;
+	const code = ` ${statement_setup}\n : main ${statement_setup} begin ${statement_loop} KEY? if init_ports EXIT THEN again ;\n `;
 
 	return code;
 };

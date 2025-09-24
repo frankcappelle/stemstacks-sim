@@ -261,7 +261,7 @@ $fffff bgColor setTextColor
 : getRotaryEncoderButton { port } port 2 + c@ digitalRead ;
 
 : getMoistureSensor { port }
-	port c@ analogRead ;
+	port c@ analogRead 1700 3600 100 0 map ;
 
 : getLightSensor { ls port }
 	port c@ ls +  analogRead ;
@@ -861,7 +861,7 @@ forth definitions
 
 : LIGHT-LEVEL-INIT { port } previewGadgets if z" /light-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 
-: MOISTURE-SENSOR-INIT { port } previewGadgets if z" /moisture-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+: MOISTURE-SENSOR-INIT { port } previewGadgets if z" /moisture-sensor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then port c@ open_drain pinmode  ;
 
 : BRICK-MOTOR-INIT { port } previewGadgets if z" /brick-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
 							port c@ 1- 4 / 1+  mcpwmConfig ;
@@ -897,9 +897,11 @@ forth
 				2 OF  6 5 encoderAttachP2 ENDOF
 				3 OF  10 9 encoderAttachP3 ENDOF
 				4 OF  14 13 encoderAttachP4 ENDOF
-			  ENDCASE ;
+			  ENDCASE 
+		;
 
 : SPEAKER-INIT { port } previewGadgets if z" /speaker.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+
 : STEP-MOTOR-INIT { port } previewGadgets if z" /step-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 
 create buf 4 allot
