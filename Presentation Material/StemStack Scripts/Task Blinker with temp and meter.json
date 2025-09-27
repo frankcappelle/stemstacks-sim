@@ -1,220 +1,206 @@
 {
-  "exportDate": "2025-09-24T23:18:11.123Z",
-  "frameWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "frame_setup",
-          "id": "uMKqh`jr)@iw6C9VLU}{",
-          "x": 163,
-          "y": 163,
-          "deletable": false,
-          "movable": false,
-          "fields": {
-            "preview": true,
-            "port_1": "LED-ARRAY",
-            "port_2": "TEMPERATURE",
-            "port_3": "",
-            "port_4": "",
-            "port_5": ""
-          },
-          "inputs": {
-            "setup_blocks": {
-              "block": {
-                "type": "analog_meter",
-                "id": "M;,_]$SM*SW8X^i3z_Ud",
-                "fields": {
-                  "value": "M1",
-                  "meter_size": "1.0",
-                  "label": "RPM",
-                  "pos_x": 0,
-                  "pos_y": 64,
-                  "scale_start": 0,
-                  "scale_end": 100
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "functionWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "new_words_function_setup",
-          "id": "uMKqh`jr)@iw6C9VLU",
-          "x": 100,
-          "y": 150,
-          "deletable": false,
-          "movable": false,
-          "inputs": {
-            "newwords": {
-              "block": {
-                "type": "create_variables",
-                "id": "8px-s:4k,E-s[z+:0Ad*",
-                "fields": {
-                  "var": "led_state",
-                  "var_value": 0
-                },
-                "next": {
-                  "block": {
-                    "type": "new_task",
-                    "id": "*gAUHoWApnow7+`}vA`f",
-                    "fields": {
-                      "new_task_name": "blinker",
-                      "INTERVAL": 1000
-                    },
-                    "inputs": {
-                      "task": {
-                        "block": {
-                          "type": "get_variable",
-                          "id": "3xp^CkPg_+FZN,tbG^vd",
-                          "fields": {
-                            "var_name": "led_state "
-                          },
-                          "next": {
-                            "block": {
-                              "type": "if_else_then",
-                              "id": "F(YeG%M$$jbn9:Gjru+R",
-                              "fields": {
-                                "true_false": "0 <> "
-                              },
-                              "inputs": {
-                                "if_true": {
-                                  "block": {
-                                    "type": "bit_grid_led_array",
-                                    "id": "0DAMl#aeK5-n8D4QN:Dk",
-                                    "fields": {
-                                      "FIELDNAME": [
-                                        [
-                                          1,
-                                          0,
-                                          0,
-                                          0
-                                        ]
-                                      ],
-                                      "port_dropdown": "P1"
-                                    },
-                                    "next": {
-                                      "block": {
-                                        "type": "math_number",
-                                        "id": ":KQot(w!pujt9(A,wd+=",
-                                        "fields": {
-                                          "get_number": 0
-                                        },
-                                        "next": {
-                                          "block": {
-                                            "type": "to_variable",
-                                            "id": "h7s]o7lqS5@$9r;tydvM",
-                                            "fields": {
-                                              "var_name": "led_state"
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                },
-                                "if_false": {
-                                  "block": {
-                                    "type": "bit_grid_led_array",
-                                    "id": "oBW|@6bf?M2wyTfHb5cH",
-                                    "fields": {
-                                      "FIELDNAME": [
-                                        [
-                                          0,
-                                          0,
-                                          0,
-                                          0
-                                        ]
-                                      ],
-                                      "port_dropdown": "P1"
-                                    },
-                                    "next": {
-                                      "block": {
-                                        "type": "math_number",
-                                        "id": "KZ%p!_GrP|Xn07Kwuv)1",
-                                        "fields": {
-                                          "get_number": 1
-                                        },
-                                        "next": {
-                                          "block": {
-                                            "type": "to_variable",
-                                            "id": "|*S]OtAnUu2GuF0OZV6|",
-                                            "fields": {
-                                              "var_name": "led_state "
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    },
-                    "next": {
-                      "block": {
-                        "type": "my_tasks",
-                        "id": "4SygUmlhyeZhY6XR2?19",
-                        "fields": {
-                          "my_new_task": "_blinker"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "type": "function_setup",
-          "id": "F+67UanLGDo5my:%8+ll",
-          "x": 700,
-          "y": 150,
-          "deletable": false,
-          "movable": false,
-          "inputs": {
-            "loop": {
-              "block": {
-                "type": "temperature_probe",
-                "id": "g}Sloj_W#b!zSj/EB/9*",
-                "fields": {
-                  "OPTION": "0",
-                  "port_dropdown": "P2"
-                },
-                "next": {
-                  "block": {
-                    "type": "set_widget_words_dropdown",
-                    "id": "?Ac5.hQ.p9Y}Dxd:6C[X",
-                    "fields": {
-                      "set_widget_dropdown": "w_M1"
-                    },
-                    "next": {
-                      "block": {
-                        "type": "ms_delay",
-                        "id": "V-D{jFVNVIWd$6)58Bd:",
-                        "fields": {
-                          "ms_delay": 100
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "version": "1.0"
+	"exportDate": "2025-09-24T23:18:11.123Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "LED-ARRAY",
+						"port_2": "TEMPERATURE",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"label": "RPM",
+									"meter_size": "1.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"scale_end": 100,
+									"scale_start": 0,
+									"value": "M1"
+								},
+								"id": "M;,_]$SM*SW8X^i3z_Ud",
+								"type": "analog_meter"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"inputs": {
+						"newwords": {
+							"block": {
+								"fields": {
+									"var": "led_state",
+									"var_value": 0
+								},
+								"id": "8px-s:4k,E-s[z+:0Ad*",
+								"next": {
+									"block": {
+										"fields": {
+											"INTERVAL": 1000,
+											"new_task_name": "blinker"
+										},
+										"id": "*gAUHoWApnow7+`}vA`f",
+										"inputs": {
+											"task": {
+												"block": {
+													"fields": {
+														"var_name": "led_state "
+													},
+													"id": "3xp^CkPg_+FZN,tbG^vd",
+													"next": {
+														"block": {
+															"fields": {
+																"true_false": "0 <> "
+															},
+															"id": "F(YeG%M$$jbn9:Gjru+R",
+															"inputs": {
+																"if_false": {
+																	"block": {
+																		"fields": {
+																			"FIELDNAME": [[0, 0, 0, 0]],
+																			"port_dropdown": "P1"
+																		},
+																		"id": "oBW|@6bf?M2wyTfHb5cH",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"get_number": 1
+																				},
+																				"id": "KZ%p!_GrP|Xn07Kwuv)1",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"var_name": "led_state "
+																						},
+																						"id": "|*S]OtAnUu2GuF0OZV6|",
+																						"type": "to_variable"
+																					}
+																				},
+																				"type": "math_number"
+																			}
+																		},
+																		"type": "bit_grid_led_array"
+																	}
+																},
+																"if_true": {
+																	"block": {
+																		"fields": {
+																			"FIELDNAME": [[1, 0, 0, 0]],
+																			"port_dropdown": "P1"
+																		},
+																		"id": "0DAMl#aeK5-n8D4QN:Dk",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"get_number": 0
+																				},
+																				"id": ":KQot(w!pujt9(A,wd+=",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"var_name": "led_state"
+																						},
+																						"id": "h7s]o7lqS5@$9r;tydvM",
+																						"type": "to_variable"
+																					}
+																				},
+																				"type": "math_number"
+																			}
+																		},
+																		"type": "bit_grid_led_array"
+																	}
+																}
+															},
+															"type": "if_else_then"
+														}
+													},
+													"type": "get_variable"
+												}
+											}
+										},
+										"next": {
+											"block": {
+												"fields": {
+													"my_new_task": "_blinker"
+												},
+												"id": "4SygUmlhyeZhY6XR2?19",
+												"type": "my_tasks"
+											}
+										},
+										"type": "new_task"
+									}
+								},
+								"type": "create_variables"
+							}
+						}
+					},
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"OPTION": "0",
+									"port_dropdown": "P2"
+								},
+								"id": "g}Sloj_W#b!zSj/EB/9*",
+								"next": {
+									"block": {
+										"fields": {
+											"set_widget_dropdown": "w_M1"
+										},
+										"id": "?Ac5.hQ.p9Y}Dxd:6C[X",
+										"next": {
+											"block": {
+												"fields": {
+													"ms_delay": 100
+												},
+												"id": "V-D{jFVNVIWd$6)58Bd:",
+												"type": "ms_delay"
+											}
+										},
+										"type": "set_widget_words_dropdown"
+									}
+								},
+								"type": "temperature_probe"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
 }
