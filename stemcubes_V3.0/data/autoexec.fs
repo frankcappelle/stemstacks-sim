@@ -230,24 +230,24 @@ $fffff bgColor setTextColor
 					r> @  updateDigiDisplay ;
 
 ( x, y, float startScale, float endScale, const char *units )
-: buildRadialMeter
-    2 pick 2 pick 2 pick 1 fpick 1 fpick
-	drawRadialMeter
-	drop  ( drop Units )
-	0.00e 0.00e ( dummy initial val and old )
-    create  sf, sf, sf, sf, , ,  does>
-	      ( val old  e  s    y  x  )
-	>r  s>f 100e f/   ( change 4 digit fixed point to floating point number )
-	    r@ sf!
-		r@ sf@
-		r@ 20 + @   ( x )
-		r@ 16 + @	( y )
-		r@ 12 + sf@ ( start )
-		r@ 8 + sf@  ( end )
-		r@  4 + sf@ ( old )
-		r@ 0 + sf@ r> 4 + sf!
-		updateRadialNeedle
-	;
+\ : buildRadialMeter
+    \ 2 pick 2 pick 2 pick 1 fpick 1 fpick
+	\ drawRadialMeter
+	\ drop  ( drop Units )
+	\ 0.00e 0.00e ( dummy initial val and old )
+    \ create  sf, sf, sf, sf, , ,  does>
+	      \ ( val old  e  s    y  x  )
+	\ >r  s>f 100e f/   ( change 4 digit fixed point to floating point number )
+	    \ r@ sf!
+		\ r@ sf@
+		\ r@ 20 + @   ( x )
+		\ r@ 16 + @	( y )
+		\ r@ 12 + sf@ ( start )
+		\ r@ 8 + sf@  ( end )
+		\ r@  4 + sf@ ( old )
+		\ r@ 0 + sf@ r> 4 + sf!
+		\ updateRadialNeedle
+	\ ;
 
 : setMinMax { val min max }  val min < if min to val then  val max  > if max to val then val ;
 : g_startSong ;
@@ -505,104 +505,6 @@ $fffff bgColor setTextColor
              fSwap 0.0e 100.0e 0.0e 240.0e mapFloat 0.5e f+ f>s   0.0e 100.0e 160.0e 0.0e mapFloat 0.5e f+  f>s  rot  ;			
 
 
-(   25 25 240 160 10 10 $f000 $000f $ffff 5.0e 0.0e 100.0e 0.0e 100.0e 0.0e 0.0e buildGraph g1 )
-\ : buildGraph (  x y w h cols rows bgc gc dc xInc xMin xMax yMmin yMax xVal yVal  --   )
-\ 9 ndup  7 nfdup
-\ create sf, sf, sf, sf, sf, sf, sf, , , , , , , , , ,
-  \ drop fdrop  fdrop  fdrop  fdrop  fdrop  fdrop  fdrop  ( drop values not needed for tftdrawgraph )
- \ tftdrawGraph
- \ does>  >r 
-		\ r@ 1 cells + sf@ r@ 4 cells + sf@ f> IF  ( check if xval is > xmax )
-		\ r@ 5 cells + sf@ r@ 1 cells + sf!   ( rest xval to xmin and raster again  )
-		\ r@ 15 cells  + @  	( x )
-		\ r@ 14 cells  + @  	( y )
-		\ r@ 13 cells  + @ 	( w )
-		\ r@ 12 cells  + @ 	( h )
-		\ r@ 11 cells  + @ 	( cols )
-		\ r@ 10 cells  + @  	( rows )
-		\ r@ 9 cells  + @  	( bgc )
-		\ r@ 8 cells  + @  	( gc )
-		\ tftdrawGraph  ( redraw graph when starting raster )
-		
-		\ THEN   ( draw data point/line onto graph allowing for any x and y position of graph )
-		\ ( get xVal then add a store new value with xInc )
-		
-		\ r@ 0 cells  + sf@ ( xval )  r@ 4 cells  + sf@ ( xMax ) f> if 0.0e r@ 0 cells + sf! then 
-		\ r@ 0 cells  + sf@ ( xval )
-		\ fdup
-		\ r@ 6 cells  + sf@ f+ r@ 0 cells + sf !  ( store incremented xval to xval )
-		\ r@ 5 cells  + sf@  ( xMin ) 
-		\ r@ 4 cells  + sf@  ( xMax )
-		\ 0.0e 240.0e mapFloat 0.5e f+ f>s   r@ 15 cells  + @ +  ( add x pos )
-		\ SWAP  f.s
-		\ ( y Val is on the fstack )
-		\ r@ 3 cells  + sf@  ( yMin ) 
-		\ r@ 2 cells  + sf@  ( yMax )
-		\ 160.0e 0.0e mapFloat 0.5e f+ f>s  r@ 14 cells + @ +
-		\ r@ 7 cells  + @ ( get data color ) 
-		\ pixel ( show pixel )
-		\ rDrop	
-\ ;
-
-\ (   25 25 240 160 10 10 $f000 $000f $ffff 5.0e 0.0e 100.0e 0.0e 100.0e 0.0e 0.0e buildGraph g1 )
-\ : buildGraph (  x y w h cols rows bgc gc dc xInc xMin xMax yMmin yMax xVal yVal  --   )
-\ 9 ndup  7 nfdup
-\ create sf, sf, sf, sf, sf, sf, sf, , , , , , , , , ,
-  \ drop fdrop  fdrop  fdrop  fdrop  fdrop  fdrop  fdrop  ( drop values not needed for tftdrawgraph )
- \ tftdrawGraph
- \ does>  >r 
-		\ r@ 1 cells + sf@ r@ 4 cells + sf@ f> IF  ( check if xval is > xmax )
-		\ r@ 5 cells + sf@ r@ 1 cells + sf!   ( rest xval to xmin and raster again  )
-		\ r@ 15 cells  + @  	( x )
-		\ r@ 14 cells  + @  	( y )
-		\ r@ 13 cells  + @ 	( w )
-		\ r@ 12 cells  + @ 	( h )
-		\ r@ 11 cells  + @ 	( cols )
-		\ r@ 10 cells  + @  	( rows )
-		\ r@ 9 cells  + @  	( bgc )
-		\ r@ 8 cells  + @  	( gc )
-		\ tftdrawGraph  ( redraw graph when starting raster )
-		
-		\ THEN   ( draw data point/line onto graph allowing for any x and y position of graph )
-		\ ( get xVal then add a store new value with xInc )
-		
-		\ r@ 0 cells  + sf@ ( xval )  r@ 4 cells  + sf@ ( xMax ) f> if 0.0e r@ 0 cells + sf! then 
-		\ r@ 0 cells  + sf@ ( xval )
-		\ fdup
-		\ r@ 6 cells  + sf@ f+ r@ 0 cells + sf!  ( store incremented xval to xval )
-		\ r@ 5 cells  + sf@  ( xMin ) 
-		\ r@ 4 cells  + sf@  ( xMax )
-		\ 0.0e 240.0e mapFloat 0.5e f+ f>s   r@ 15 cells  + @ +  ( add x pos )
-		\ SWAP  f.s
-		\ ( y Val is on the fstack )
-		\ r@ 3 cells  + sf@  ( yMin ) 
-		\ r@ 2 cells  + sf@  ( yMax )
-		\ 160.0e 0.0e mapFloat 0.5e f+ f>s  r@ 14 cells + @ +
-		\ r@ 7 cells  + @ ( get data color ) 
-		\ pixel ( show pixel )
-		\ rDrop	
-\ ;		
-	
-		
-		\ r@ 15 cells  + @  	( x )
-		\ r@ 14 cells  + @  	( y )
-		\ r@ 13 cells  + @  	( w )
-		\ r@ 12 cells  + @  	( h )
-		\ r@ 11 cells  + @  	( cols )
-		\ r@ 10 cells  + @  	( rows )
-		\ r@ 9 cells  + @  	( bgc )
-		\ r@ 8 cells  + @  	( gc )
-		\ r@ 7 cells  + @  	( dc )
-		\ r@ 6 cells  + sf@ ( xInc )
-		\ r@ 5 cells  + sf@ ( xMin )
-		\ r@ 4 cells  + sf@ ( xMax )
-		\ r@ 3 cells  + sf@ ( yMin )
-		\ r@ 2 cells  + sf@ ( yMax )
-		\ r@ 1 cells  + sf@ ( yVal )
-		\ r@ 0 cells  + sf@ ( xVal )
-
-
-
 \ ==================================================
 
 : noShowError ( a n n -- ) drop drop drop ;
@@ -786,6 +688,10 @@ forth definitions
 
 : readButton + c@ digitalread ;
 
+: waitForMagnetPulse { port }  begin port c@ digitalRead 0 = until  begin port c@ digitalRead 1 = until ;
+
+
+
 
 : mcpwmConfig 
   CASE
@@ -795,7 +701,11 @@ forth definitions
 	4 OF   0 0 500 mcpwm_Config ENDOF 
 	5 OF   0 1 500 mcpwm_Config ENDOF 
   ENDCASE ;
- 
+  
+
+
+
+
 : mcpwmGPIO 
 	CASE
 	1  OF  0 2  pin 2  output pinmode 	1 0 1  mcpwm_GPIO ENDOF
@@ -819,6 +729,7 @@ forth definitions
 	41 OF  0 42 pin 42 output pinmode 	0 3 41 mcpwm_GPIO ENDOF
 	42 OF  0 41 pin 41 output pinmode 	0 3 42 mcpwm_GPIO ENDOF
 	ENDCASE ;
+	
 	
 	
 : mcpwmSetDuty { pinnum duty }
@@ -871,7 +782,8 @@ forth definitions
                             port 3 + c@  port 2 + c@  accel_I2C_Setup ;
 : LED-ARRAY-INIT { port }   previewGadgets if z" /led-array.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 
-: HALL-EFFECT-INIT { port } previewGadgets if z" /hall-effect.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
+: HALL-EFFECT-INIT { port } previewGadgets if z" /hall-effect.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
+							port 0 + c@ INPUT_PULLUP pinMode ;
 
 : RADAR-INIT { port }       previewGadgets if z" /radar.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then 
 							port 1 + c@ port 0 + c@ setupRadar ;
@@ -904,6 +816,7 @@ forth
 
 : STEP-MOTOR-INIT { port } previewGadgets if z" /step-motor.jpg" port c@ 1-  16 *  0 drawSPIFFjpg then ;
 
+
 create buf 4 allot
 0 value fn
 serial also
@@ -931,7 +844,8 @@ visual
              ." SD-Card Mounted! " 
 			 else ." No SD Card "
 			 then ;
-			 
+
+include /spiffs/pid.fs			 
           
 : autoload 
 	s" /sd/main.sst" file-exists? if 

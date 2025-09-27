@@ -41,7 +41,7 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
-	message0: ' New Task : %1  %2 Begin%3  %4 Again ;  %5Task Interval:%6 %7',
+	message0: ' New Task : %1  %2 Begin%3  %4 Again ;  %5Task Interval:%6  %7',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: 'Task Name',
@@ -52,7 +52,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	const text_new_task = block.getFieldValue('new_task_name');
 	const text_interval = block.getFieldValue('INTERVAL');
 	const statements_container = generator.statementToCode(block, 'task');
-	const code = `: _${text_new_task.replace(/ /g, '_')} Begin ${statements_container.replace(/ /, '')} ${text_interval} ms Again ;\r`;
+	const code = ` : _${text_new_task.replace(/ /g, '_')} Begin ${statements_container.replace(/ /, '')} ${text_interval} ms Again ; \n`;
 	return code;
 };
 

@@ -25,7 +25,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const dropdown_task = block.getFieldValue('my_new_task');
 
 	if (dropdown_task !== '') {
-		return `tasks ' ${dropdown_task.replace(/ /g, '_')} 100 100 task task${dropdown_task.replace(/ /g, '_')} task${dropdown_task.replace(/ /g, '_')} start-task`;
+		return ` tasks ' ${dropdown_task.replace(/ /g, '_')} 100 100 task task${dropdown_task.replace(/ /g, '_')} task${dropdown_task.replace(/ /g, '_')} start-task `;
 	} else {
 		return '';
 	}
