@@ -20,10 +20,6 @@ export const STACK_WORDS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 			kind: 'block',
 			type: term_ops_BlockID,
 		},
-		{
-			kind: 'block',
-			type: 'term_entry',
-		},
 	],
 	icon: BookOpenText,
 	kind: 'category',

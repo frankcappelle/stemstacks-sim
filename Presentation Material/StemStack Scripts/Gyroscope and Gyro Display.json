@@ -1,0 +1,93 @@
+{
+	"exportDate": "2025-09-19T14:02:34.242Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "GYROSCOPE",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"meter_size": "1.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"value": "GYRO1"
+								},
+								"id": "TeFS/Mh2/9-dG}@g5{C|",
+								"type": "gyro_screen"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1"
+								},
+								"id": "YNZW7MSSPs6l.qAa.UAs",
+								"next": {
+									"block": {
+										"fields": {
+											"set_widget_dropdown": "w_GYRO1"
+										},
+										"id": "8l+-9lrFGEzI_qNgJ-r?",
+										"next": {
+											"block": {
+												"fields": {
+													"ms_delay": 100
+												},
+												"id": "aVCqAR3sZ8gUNl^rE-]=",
+												"type": "ms_delay"
+											}
+										},
+										"type": "set_widget_words_dropdown"
+									}
+								},
+								"type": "gyroscope_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

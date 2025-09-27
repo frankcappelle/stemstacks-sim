@@ -1,0 +1,97 @@
+{
+	"exportDate": "2025-09-19T14:44:24.170Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "TEMPERATURE",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"label": "C",
+									"meter_size": "2.0",
+									"pos_x": 0,
+									"pos_y": 115,
+									"scale_end": 35,
+									"scale_start": 15,
+									"value": "TEMP"
+								},
+								"id": "x3j@Lbip8s4h8.{7/$9c",
+								"type": "analog_meter"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"OPTION": "0",
+									"port_dropdown": "P1"
+								},
+								"id": "66;jUcQIJ4a$q$4Ka6KY",
+								"next": {
+									"block": {
+										"fields": {
+											"set_widget_dropdown": "w_TEMP"
+										},
+										"id": "4rG:n~`sk,0=+N6f4HZC",
+										"next": {
+											"block": {
+												"fields": {
+													"ms_delay": 100
+												},
+												"id": "v3,;4D?:zmc{pqqR$o:=",
+												"type": "ms_delay"
+											}
+										},
+										"type": "set_widget_words_dropdown"
+									}
+								},
+								"type": "temperature_probe"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

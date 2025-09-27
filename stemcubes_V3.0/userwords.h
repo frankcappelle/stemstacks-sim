@@ -1,3 +1,5 @@
+
+
 /*
 ST7796
 #define TFT_WIDTH 320
@@ -32,6 +34,7 @@ ST7796
 #define TOUCH_WIDTH  320
 #define TOUCH_HEIGHT 320
 #define minimum(a,b)     (((a) < (b)) ? (a) : (b))
+
 #include "driver/mcpwm.h"
 #include <AsyncDelay.h>
 #include <OneWire.h>
@@ -391,7 +394,7 @@ ESP32Encoder encoderP4;
   Y(fillRoundRect, tft.fillRoundRect(n5, n4, n3, n2, n1, n0); DROPn(6))\ 
   Y(Temperature, n0=readTemperatureC(n0); )\
   Y(RGB565, n0 = RGB565(n0);)\
-  Y(map, n0 = map(n4, n3, n2, n1, n0);NIPn(4))\
+  Y(map, n0 = map(n4, n3, n2, n1, n0);NIPn(5))\
   Y(mapFloat, fp[-4] = mapFloat(fp[-4], fp[-3], fp[-2], fp[-1], *fp );--fp; --fp; --fp; --fp;)\
   Y(encoderAttachP1,  encoderP1.attachHalfQuad( n1, n0); DROPn(2))\
   Y(encoderSetCountP1, encoderP1.setCount(n0); DROP)\
@@ -424,6 +427,7 @@ ESP32Encoder encoderP4;
   Y(tftReadRect, tft.readRect(n3,n2,n1,n0,plotBuffer);DROPn(4))\
   Y(tftWriteRect,tft.pushRect(n3,n2,n1,n0,plotBuffer);DROPn(4))\
   Y(plotbuffer, PUSH plotBuffer;)\
+  
  
    
                  

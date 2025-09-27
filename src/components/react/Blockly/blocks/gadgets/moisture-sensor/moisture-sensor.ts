@@ -27,7 +27,7 @@ export const blockJsonDefinition = {
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
-	const code = ` ${dropdown_ddgc} readMoistureSensor `;
+	const code = ` ${dropdown_ddgc} getMoistureSensor `;
 	return code;
 };
 

@@ -31,7 +31,7 @@ export const blockJsonDefinition = {
 forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
 	const statement_words = generator.statementToCode(block, 'newwords');
 
-	const code = `${statement_words}\n`;
+	const code = `${statement_words} \n`;
 	return code;
 };
 

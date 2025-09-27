@@ -1,0 +1,324 @@
+{
+	"exportDate": "2025-09-17T19:48:19.142Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "LIGHT-LEVEL",
+						"port_2": "RC-SERVO",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"light_sensor_dd": "0",
+									"port_dropdown": "P1"
+								},
+								"id": "s;$gS]U{{TW6ecMrN(Cb",
+								"next": {
+									"block": {
+										"fields": {
+											"light_sensor_dd": "1",
+											"port_dropdown": "P1"
+										},
+										"id": "bZB$aZq?jB]NW(zlo;Ds",
+										"next": {
+											"block": {
+												"fields": {
+													"my_code": "2dup"
+												},
+												"id": "LQ![|q9N{@ys!Nu+B9)q",
+												"next": {
+													"block": {
+														"fields": {
+															"mathwords": "- "
+														},
+														"id": "YKYk(L[?XW=-vblP9dT;",
+														"next": {
+															"block": {
+																"fields": {
+																	"get_number": 10
+																},
+																"id": "e+eEf`h],@i53b(.Ov-E",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"mathcompare": "> "
+																		},
+																		"id": "~IM`/+eWi[jVI*WjGy,H",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"true_false": "0 <>"
+																				},
+																				"id": "D#3--fG@8b5lw#DHTDEd",
+																				"inputs": {
+																					"if_true": {
+																						"block": {
+																							"fields": {
+																								"var_name": "servo_pos"
+																							},
+																							"id": "(%}S~3_4~v-x}a:dHqQ%",
+																							"next": {
+																								"block": {
+																									"fields": {
+																										"get_number": 1
+																									},
+																									"id": "t^Siq]h|O:mhH~lxanex",
+																									"next": {
+																										"block": {
+																											"fields": {
+																												"mathwords": "- "
+																											},
+																											"id": "16qr@`@1Vl#_Nf57uu1f",
+																											"next": {
+																												"block": {
+																													"fields": {
+																														"max": 180,
+																														"min": 0
+																													},
+																													"id": "5[*CIpg-7b77ALu%a`$U",
+																													"next": {
+																														"block": {
+																															"fields": {
+																																"var_name": "servo_pos"
+																															},
+																															"id": "DuLwITWJ$|8*}jiTj^]}",
+																															"next": {
+																																"block": {
+																																	"fields": {
+																																		"var_name": "servo_pos"
+																																	},
+																																	"id": "A!Gzx=6^tk@?GTnRG~|W",
+																																	"next": {
+																																		"block": {
+																																			"fields": {
+																																				"port_dropdown": "P2",
+																																				"rc_servo": "1"
+																																			},
+																																			"id": "EFij25a:G)NiMZiy6?Rc",
+																																			"type": "rc_servo_stack"
+																																		}
+																																	},
+																																	"type": "get_variable"
+																																}
+																															},
+																															"type": "to_variable"
+																														}
+																													},
+																													"type": "set_min_max"
+																												}
+																											},
+																											"type": "math_words"
+																										}
+																									},
+																									"type": "math_number"
+																								}
+																							},
+																							"type": "get_variable"
+																						}
+																					}
+																				},
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"mathwords": "- "
+																						},
+																						"id": "}D~)RfYOc(8nAHlxfRp!",
+																						"next": {
+																							"block": {
+																								"fields": {
+																									"get_number": -10
+																								},
+																								"id": "D]gb5Qc`C6k#FA6Q3:+Y",
+																								"next": {
+																									"block": {
+																										"fields": {
+																											"mathcompare": "< "
+																										},
+																										"id": "n+gsG}P#`oqaQa1Rcj+T",
+																										"next": {
+																											"block": {
+																												"fields": {
+																													"true_false": "0 <>"
+																												},
+																												"id": "x;[dNR/y{5g-hP,U,t#n",
+																												"inputs": {
+																													"if_true": {
+																														"block": {
+																															"fields": {
+																																"var_name": "servo_pos"
+																															},
+																															"id": "}a4d3BV?AmoZ/;}s`)(0",
+																															"next": {
+																																"block": {
+																																	"fields": {
+																																		"get_number": 1
+																																	},
+																																	"id": "p]p^ZJ#:O$P+#jeK;V+0",
+																																	"next": {
+																																		"block": {
+																																			"fields": {
+																																				"mathwords": "+ "
+																																			},
+																																			"id": "xUqxWIU9qA*asrY90X%6",
+																																			"next": {
+																																				"block": {
+																																					"fields": {
+																																						"max": 180,
+																																						"min": 0
+																																					},
+																																					"id": "SQ|LZ3gOwYUNhjhBLwrC",
+																																					"next": {
+																																						"block": {
+																																							"fields": {
+																																								"var_name": "servo_pos"
+																																							},
+																																							"id": "/A]S!.Lq8sEZ)(%.F!/j",
+																																							"next": {
+																																								"block": {
+																																									"fields": {
+																																										"var_name": "servo_pos"
+																																									},
+																																									"id": "%GthQk:n/.i4Cfs,k!.n",
+																																									"next": {
+																																										"block": {
+																																											"fields": {
+																																												"port_dropdown": "P2",
+																																												"rc_servo": "1"
+																																											},
+																																											"id": "K1^gRS5pa],;@!TcpA5a",
+																																											"type": "rc_servo_stack"
+																																										}
+																																									},
+																																									"type": "get_variable"
+																																								}
+																																							},
+																																							"type": "to_variable"
+																																						}
+																																					},
+																																					"type": "set_min_max"
+																																				}
+																																			},
+																																			"type": "math_words"
+																																		}
+																																	},
+																																	"type": "math_number"
+																																}
+																															},
+																															"type": "get_variable"
+																														}
+																													}
+																												},
+																												"next": {
+																													"block": {
+																														"fields": {
+																															"ms_delay": 50
+																														},
+																														"id": "|A0qu]oro^A=j~V/S{;N",
+																														"next": {
+																															"block": {
+																																"fields": {
+																																	"var_name": "servo_pos"
+																																},
+																																"id": ")y,}WIH973t[r)4:k2_3",
+																																"next": {
+																																	"block": {
+																																		"fields": {
+																																			"my_code": ". cr"
+																																		},
+																																		"id": "aMHWE4yp32meMLbDIh3n",
+																																		"type": "manual_entry"
+																																	}
+																																},
+																																"type": "get_variable"
+																															}
+																														},
+																														"type": "ms_delay"
+																													}
+																												},
+																												"type": "if_then"
+																											}
+																										},
+																										"type": "math_compare"
+																									}
+																								},
+																								"type": "math_number"
+																							}
+																						},
+																						"type": "math_words"
+																					}
+																				},
+																				"type": "if_then"
+																			}
+																		},
+																		"type": "math_compare"
+																	}
+																},
+																"type": "math_number"
+															}
+														},
+														"type": "math_words"
+													}
+												},
+												"type": "manual_entry"
+											}
+										},
+										"type": "light_sensor_function"
+									}
+								},
+								"type": "light_sensor_function"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"var": "servo_pos",
+									"var_value": 90
+								},
+								"id": "qea5t,Vp9dc9rk6`Ny[`",
+								"type": "create_variables"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

@@ -1,0 +1,160 @@
+{
+	"exportDate": "2025-09-15T13:38:19.796Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "RADAR",
+						"port_2": "LED-ARRAY",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"meter_size": "4.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"value": "RDR1"
+								},
+								"id": "P$CE*l-_apD+Y`SJQU}$",
+								"type": "radar_screen"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1"
+								},
+								"id": "m../FapX!gF@qD|kUF}:",
+								"next": {
+									"block": {
+										"fields": {
+											"set_widget_dropdown": "w_RDR1"
+										},
+										"id": "2Wa~99h=EqA.xX,S5b+`",
+										"next": {
+											"block": {
+												"fields": {
+													"port_dropdown": "P1"
+												},
+												"id": "^u-+}EMyq)_XFo*yYMO.",
+												"next": {
+													"block": {
+														"fields": {
+															"stack_ops": "SWAP"
+														},
+														"id": "g22yCP2UY?;3h=.UyVyM",
+														"next": {
+															"block": {
+																"fields": {
+																	"stack_ops": "DROP"
+																},
+																"id": "P?$061!Il?{?U}eK#Ld;",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"get_number": 2000
+																		},
+																		"id": "ql:N$BZyYpi8J,3Tr{1H",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"mathcompare": "<= "
+																				},
+																				"id": "f$:YoS0#0wBtXn]}KyT~",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"true_false": "0 <>"
+																						},
+																						"id": "^Pm,YTjI1z}qN}fd:b3W",
+																						"inputs": {
+																							"if_false": {
+																								"block": {
+																									"fields": {
+																										"FIELDNAME": [[0, 0, 0, 0]],
+																										"port_dropdown": "P2"
+																									},
+																									"id": "}1QOTaOew!++d%w@wMz_",
+																									"type": "bit_grid_led_array"
+																								}
+																							},
+																							"if_true": {
+																								"block": {
+																									"fields": {
+																										"FIELDNAME": [[1, 1, 1, 1]],
+																										"port_dropdown": "P2"
+																									},
+																									"id": "^*}~6RB!0mCIqC{RyxNf",
+																									"type": "bit_grid_led_array"
+																								}
+																							}
+																						},
+																						"type": "if_else_then"
+																					}
+																				},
+																				"type": "math_compare"
+																			}
+																		},
+																		"type": "math_number"
+																	}
+																},
+																"type": "stack_ops"
+															}
+														},
+														"type": "stack_ops"
+													}
+												},
+												"type": "get_radar_function"
+											}
+										},
+										"type": "set_widget_words_dropdown"
+									}
+								},
+								"type": "get_radar_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}
