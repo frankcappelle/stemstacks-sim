@@ -3,7 +3,7 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'oled_cls_function';
+export const blockType = 'oled_string_input';
 
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
@@ -16,15 +16,11 @@ export const blockJsonDefinition = {
 			text: 'Hello',
 			type: 'field_input',
 		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
 	],
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'OString Input:%1',
+	message0: 'String Input:%1',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
