@@ -1,8 +1,7 @@
-import { type Block, Blocks, type CodeGenerator} from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
-
 
 export const blockType = 'oled_cls_function';
 
@@ -13,14 +12,14 @@ export const dynamicFields = {
 export const blockJsonDefinition = {
 	args0: [
 		{
-      "type": "field_input",
-      "name": "STRING",
-      "text": "Hello"
-    },
-    {
-      "type": "input_dummy",
-      "name": "NAME"
-    }
+			name: 'STRING',
+			text: 'Hello',
+			type: 'field_input',
+		},
+		{
+			name: 'NAME',
+			type: 'input_dummy',
+		},
 	],
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
