@@ -44,7 +44,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
+	message0: 'Print String: Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
