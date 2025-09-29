@@ -39,7 +39,11 @@ import {
 import {
 	blockType as oled_println_blockID,
 	blockJsonDefinition as oled_println_blockJsonDefinition,
-} from './oled-string';
+} from './oled-println-string';
+import {
+	blockType as oled_print_blockID,
+	blockJsonDefinition as oled_print_blockJsonDefinition,
+} from './oled-print-string';
 import {
 	blockType as oled_string_input_blockID,
 	blockJsonDefinition as oled_string_input_blockJsonDefinition,
@@ -56,6 +60,7 @@ export const categoryBlocks = [
 	oled_pixel_blockJsonDefinition,
 	oled_show_blockJsonDefinition,
 	oled_string_input_blockJsonDefinition,
+	oled_print_blockJsonDefinition,
 	oled_println_blockJsonDefinition,
 ];
 
@@ -70,6 +75,7 @@ export const blockIDs = [
 	oled_pixel_blockID,
 	oled_show_blockID,
 	oled_string_input_blockID,
+	oled_print_blockID,
 	oled_println_blockID,
 ];
 export const GADGET_NAME = PORT_NAMES.OLED_DISPLAY;

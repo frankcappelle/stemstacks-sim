@@ -46,7 +46,7 @@ import {
 import {
 	dynamicFields as oled_string_dynamicFields,
 	blockType as oled_string_type,
-} from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-string';
+} from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-print-string';
 import {
 	dynamicFields as push_button_dynamicFields,
 	blockType as push_button_type,
