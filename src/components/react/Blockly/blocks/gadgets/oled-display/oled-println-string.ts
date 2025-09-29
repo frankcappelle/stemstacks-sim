@@ -5,7 +5,7 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
-export const blockType = 'oled_print_string_function';
+export const blockType = 'oled_println_string_function';
 
 const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
 
@@ -44,7 +44,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
+	message0: 'PrintLine String: Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
@@ -59,7 +59,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const oled_font = block.getFieldValue('font');
 	const oled_invert = '0';
 	const oled_render = '1';
-	const code = ` ${port_dd} c@ 1- 4 / 1+  ${oled_xscroll} ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} ss_oledwritestring `;
+	const code = ` ${port_dd} c@ 1- 4 / 1+  ${oled_xscroll} ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} cr ss_oledwritestring `;
 	return code;
 };
 
