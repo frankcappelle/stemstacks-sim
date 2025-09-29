@@ -32,6 +32,10 @@ import {
 	blockType as oled_pixel_type,
 } from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-pixel';
 import {
+	dynamicFields as oled_string_dynamicFields,
+	blockType as oled_string_type,
+} from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-print-string';
+import {
 	dynamicFields as oled_rect_dynamicFields,
 	blockType as oled_rect_type,
 } from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-rect';
@@ -43,10 +47,6 @@ import {
 	dynamicFields as oled_show_dynamicFields,
 	blockType as oled_show_type,
 } from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-show';
-import {
-	dynamicFields as oled_string_dynamicFields,
-	blockType as oled_string_type,
-} from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-print-string';
 import {
 	dynamicFields as push_button_dynamicFields,
 	blockType as push_button_type,

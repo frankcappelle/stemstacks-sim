@@ -25,6 +25,14 @@ import {
 	blockJsonDefinition as oled_pixel_blockJsonDefinition,
 } from './oled-pixel';
 import {
+	blockType as oled_print_blockID,
+	blockJsonDefinition as oled_print_blockJsonDefinition,
+} from './oled-print-string';
+import {
+	blockType as oled_println_blockID,
+	blockJsonDefinition as oled_println_blockJsonDefinition,
+} from './oled-println-string';
+import {
 	blockType as oled_rect_blockID,
 	blockJsonDefinition as oled_rect_blockJsonDefinition,
 } from './oled-rect';
@@ -36,14 +44,6 @@ import {
 	blockType as oled_show_blockID,
 	blockJsonDefinition as oled_show_blockJsonDefinition,
 } from './oled-show';
-import {
-	blockType as oled_println_blockID,
-	blockJsonDefinition as oled_println_blockJsonDefinition,
-} from './oled-println-string';
-import {
-	blockType as oled_print_blockID,
-	blockJsonDefinition as oled_print_blockJsonDefinition,
-} from './oled-print-string';
 import {
 	blockType as oled_string_input_blockID,
 	blockJsonDefinition as oled_string_input_blockJsonDefinition,
