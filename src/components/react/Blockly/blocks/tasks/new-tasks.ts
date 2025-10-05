@@ -1,0 +1,64 @@
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
+
+import { COLOR_MAP } from '@forth-blockly/themes/colors';
+import { forthGenerator } from '@forth-blockly/code-generator';
+
+export const blockType = 'new_task';
+
+export const blockJsonDefinition = {
+	args0: [
+		{
+			name: 'new_task_name',
+			text: 'NewTask',
+			type: 'field_input',
+		},
+		{
+			name: 'LABEL_BEGIN',
+			type: 'input_dummy',
+		},
+		{
+			name: 'LABEL',
+			type: 'input_dummy',
+		},
+		{
+			name: 'task',
+			type: 'input_statement',
+		},
+		{
+			name: 'LABEL_AGAIN',
+			type: 'input_dummy',
+		},
+		{
+			min: 50,
+			name: 'INTERVAL',
+			type: 'field_number',
+			value: 1000,
+		},
+		{
+			name: 'REPEAT',
+			type: 'input_dummy',
+		},
+	],
+	colour: COLOR_MAP.WORDS.block,
+	helpUrl: '',
+	message0: ' New Task : %1  %2 Begin%3  %4 Again ;  %5Task Interval:%6  %7',
+	nextStatement: null,
+	previousStatement: null,
+	tooltip: 'Task Name',
+	type: blockType,
+};
+
+forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
+	const text_new_task = block.getFieldValue('new_task_name');
+	const text_interval = block.getFieldValue('INTERVAL');
+	const statements_container = generator.statementToCode(block, 'task');
+	const code = ` : _${text_new_task.replace(/ /g, '_')} Begin ${statements_container.replace(/ /, '')} ${text_interval} ms Again ; \n`;
+	return code;
+};
+
+// Define the block
+Blocks[blockType] = {
+	init: function () {
+		this.jsonInit(blockJsonDefinition);
+	},
+};

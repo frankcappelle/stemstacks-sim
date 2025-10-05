@@ -276,6 +276,11 @@ TC_DATUM settextdatum
 	
 : marker ;
  
+: autoload 
+	s" /sd/main.sst" file-exists? if 
+	s" /sd/main.sst" included  then 
+  ;   
+	
 	
 	
 	
