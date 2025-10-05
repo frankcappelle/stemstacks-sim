@@ -1,0 +1,129 @@
+{
+  "exportDate": "2025-09-30T13:15:12.177Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "SPEAKER",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "newwords": {
+              "block": {
+                "type": "song_function",
+                "id": "e-H{cKeY:XWQT1=j|`E~",
+                "fields": {
+                  "new_song_name": "test",
+                  "port_dropdown": "P1"
+                },
+                "inputs": {
+                  "notes": {
+                    "block": {
+                      "type": "note_function",
+                      "id": "zIXT,?7o?#RCS)-)2T}/",
+                      "fields": {
+                        "note": "OCT4 "
+                      },
+                      "next": {
+                        "block": {
+                          "type": "note_function",
+                          "id": "WFQ-{=nb*9[ivN26JqR|",
+                          "fields": {
+                            "note": ".|\""
+                          },
+                          "next": {
+                            "block": {
+                              "type": "note_function",
+                              "id": "wV(~M1`r{,/t(1bhTNh8",
+                              "fields": {
+                                "note": "C"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "note_function",
+                                  "id": "`#XYJHNy*ug|;7?YN(E3",
+                                  "fields": {
+                                    "note": "C#"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "note_function",
+                                      "id": "vpjhG||:[`as~oy0onwy",
+                                      "fields": {
+                                        "note": "D"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "note_function",
+                                          "id": "%U83:kuWCbg,Hs0pA]rl",
+                                          "fields": {
+                                            "note": "D#"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "my_songs",
+                "id": "eqj@okyQ,zVMM(JW.U8}",
+                "fields": {
+                  "my_new_song": "g_test"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

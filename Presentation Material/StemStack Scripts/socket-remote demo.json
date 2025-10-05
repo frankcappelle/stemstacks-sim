@@ -1,0 +1,90 @@
+{
+  "exportDate": "2025-09-30T16:33:29.023Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": false,
+            "port_1": "REMOTE-SOCKET",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "remote_socket",
+                "id": "jf[i$|(=R(RbpPFghxVp",
+                "fields": {
+                  "ONOFF": "1",
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "ms_delay",
+                    "id": "dPzGZCS6%[yX(=etas|9",
+                    "fields": {
+                      "ms_delay": 3000
+                    },
+                    "next": {
+                      "block": {
+                        "type": "remote_socket",
+                        "id": "Qi(1E(^8$pI,dz}[uQ7K",
+                        "fields": {
+                          "ONOFF": "0",
+                          "port_dropdown": "P1"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "ms_delay",
+                            "id": "{]UwG-``4zpjP.4_#J|{",
+                            "fields": {
+                              "ms_delay": 3000
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

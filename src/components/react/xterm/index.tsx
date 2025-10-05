@@ -315,7 +315,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			(code: string) => {
 				if (isConnected) {
 					sendCommand(
-						` mountsd forget marker\r : marker ;\r cls\r drawrj45\r ${code} : run initstemstacks main ;\n startup: run\n`,
+						` mountsd forget marker\r : marker ;\r cls\r drawrj45\r ${code} : run initstemstacks main ; startup: run\r\n`,
 					);
 				}
 			},
@@ -404,7 +404,6 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			}, 500); // 0.5-second delay
 		}, [termDataListener, port, isReadLoopActive]);
 
-		const MY_VENDOR_ID = 0x303a;
 		// Connect function
 		const connect = useCallback(async () => {
 			if (!('serial' in navigator)) {
@@ -418,14 +417,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 			setIsConnecting(true);
 			try {
-				const filters = [
-					{ usbVendorId: MY_VENDOR_ID },
-					// You can add more filters to allow other devices, for example:
-					// { usbVendorId: 0x1A86 }, // Another common USB-to-Serial converter
-				];
-
-				// Pass the filters object to the requestPort() method.
-				const serialPort = await navigator.serial.requestPort({ filters });
+				const serialPort = await navigator.serial.requestPort();
 				await serialPort.open({ baudRate: 115200 });
 
 				if (terminalInstanceRef.current) {

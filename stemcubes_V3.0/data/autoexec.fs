@@ -268,18 +268,18 @@ include /spiffs/radar.fs
 include /spiffs/gyro.fs
 include /spiffs/outputGadgets.fs
 include /spiffs/rcServo.fs		 
-          
-: autoload 
-	s" /sd/main.sst" file-exists? if 
-	s" /sd/main.sst" included  then 
-  ;   
+
+
+TC_DATUM settextdatum
+	z" StemStacks" 160 160 4 drawCenterString
+	z" v0.5"       300 310 1 drawCenterString	
+	
+: marker ;
+ 
 	
 	
-	TC_DATUM settextdatum
-	z" StemCubes" 160 160 drawstring	 
-	1000 ms
 	
-	: marker ;
+	
 
 
 	
