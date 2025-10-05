@@ -326,7 +326,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			(code: string) => {
 				if (isConnected) {
 					sendCommand(` forget marker\r : marker ;\r cls\r drawrj45\r${code} `);
-					console.log('Sent to Cube:', code);
+					// console.log('Sent to Cube:', code);
 				}
 			},
 			[isConnected, sendCommand],
