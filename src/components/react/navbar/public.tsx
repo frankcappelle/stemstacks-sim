@@ -18,7 +18,7 @@ import { ModeToggle } from '@/components/react/utils/ModeToggle';
 
 import { STEM_LOGO } from '@forth-blockly/blocks/setup/_images';
 
-const SITE_NAME = 'Stem Stacks';
+const SITE_NAME = 'StemStacks';
 const SITE_SHORT_NAME = 'SS';
 
 export function PublicNavbar() {
@@ -157,7 +157,7 @@ export function PublicNavbar() {
 							<div className="text-center space-y-2">
 								<p className="text-sm text-muted-foreground">Built with ❤️ for STEM education</p>
 								<p className="text-xs text-muted-foreground">
-									© {new Date().getFullYear()} Stem Stacks. All rights reserved.
+									© {new Date().getFullYear()} StemStacks. All rights reserved.
 								</p>
 							</div>
 						</div>
@@ -304,7 +304,7 @@ export function PublicNavbar() {
 									<div className="text-center space-y-2">
 										<p className="text-sm text-muted-foreground">Built with ❤️ for STEM education</p>
 										<p className="text-xs text-muted-foreground">
-											© {new Date().getFullYear()} Stem Stacks. All rights reserved.
+											© {new Date().getFullYear()} StemStacks. All rights reserved.
 										</p>
 									</div>
 								</div>

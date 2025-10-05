@@ -1,0 +1,71 @@
+// master
+#include <SPI.h>
+
+const int csPin = 10; // Chip Select pin
+
+void setup() {
+  Serial.begin(115200);
+  SPI.begin();
+  pinMode(csPin, OUTPUT);
+  digitalWrite(csPin, HIGH); // Deselect the slave
+}
+
+void loop() {
+  // Data to send
+  char message[] = "Hello from Master!";
+  byte receivedData;
+
+  // Select the slave
+  digitalWrite(csPin, LOW);
+
+  Serial.println("Sending message to slave...");
+
+  // Send the message byte by byte
+  for (int i = 0; i < sizeof(message); i++) {
+    receivedData = SPI.transfer(message[i]);
+    Serial.print("Sent: ");
+    Serial.print(message[i]);
+    Serial.print(", Received: ");
+    Serial.println((char)receivedData);
+    delay(50);
+  }
+
+  // Deselect the slave
+  digitalWrite(csPin, HIGH);
+
+  delay(2000); // Wait before sending the next message
+}
+
+//slave#include <SPI.h>
+
+volatile bool dataReceived = false;
+volatile byte receivedData;
+
+// SPI Slave interrupt service routine
+void IRAM_ATTR spi_slave_isr() {
+  // Check if data is available
+  if (SPI.getRxFIFOlen() > 0) {
+    receivedData = SPI.transfer(0); // Read the received data and send a dummy byte
+    dataReceived = true;
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  // Configure SPI for slave mode
+  pinMode(MISO, OUTPUT); // Set MISO as an output
+  SPI.begin(SCK, MISO, MOSI, SS);
+  SPI.slave(spi_slave_isr); // Attach the interrupt
+}
+
+void loop() {
+  if (dataReceived) {
+    Serial.print("Received from master: ");
+    Serial.println((char)receivedData);
+    dataReceived = false;
+
+    // Optional: Send a response back to the master
+    SPI.transfer('A'); // Send an acknowledgment
+  }
+}
