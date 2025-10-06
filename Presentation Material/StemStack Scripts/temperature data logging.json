@@ -1,0 +1,156 @@
+{
+  "exportDate": "2025-10-05T23:35:56.799Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "TEMPERATURE",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "analog_meter",
+                "id": "(LV?o*Z@I$pIqK^FXzM5",
+                "fields": {
+                  "value": "M1",
+                  "meter_size": "2.0",
+                  "label": "C",
+                  "pos_x": 0,
+                  "pos_y": 64,
+                  "scale_start": 20,
+                  "scale_end": 40
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "setup": {
+              "block": {
+                "type": "create_variables",
+                "id": "%%w6AbSpGsr|njB(O*)=",
+                "fields": {
+                  "var": "current-file",
+                  "var_value": 0
+                }
+              }
+            },
+            "loop": {
+              "block": {
+                "type": "manual_entry",
+                "id": "bXX4A:^.ciaGCHCjJ_p3",
+                "fields": {
+                  "my_code": "cr"
+                },
+                "next": {
+                  "block": {
+                    "type": "do_loop",
+                    "id": "9Hd^MqFe;uoA::.K;.KM",
+                    "fields": {
+                      "LIMIT": 30,
+                      "START": 0,
+                      "INCREMENT": 1
+                    },
+                    "inputs": {
+                      "WORDS": {
+                        "block": {
+                          "type": "temperature_probe",
+                          "id": "2$U+WA4#HBK$Rq!+PlH:",
+                          "fields": {
+                            "OPTION": "0",
+                            "port_dropdown": "P1"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "stack_ops",
+                              "id": "LvHZY%F1wH!g{S_)LrC(",
+                              "fields": {
+                                "stack_ops": "DUP"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "set_widget_words_dropdown",
+                                  "id": "F+HAcm{w8jF|f77or4VF",
+                                  "fields": {
+                                    "set_widget_dropdown": "w_M1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "manual_entry",
+                                      "id": "Yz{NW2QC6~]4X}U=+p+X",
+                                      "fields": {
+                                        "my_code": ". .\" , \""
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "ms_delay",
+                                          "id": "Bzl2;k4)7g57J=4WkqL2",
+                                          "fields": {
+                                            "ms_delay": 1000
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "manual_entry",
+                        "id": "FrRWoHf0xcz,G@w;wav#",
+                        "fields": {
+                          "my_code": "exit"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}
