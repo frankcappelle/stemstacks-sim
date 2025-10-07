@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 
-import { CheckCircle, Download, RefreshCw, Upload } from 'lucide-react';
+import { Download, RefreshCw, Upload } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -171,10 +171,8 @@ interface SaveResetButtonsProps {
 }
 
 export const SaveResetButtons = ({
-	onSave,
 	onReset,
-	isSaving,
-	isExporting,
+
 	lastSaveTime,
 }: SaveResetButtonsProps) => {
 	return (
