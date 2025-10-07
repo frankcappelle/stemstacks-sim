@@ -122,7 +122,7 @@ export const FileActionButtons = ({
 							title={`Last saved: ${lastSaveTime}`}
 						>
 							<Download className="h-4 w-4" />
-							<span className="hidden sm:inline">Export</span>
+							<span className="hidden sm:inline">SAVE</span>
 						</Button>
 
 						{/* Import Button */}
@@ -144,7 +144,7 @@ export const FileActionButtons = ({
 							title="Import both workspaces"
 						>
 							<Upload className="h-4 w-4" />
-							<span className="hidden sm:inline">Import</span>
+							<span className="hidden sm:inline">LOAD</span>
 						</Button>
 					</div>
 
@@ -186,7 +186,7 @@ export const SaveResetButtons = ({
 				{/* Glass effect container */}
 				<div className="relative backdrop-blur-xl rounded-full p-1 shadow-lg shadow-purple-500/5 dark:shadow-purple-500/10 border border-white/20 dark:border-white/10 bg-white/80 dark:bg-black/50 group-hover:bg-white/90 dark:group-hover:bg-black/60 transition-all duration-500">
 					<div className="flex items-center">
-						<Button
+						{/* <Button
 							className={cn(
 								'relative h-9 px-3 rounded-l-full transition-all duration-500',
 								'text-sm font-medium',
@@ -206,12 +206,13 @@ export const SaveResetButtons = ({
 						>
 							<CheckCircle className="h-4 w-4" />
 							<span className="hidden sm:inline">Save</span>
-						</Button>
+						</Button> */}
 
 						{/* Reset Button */}
 						<Button
 							className={cn(
-								'relative h-9 px-3 rounded-r-full transition-all duration-500',
+								//'relative h-9 px-3 rounded-r-full transition-all duration-500',
+								'relative h-9 px-3 rounded-full transition-all duration-500',
 								'text-sm font-medium',
 								'text-white',
 								'bg-gradient-to-r from-red-600 to-rose-600',
@@ -225,7 +226,7 @@ export const SaveResetButtons = ({
 							title="Reset all workspaces and refresh page"
 						>
 							<RefreshCw className="h-4 w-4" />
-							<span className="hidden sm:inline">Reset</span>
+							<span className="hidden sm:inline">Reset StemStacks</span>
 						</Button>
 					</div>
 
