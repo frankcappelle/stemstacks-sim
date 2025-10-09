@@ -5,6 +5,7 @@ import { MATH_FUNCTION_TOOLBOX } from '@forth-blockly/blocks/math';
 import { STACK_WORDS_TOOLBOX } from '@forth-blockly/blocks/stack';
 import { NEW_TASKS_TOOLBOX } from '@forth-blockly/blocks/tasks';
 import { NEW_WORDS_TOOLBOX } from '@forth-blockly/blocks/words';
+import { FILE_OPS_TOOLBOX } from '@forth-blockly/blocks/file-ops';
 
 export const FUNCTION_TOOLBOX: ForthBlockly.BlocklyToolbox = {
 	contents: [
@@ -14,7 +15,7 @@ export const FUNCTION_TOOLBOX: ForthBlockly.BlocklyToolbox = {
 		MATH_FUNCTION_TOOLBOX,
 		COMPARISON_FUNCTION_TOOLBOX,
 		STACK_WORDS_TOOLBOX,
-		NEW_TASKS_TOOLBOX,
+		FILE_OPS_TOOLBOX,
 	],
 	kind: 'categoryToolbox',
 };

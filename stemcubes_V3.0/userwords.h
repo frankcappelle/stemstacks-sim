@@ -34,7 +34,7 @@ ST7796
 #define TOUCH_WIDTH  320
 #define TOUCH_HEIGHT 320
 #define minimum(a,b)     (((a) < (b)) ? (a) : (b))
-
+#include "SPIFFS.h"
 #include "driver/mcpwm.h"
 #include <AsyncDelay.h>
 #include <OneWire.h>
@@ -328,6 +328,7 @@ ESP32Encoder encoderP3;
 ESP32Encoder encoderP4;
 
 #define USER_WORDS\
+  X("_APPEND", _APPEND, PUSH O_APPEND) \
   XV(Wire, "Wire1.begin", WIRE1_BEGIN, Wire1.begin(n1, n0); DROPn(2))\
   XV(Wire, "Wire1.begin0", WIRE1_BEGIN0, Wire1.begin(); DROP)\
   XV(Wire, "Wire1.setPins", WIRE1_SETPINS, Wire1.setPins(n1,n0); DROPn(2))\

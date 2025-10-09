@@ -374,6 +374,7 @@ export function ForthWorkspace() {
 									title="StemStacks Code"
 								/>
 							</div>
+							
 						</div>
 					</ResizablePanel>
 				</ResizablePanelGroup>
