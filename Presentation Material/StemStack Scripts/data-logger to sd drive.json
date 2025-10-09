@@ -1,186 +1,186 @@
 {
-  "exportDate": "2025-10-07T19:43:38.508Z",
-  "frameWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "frame_setup",
-          "id": "uMKqh`jr)@iw6C9VLU}{",
-          "x": 163,
-          "y": 163,
-          "deletable": false,
-          "movable": false,
-          "fields": {
-            "preview": true,
-            "port_1": "TEMPERATURE",
-            "port_2": "",
-            "port_3": "",
-            "port_4": "",
-            "port_5": ""
-          },
-          "inputs": {
-            "setup_blocks": {
-              "block": {
-                "type": "analog_meter",
-                "id": "GqJrHutJ*dM9gQ|fP-T{",
-                "fields": {
-                  "value": "M1",
-                  "meter_size": "2.0",
-                  "label": "RPM",
-                  "pos_x": 0,
-                  "pos_y": 64,
-                  "scale_start": 0,
-                  "scale_end": 100
-                },
-                "next": {
-                  "block": {
-                    "type": "push_button",
-                    "id": "Sz?XV4]eN[kujyK1ELtp",
-                    "fields": {
-                      "value": "push button 1",
-                      "label": "Start",
-                      "x_pos": 24,
-                      "y_pos": 242,
-                      "color": "#ff0000"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "functionWorkspace": {
-    "blocks": {
-      "languageVersion": 0,
-      "blocks": [
-        {
-          "type": "new_words_function_setup",
-          "id": "uMKqh`jr)@iw6C9VLU",
-          "x": 100,
-          "y": 150,
-          "deletable": false,
-          "movable": false
-        },
-        {
-          "type": "function_setup",
-          "id": "F+67UanLGDo5my:%8+ll",
-          "x": 700,
-          "y": 150,
-          "deletable": false,
-          "movable": false,
-          "inputs": {
-            "setup": {
-              "block": {
-                "type": "create_variables",
-                "id": "DUPwgpLYaQ7+^G@$_.`?",
-                "fields": {
-                  "var": "current-file",
-                  "var_value": 0
-                }
-              }
-            },
-            "loop": {
-              "block": {
-                "type": "begin_until",
-                "id": "j@W}AuoF]YQVlV!$w#l7",
-                "inputs": {
-                  "begin_until": {
-                    "block": {
-                      "type": "get_widget_words_dropdown",
-                      "id": "OLoH5i{4nqNuBfGq,!?r",
-                      "fields": {
-                        "get_widget_dropdown": "w_push_button_1"
-                      }
-                    }
-                  }
-                },
-                "next": {
-                  "block": {
-                    "type": "manual_entry",
-                    "id": ",-GJwMOljR^uX!HT,]tP",
-                    "fields": {
-                      "my_code": "mountsd s\" test.csv\" w/o open-file drop to current-file"
-                    },
-                    "next": {
-                      "block": {
-                        "type": "do_loop",
-                        "id": "3V{4NSYF(Dv?6Nfl5lDr",
-                        "fields": {
-                          "LIMIT": 50,
-                          "START": 0,
-                          "INCREMENT": 1
-                        },
-                        "inputs": {
-                          "WORDS": {
-                            "block": {
-                              "type": "temperature_probe",
-                              "id": "*yjW|ef6gtn]3}.|IWw!",
-                              "fields": {
-                                "OPTION": "0",
-                                "port_dropdown": "P1"
-                              },
-                              "next": {
-                                "block": {
-                                  "type": "stack_ops",
-                                  "id": "0eru!iu0[81uDNJ1BMbd",
-                                  "fields": {
-                                    "stack_ops": "DUP"
-                                  },
-                                  "next": {
-                                    "block": {
-                                      "type": "set_widget_words_dropdown",
-                                      "id": "Wdd;[qn#yV0.]1/KVE(8",
-                                      "fields": {
-                                        "set_widget_dropdown": "w_M1"
-                                      },
-                                      "next": {
-                                        "block": {
-                                          "type": "manual_entry",
-                                          "id": ".*f]ov=[l2`H_]cpaqDx",
-                                          "fields": {
-                                            "my_code": "<# # # [char] . hold #S #> current-file write-file  drop s\" , \" current-file write-file  drop"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "next": {
-                          "block": {
-                            "type": "manual_entry",
-                            "id": "J#+V_Ul@h~tJj[#z|?WR",
-                            "fields": {
-                              "my_code": "current-file close-file drop "
-                            },
-                            "next": {
-                              "block": {
-                                "type": "manual_entry",
-                                "id": "V4)0;c0]ahIwG)MB*3Kb",
-                                "fields": {
-                                  "my_code": "EXIT"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "version": "1.0"
+	"exportDate": "2025-10-07T19:43:38.508Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "TEMPERATURE",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"label": "RPM",
+									"meter_size": "2.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"scale_end": 100,
+									"scale_start": 0,
+									"value": "M1"
+								},
+								"id": "GqJrHutJ*dM9gQ|fP-T{",
+								"next": {
+									"block": {
+										"fields": {
+											"color": "#ff0000",
+											"label": "Start",
+											"value": "push button 1",
+											"x_pos": 24,
+											"y_pos": 242
+										},
+										"id": "Sz?XV4]eN[kujyK1ELtp",
+										"type": "push_button"
+									}
+								},
+								"type": "analog_meter"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"id": "j@W}AuoF]YQVlV!$w#l7",
+								"inputs": {
+									"begin_until": {
+										"block": {
+											"fields": {
+												"get_widget_dropdown": "w_push_button_1"
+											},
+											"id": "OLoH5i{4nqNuBfGq,!?r",
+											"type": "get_widget_words_dropdown"
+										}
+									}
+								},
+								"next": {
+									"block": {
+										"fields": {
+											"my_code": "mountsd s\" test.csv\" w/o open-file drop to current-file"
+										},
+										"id": ",-GJwMOljR^uX!HT,]tP",
+										"next": {
+											"block": {
+												"fields": {
+													"INCREMENT": 1,
+													"LIMIT": 50,
+													"START": 0
+												},
+												"id": "3V{4NSYF(Dv?6Nfl5lDr",
+												"inputs": {
+													"WORDS": {
+														"block": {
+															"fields": {
+																"OPTION": "0",
+																"port_dropdown": "P1"
+															},
+															"id": "*yjW|ef6gtn]3}.|IWw!",
+															"next": {
+																"block": {
+																	"fields": {
+																		"stack_ops": "DUP"
+																	},
+																	"id": "0eru!iu0[81uDNJ1BMbd",
+																	"next": {
+																		"block": {
+																			"fields": {
+																				"set_widget_dropdown": "w_M1"
+																			},
+																			"id": "Wdd;[qn#yV0.]1/KVE(8",
+																			"next": {
+																				"block": {
+																					"fields": {
+																						"my_code": "<# # # [char] . hold #S #> current-file write-file  drop s\" , \" current-file write-file  drop"
+																					},
+																					"id": ".*f]ov=[l2`H_]cpaqDx",
+																					"type": "manual_entry"
+																				}
+																			},
+																			"type": "set_widget_words_dropdown"
+																		}
+																	},
+																	"type": "stack_ops"
+																}
+															},
+															"type": "temperature_probe"
+														}
+													}
+												},
+												"next": {
+													"block": {
+														"fields": {
+															"my_code": "current-file close-file drop "
+														},
+														"id": "J#+V_Ul@h~tJj[#z|?WR",
+														"next": {
+															"block": {
+																"fields": {
+																	"my_code": "EXIT"
+																},
+																"id": "V4)0;c0]ahIwG)MB*3Kb",
+																"type": "manual_entry"
+															}
+														},
+														"type": "manual_entry"
+													}
+												},
+												"type": "do_loop"
+											}
+										},
+										"type": "manual_entry"
+									}
+								},
+								"type": "begin_until"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"var": "current-file",
+									"var_value": 0
+								},
+								"id": "DUPwgpLYaQ7+^G@$_.`?",
+								"type": "create_variables"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
 }
