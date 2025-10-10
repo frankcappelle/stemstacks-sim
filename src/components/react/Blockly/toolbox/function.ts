@@ -4,6 +4,7 @@ import { WIDGET_FUNCTION_TOOLBOX } from '@forth-blockly/blocks/function-widgets'
 import { CURRENT_GADGET_TOOLBOX } from '@forth-blockly/blocks/gadgets';
 import { MATH_FUNCTION_TOOLBOX } from '@forth-blockly/blocks/math';
 import { STACK_WORDS_TOOLBOX } from '@forth-blockly/blocks/stack';
+import { VARIABLES_TOOLBOX } from '@forth-blockly/blocks/variables';
 import { NEW_WORDS_TOOLBOX } from '@forth-blockly/blocks/words';
 
 export const FUNCTION_TOOLBOX: ForthBlockly.BlocklyToolbox = {
@@ -15,6 +16,7 @@ export const FUNCTION_TOOLBOX: ForthBlockly.BlocklyToolbox = {
 		COMPARISON_FUNCTION_TOOLBOX,
 		STACK_WORDS_TOOLBOX,
 		FILE_OPS_TOOLBOX,
+		VARIABLES_TOOLBOX,
 	],
 	kind: 'categoryToolbox',
 };
