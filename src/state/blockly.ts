@@ -27,6 +27,9 @@ export const $functionWorkspaceJson = persistentAtom(
 export const $frameWorkspaceRef = atom<any>(null);
 export const $functionWorkspaceRef = atom<any>(null);
 
+// Workspace Initialization State
+export const $frameWorkspaceInitialized = atom<boolean>(false);
+
 // Code Update Functions
 export const updateFrameCode = (code: string) => {
 	$frameCode.set(code);
