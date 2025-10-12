@@ -57,6 +57,6 @@ Blocks[blockType] = {
 		this.appendDummyInput()
 			.appendField('Copy ')
 			.appendField(new FieldDropdown(this.generateOptions), 'my_new_variable')
-			.appendField('to TOS');
+			.appendField('Value to TOS');
 	},
 };

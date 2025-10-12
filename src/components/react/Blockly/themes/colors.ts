@@ -10,7 +10,8 @@ export type BlocklyCategory =
 	| 'PRINT'
 	| 'COMPARISON'
 	| 'LOOPS'
-	| 'LOGIC';
+	| 'LOGIC'
+	| 'VARIABLE';
 
 // Interface for color mapping
 export interface ColorPalette {
@@ -60,6 +61,10 @@ export const COLOR_MAP: BlocklyColorMap = {
 	SETUP: {
 		block: '#3d85c6',
 		category: 'blue',
+	},
+	VARIABLE: {
+		block: '#FFA500',
+		category: 'orange',
 	},
 	WIDGET: {
 		block: '#e8af00',

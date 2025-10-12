@@ -44,8 +44,8 @@
 
 // Use these when printing or drawing text in GLCD and high rendering speed fonts
 // Call up the font using tft.setTextFont()
-#define GFXFF 1
 #define GLCD  0
+#define GFXFF 1
 #define FONT2 2
 #define FONT4 4
 #define FONT6 6

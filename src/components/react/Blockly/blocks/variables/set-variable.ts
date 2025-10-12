@@ -56,7 +56,7 @@ Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
 		this.appendDummyInput()
-			.appendField('Pop TOS to Variable: ')
+			.appendField('Pop TOS Value to Variable: ')
 			.appendField(new FieldDropdown(this.generateOptions), 'my_new_variable');
 	},
 };

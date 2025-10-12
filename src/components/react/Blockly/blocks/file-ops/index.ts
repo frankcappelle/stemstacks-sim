@@ -1,4 +1,4 @@
-import { NotebookPen } from 'lucide-react';
+import { HardDrive } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
@@ -18,7 +18,7 @@ export const FILE_OPS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 			type: write_num_file_blockID,
 		},
 	],
-	icon: NotebookPen,
+	icon: HardDrive,
 	kind: 'category',
 	name: 'File Ops',
 	visible: true,

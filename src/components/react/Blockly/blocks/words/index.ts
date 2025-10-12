@@ -33,6 +33,6 @@ export const NEW_WORDS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	],
 	icon: BookOpenText,
 	kind: 'category',
-	name: 'Defining Words',
+	name: 'Words &\nDefinitions',
 	visible: true,
 };

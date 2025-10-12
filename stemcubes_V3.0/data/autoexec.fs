@@ -129,11 +129,10 @@ create crlf 13 C, 10 C,
 
 : 2SWAP >R -ROT R> -ROT ;
 
-: displayText { text x y tColor bgColor textsize datum }
-	tColor bgColor setTextColor
-	textsize setTextSize
+: displayText { text x y tColor bgColor datum }
+	tColor rgb565 bgColor rgb565 setTextColor
 	datum setTextDatum
-	text x y drawString 
+	text s>z x y drawString 
 ;
 	
 : isItTrue 0 <> ;
@@ -232,6 +231,15 @@ include /spiffs/outputGadgets.fs
 include /spiffs/rcServo.fs	
 include /spiffs/fileops.fs
 
+( s" text" string $display )
+: string ( a0 len )
+      CREATE , , 
+     DOES>
+		>r
+		r@ 4 + @   ( a0 )
+		r> @  ( len )
+		;
+	 
 
 
 TC_DATUM settextdatum

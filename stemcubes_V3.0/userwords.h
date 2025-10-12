@@ -1,6 +1,15 @@
-
+// bodmer file 
 
 /*
+ 
+#define TFT_MISO 37
+#define TFT_MOSI 35
+#define TFT_SCLK 36
+#define TFT_CS   46  // Chip select control pin
+#define TFT_DC    45  // Data Command control pin
+#define TFT_RST   47  // Reset pin (could connect to RST pin)
+//#define TFT_RST  -1  // Set TFT_RST to -1 if display RESET is connected to ESP32 board RST
+
 ST7796
 #define TFT_WIDTH 320
 #define TFT_HEIGHT 320
@@ -19,7 +28,7 @@ ST7796
 //#define OUTPUT_OPEN_DRAIN 0x12
 #define ANALOG            0xC0
 */
-
+#define TFT_NAVY $C
 #define I2C_SDA 38
 #define I2C_SCL 39
 #define FS_NO_GLOBALS
@@ -367,15 +376,37 @@ ESP32Encoder encoderP4;
   Y(cursor, tft.setCursor(n1, n0); DROPn(2))\
   Y(cursorink, tft.setCursor(n2,n1, n0); DROPn(2))\
   Y(setTextFont, tft.setTextFont(n0); DROP)\
+  Y(TT1_font, tft.setFreeFont(&TomThumb);)\
+  Y(FSS9_font, tft.setFreeFont(&FreeSans9pt7b);)\
+  Y(FSS12_font, tft.setFreeFont(&FreeSans12pt7b);)\
+  Y(FSS18_font, tft.setFreeFont(&FreeSans18pt7b);)\
+  Y(FSS24_font, tft.setFreeFont(&FreeSans24pt7b);)\
+  Y(FSSB9_font, tft.setFreeFont(&FreeSansBold9pt7b);)\
+  Y(FSSB12_font, tft.setFreeFont(&FreeSansBold12pt7b);)\
+  Y(FSSB18_font, tft.setFreeFont(&FreeSansBold18pt7b);)\
+  Y(FSSB24_font, tft.setFreeFont(&FreeSansBold24pt7b);)\
+  Y(roboto6, tft.loadFont("roboto6");)\
+  Y(roboto9, tft.loadFont("roboto9");)\
+  Y(roboto12, tft.loadFont("roboto12");)\
+  Y(roboto14, tft.loadFont("roboto14");)\
+  Y(roboto16, tft.loadFont("roboto16");)\
+  Y(roboto20, tft.loadFont("roboto20");)\
+  Y(roboto24, tft.loadFont("roboto24");)\
+  Y(roboto30, tft.loadFont("roboto30");)\
+  Y(roboto60, tft.loadFont("roboto60");)\
+  Y(roboto100, tft.loadFont("roboto100");)\
+  Y(unloadfont, tft.unloadFont();)\
+  Y(setTextWrapX, tft.setTextWrap(true, false);)\
   Y(setTextColor, tft.setTextColor(n1,n0); DROPn(2))\
   Y(setTextDatum, tft.setTextDatum(n0);DROP)\
+  Y(setTextPadding,tft.setTextPadding(n0); DROP)\
   Y(drawCenterString, tft.drawCentreString(c3,n2,n1,n0);DROPn(4))\
   Y(drawString, tft.drawString(c2,n1,n0);DROPn(3))\
   Y(drawFullString, tft.drawString(c2,n1,n0);DROPn(3))\
   Y(println, tft.println(c0); DROP)\
   Y(print, tft.print(c0); DROP)\
-  Y(Num, tft.print(n0); DROP)\
-  Y(Numln, tft.println(n0); DROP)\
+  Y(PrintNum, tft.print(n0); DROP)\
+  Y(PrintNumln, tft.println(n0); DROP)\
   Y(drawCircle, tft.drawCircle(n3,n2,n1,n0); DROPn(4))\
   Y(setPixel, tft.drawPixel(n2,n1,n0); DROPn(3))\ 
   Y(Line, tft.drawLine(n4,n3,n2,n1,n0); DROPn(5))\  

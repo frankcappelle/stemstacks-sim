@@ -1,4 +1,4 @@
-import { BookOpenText } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
@@ -21,7 +21,7 @@ export const STACK_WORDS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 			type: term_ops_BlockID,
 		},
 	],
-	icon: BookOpenText,
+	icon: Layers,
 	kind: 'category',
 	name: 'Stack Words',
 	visible: true,

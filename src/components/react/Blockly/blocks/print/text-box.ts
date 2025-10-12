@@ -10,8 +10,16 @@ export const blockType = 'text_box';
 export const blockJsonDefinition = {
 	args0: [
 		{
-			name: 'NAME',
-			type: 'input_dummy',
+			name: 'printtext',
+			text: 'Ola',
+			type: 'field_input',
+		},
+		{
+			max: 315,
+			min: 0,
+			name: 'Xpos',
+			type: 'field_number',
+			value: 0,
 		},
 		{
 			max: 315,
@@ -35,7 +43,7 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
-	message0: 'Text Box %1 Ypos: %2%3 %4',
+	message0: 'Text Box %1 Xpos: %2 Ypos:%3 %4 %5',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
@@ -43,8 +51,11 @@ export const blockJsonDefinition = {
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_loop_words = block.getFieldValue('loop_words');
-	var code = `${dropdown_loop_words}`;
+	const number_xpos = block.getFieldValue('Xpos');
+	const number_ypos = block.getFieldValue('Ypos');
+	const text_printtext = block.getFieldValue('printtext');
+
+	var code = `{${text_printtext},${number_xpos},${number_ypos}}`;
 	return code;
 };
 

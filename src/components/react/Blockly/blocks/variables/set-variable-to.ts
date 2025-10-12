@@ -63,8 +63,6 @@ Blocks[blockType] = {
 
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		this.appendDummyInput()
-			.appendField('Variable: ')
-			.appendField(new FieldDropdown(this.generateOptions), 'my_new_variable');
+		this.appendDummyInput().appendField(new FieldDropdown(this.generateOptions), 'my_new_variable');
 	},
 };
