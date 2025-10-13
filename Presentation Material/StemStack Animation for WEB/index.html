@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFO Stack Animation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark Navy Blue */
+        }
+        /* Custom transition for stack items */
+        .stack-item {
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        /* Styling for buttons to give them a nice feel */
+        .control-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .control-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .control-button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-white p-4">
+
+    <div class="w-full max-w-lg mx-auto">
+        <!-- Title -->
+        <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-center mb-2 text-cyan-300">LIFO STACK</h1>
+        <p id="sub-title" class="text-center text-gray-400 mb-8">Last-In, First-Out Data Structure</p>
+
+        <!-- Animation Container -->
+        <div class="relative w-48 h-80 mx-auto bg-gray-500 bg-opacity-10 border-2 border-gray-600 rounded-t-lg rounded-b-md overflow-hidden" style="border-bottom-width: 10px;">
+            <div id="item-container" class="absolute bottom-0 w-full">
+                <!-- Stack items will be added here -->
+            </div>
+             <div class="absolute bottom-0 w-full h-2.5 bg-gray-600"></div>
+        </div>
+
+        <p id="bottom-label" class="text-center font-bold text-lg mt-3 text-gray-400">StemStack</p>
+
+        <!-- Controls -->
+        <div class="mt-8 space-y-6">
+            <!-- PUSH Control with Input -->
+            <div class="flex justify-center items-center gap-4">
+                 <input type="number" id="push-value" placeholder="Enter a number" class="w-40 bg-gray-700 border border-gray-600 text-white text-center rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                 <button id="push-btn" class="control-button w-24 bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md flex items-center justify-center gap-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    <span>PUSH</span>
+                </button>
+            </div>
+             <!-- Core Stack Ops -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <button id="pop-btn" class="control-button w-24 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow-md">POP</button>
+                <button id="dup-btn" class="control-button w-24 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg shadow-md">DUP</button>
+                <button id="swap-btn" class="control-button w-24 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg shadow-md">SWAP</button>
+                <button id="rot-btn" class="control-button w-24 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg shadow-md">ROT</button>
+            </div>
+            <!-- Arithmetic Ops -->
+             <div class="flex flex-wrap justify-center gap-4">
+                <button id="add-btn" class="control-button w-24 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-2xl">+</button>
+                <button id="sub-btn" class="control-button w-24 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-2xl">-</button>
+                <button id="mul-btn" class="control-button w-24 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-2xl">*</button>
+                <button id="div-btn" class="control-button w-24 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-lg shadow-md text-2xl">/</button>
+            </div>
+        </div>
+        
+        <!-- Stack Status Message -->
+        <p id="status-message" class="text-center text-yellow-400 h-6 mt-6"></p>
+
+    </div>
+
+    <script>
+        // DOM Element References
+        const itemContainer = document.getElementById('item-container');
+        const pushBtn = document.getElementById('push-btn');
+        const pushValueInput = document.getElementById('push-value');
+        const popBtn = document.getElementById('pop-btn');
+        const dupBtn = document.getElementById('dup-btn');
+        const swapBtn = document.getElementById('swap-btn');
+        const rotBtn = document.getElementById('rot-btn');
+        const addBtn = document.getElementById('add-btn');
+        const subBtn = document.getElementById('sub-btn');
+        const mulBtn = document.getElementById('mul-btn');
+        const divBtn = document.getElementById('div-btn');
+        const statusMessage = document.getElementById('status-message');
+
+        // Stack State
+        const stack = [];
+        let itemCounter = 0; // Used for unique IDs
+        const MAX_ITEMS = 6;
+        const ITEM_HEIGHT = 40; // in pixels
+
+        const colors = [
+            'bg-blue-500', 'bg-indigo-500', 'bg-purple-500',
+            'bg-pink-500', 'bg-rose-500', 'bg-orange-500'
+        ];
+
+        // --- Core Functions ---
+
+        function push() {
+            const valueStr = pushValueInput.value;
+            if (valueStr.trim() === '') {
+                showMessage('Please enter a number to push.');
+                return;
+            }
+            const value = parseFloat(valueStr);
+            if (isNaN(value)) {
+                showMessage('Invalid number.');
+                return;
+            }
+
+            pushItem(value);
+            pushValueInput.value = ''; // Clear input
+        }
+
+        function pushItem(value) {
+            if (stack.length >= MAX_ITEMS) {
+                showMessage('Stack is full!');
+                return false;
+            }
+            itemCounter++;
+            const newItem = {
+                id: `item-${itemCounter}`,
+                value: value,
+                color: colors[itemCounter % colors.length]
+            };
+            stack.push(newItem);
+
+            const itemElement = document.createElement('div');
+            itemElement.id = newItem.id;
+            itemElement.className = `stack-item absolute w-3/4 h-10 left-1/2 -translate-x-1/2 rounded-md flex items-center justify-center font-bold text-white shadow-lg border-2 border-gray-800 ${newItem.color}`;
+            itemElement.textContent = newItem.value;
+            itemElement.style.bottom = '350px';
+            
+            itemContainer.appendChild(itemElement);
+
+            setTimeout(() => {
+                updateStackVisuals();
+            }, 50);
+            return true;
+        }
+
+        function pop() {
+            if (stack.length === 0) {
+                showMessage('Stack is empty!');
+                return;
+            }
+            const itemToRemove = stack.pop();
+            const itemElement = document.getElementById(itemToRemove.id);
+            if (itemElement) {
+                itemElement.style.bottom = '350px';
+                itemElement.style.opacity = '0';
+                setTimeout(() => itemElement.remove(), 500);
+            }
+            updateStackVisuals();
+        }
+
+        function dup() {
+            if (stack.length === 0) {
+                showMessage('Stack is empty!');
+                return;
+            }
+            const topItem = stack[stack.length - 1];
+            pushItem(topItem.value);
+        }
+
+        function swap() {
+            if (stack.length < 2) {
+                showMessage('Need at least 2 items to SWAP.');
+                return;
+            }
+            const n = stack.length;
+            [stack[n - 1], stack[n - 2]] = [stack[n - 2], stack[n - 1]];
+            updateStackVisuals();
+        }
+
+        function rot() {
+            if (stack.length < 3) {
+                showMessage('Need at least 3 items to ROT.');
+                return;
+            }
+            const c = stack.pop();
+            const b = stack.pop();
+            const a = stack.pop();
+            stack.push(b, c, a); // Push multiple items
+            updateStackVisuals();
+        }
+
+        function operate(opCallback, opSymbol) {
+             if (stack.length < 2) {
+                showMessage(`Need at least 2 items to perform ${opSymbol}.`);
+                return;
+            }
+            const b_item = stack.pop();
+            const a_item = stack.pop();
+
+            if (opSymbol === '/' && b_item.value === 0) {
+                showMessage('Error: Division by zero.');
+                // Push items back in original order
+                stack.push(a_item, b_item);
+                updateStackVisuals();
+                return;
+            }
+            
+            const result = opCallback(a_item.value, b_item.value);
+
+            // Animate out old items
+            const a_element = document.getElementById(a_item.id);
+            const b_element = document.getElementById(b_item.id);
+            if (a_element) { a_element.style.opacity = '0'; }
+            if (b_element) { b_element.style.opacity = '0'; }
+            
+            // Push new result after animation
+            setTimeout(() => {
+                if(a_element) a_element.remove();
+                if(b_element) b_element.remove();
+                pushItem(result);
+            }, 500);
+        }
+
+        // --- Visual Update Logic ---
+
+        function updateStackVisuals() {
+            stack.forEach((item, index) => {
+                const element = document.getElementById(item.id);
+                if (element) {
+                    const bottomPosition = index * ITEM_HEIGHT;
+                    element.style.bottom = `${bottomPosition}px`;
+                }
+            });
+            updateButtonStates();
+        }
+
+        function updateButtonStates() {
+            const len = stack.length;
+            pushBtn.disabled = len >= MAX_ITEMS;
+            popBtn.disabled = len === 0;
+            dupBtn.disabled = len === 0 || len >= MAX_ITEMS;
+            swapBtn.disabled = len < 2;
+            rotBtn.disabled = len < 3;
+
+            const arithmeticDisabled = len < 2 || len >= MAX_ITEMS;
+            addBtn.disabled = arithmeticDisabled;
+            subBtn.disabled = arithmeticDisabled;
+            mulBtn.disabled = arithmeticDisabled;
+            divBtn.disabled = arithmeticDisabled;
+        }
+
+        function showMessage(msg) {
+            statusMessage.textContent = msg;
+            setTimeout(() => {
+                statusMessage.textContent = '';
+            }, 2000);
+        }
+
+        // --- Event Listeners ---
+        pushBtn.addEventListener('click', push);
+        pushValueInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                push();
+            }
+        });
+        popBtn.addEventListener('click', pop);
+        dupBtn.addEventListener('click', dup);
+        swapBtn.addEventListener('click', swap);
+        rotBtn.addEventListener('click', rot);
+        addBtn.addEventListener('click', () => operate((a, b) => a + b, '+'));
+        subBtn.addEventListener('click', () => operate((a, b) => a - b, '-'));
+        mulBtn.addEventListener('click', () => operate((a, b) => a * b, '*'));
+        divBtn.addEventListener('click', () => operate((a, b) => a / b, '/'));
+
+
+        // --- Initial State ---
+        window.onload = () => {
+             updateButtonStates();
+             // Start with a few items for demonstration
+             pushItem(10);
+             setTimeout(() => pushItem(5), 600);
+        };
+    </script>
+
+</body>
+</html>
+

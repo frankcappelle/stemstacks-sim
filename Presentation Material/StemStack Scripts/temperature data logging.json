@@ -1,0 +1,156 @@
+{
+	"exportDate": "2025-10-05T23:35:56.799Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "TEMPERATURE",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"label": "C",
+									"meter_size": "2.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"scale_end": 40,
+									"scale_start": 20,
+									"value": "M1"
+								},
+								"id": "(LV?o*Z@I$pIqK^FXzM5",
+								"type": "analog_meter"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"my_code": "cr"
+								},
+								"id": "bXX4A:^.ciaGCHCjJ_p3",
+								"next": {
+									"block": {
+										"fields": {
+											"INCREMENT": 1,
+											"LIMIT": 30,
+											"START": 0
+										},
+										"id": "9Hd^MqFe;uoA::.K;.KM",
+										"inputs": {
+											"WORDS": {
+												"block": {
+													"fields": {
+														"OPTION": "0",
+														"port_dropdown": "P1"
+													},
+													"id": "2$U+WA4#HBK$Rq!+PlH:",
+													"next": {
+														"block": {
+															"fields": {
+																"stack_ops": "DUP"
+															},
+															"id": "LvHZY%F1wH!g{S_)LrC(",
+															"next": {
+																"block": {
+																	"fields": {
+																		"set_widget_dropdown": "w_M1"
+																	},
+																	"id": "F+HAcm{w8jF|f77or4VF",
+																	"next": {
+																		"block": {
+																			"fields": {
+																				"my_code": ". .\" , \""
+																			},
+																			"id": "Yz{NW2QC6~]4X}U=+p+X",
+																			"next": {
+																				"block": {
+																					"fields": {
+																						"ms_delay": 1000
+																					},
+																					"id": "Bzl2;k4)7g57J=4WkqL2",
+																					"type": "ms_delay"
+																				}
+																			},
+																			"type": "manual_entry"
+																		}
+																	},
+																	"type": "set_widget_words_dropdown"
+																}
+															},
+															"type": "stack_ops"
+														}
+													},
+													"type": "temperature_probe"
+												}
+											}
+										},
+										"next": {
+											"block": {
+												"fields": {
+													"my_code": "exit"
+												},
+												"id": "FrRWoHf0xcz,G@w;wav#",
+												"type": "manual_entry"
+											}
+										},
+										"type": "do_loop"
+									}
+								},
+								"type": "manual_entry"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"var": "current-file",
+									"var_value": 0
+								},
+								"id": "%%w6AbSpGsr|njB(O*)=",
+								"type": "create_variables"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

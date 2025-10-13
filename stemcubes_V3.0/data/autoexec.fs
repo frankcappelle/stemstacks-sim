@@ -1,8 +1,4 @@
 
-(   https://espressif.github.io/arduino-esp32/package_esp32_dev_index.json  )
-
-
-
  ledc also
 : setLcdBrightness 0 swap ledcWrite ; 
 
@@ -32,8 +28,8 @@ forth
 
 : flag_true -1 ;
 : flag_false 0 ;
-: ufixed ( n -- b u ) dup >r abs <# # # 46 hold #S r> sign #> ; ( splits 4 digit number into 2 digit fixed point )
-
+: fixed>$ ( n -- b u ) dup >r abs <# # # 46 hold #S r> sign #> ; ( splits 4 digit number into 2 digit fixed point )
+: num>$ ( n -- b u  ) dup >r abs <# #S r> sign #> ;
 fvariable ftemp1
 fvariable ftemp2
 fvariable ftemp3
@@ -131,11 +127,12 @@ create crlf 13 C, 10 C,
  R> CLOSE-FILE throw
 ;
 
-: displayText { text x y tColor bgColor textsize datum }
-	tColor bgColor setTextColor
-	textsize setTextSize
+: 2SWAP >R -ROT R> -ROT ;
+
+: displayText { text x y tColor bgColor datum }
+	tColor rgb565 bgColor rgb565 setTextColor
 	datum setTextDatum
-	text x y drawString 
+	text s>z x y drawString 
 ;
 	
 : isItTrue 0 <> ;
@@ -164,7 +161,6 @@ create crlf 13 C, 10 C,
 $0000f setBgColor
 $fffff bgColor setTextColor
 
-
 :  tftdrawGraph { x y w h cols rows bgc gc }
              x y w h bgc fillRect
 			 cols 0 do x w cols / i * +  y   h  gc vLine loop
@@ -174,9 +170,6 @@ $fffff bgColor setTextColor
 
 : plotDataF ( xVal yVal xMin xMax yMin yMax pColor )
              fSwap 0.0e 100.0e 0.0e 240.0e mapFloat 0.5e f+ f>s   0.0e 100.0e 160.0e 0.0e mapFloat 0.5e f+  f>s  rot  ;			
-
-
-\ ==================================================
 
 : noShowError ( a n n -- ) drop drop drop ;
 : noerrors ( a n n -- )
@@ -209,7 +202,6 @@ forth definitions
 : getTos ( -- n ) s" sendTOS" ser2typecr ser2wait getSerial2 ;
 : getFloat ( -- r ) s" sendFloat" ser2typecr ser2wait getSerial2 ;
 
-
 -1 value previewGadgets
 
 : drawrj45  previewGadgets if 
@@ -225,38 +217,7 @@ forth definitions
 
 : setPreviewGadgets to previewGadgets ;	
 -1 setPreviewGadgets drawRj45
-
-
-
-create buf 4 allot
-0 value fn
-serial also
-
-: saveit 
-    320 0 DO 
-        320 0 DO 
-            I J readPixel DUP 255 AND buf 1 + C! 8 RSHIFT buf  C! buf 2 Serial.write DROP 1 ms
-        LOOP 1 ms
-    LOOP 
-; 
-			
-: noType  
-     2drop  ; 
- 
-visual  
-: xEdit 
-     ['] noType is  type  
-    edit  
-    [']  default-type  is  type  
-  ; 
-  
-
-: mountSD 40 sdinit s" /sd/main.sst" file-exists? if
-             ." SD-Card Mounted! " 
-			 else ." No SD Card "
-			 then ;
-			 
-			 
+		 
 include /spiffs/pwm.fs
 include /spiffs/pid.fs
 include /spiffs/buttons.fs
@@ -267,19 +228,26 @@ include /spiffs/meters.fs
 include /spiffs/radar.fs	
 include /spiffs/gyro.fs
 include /spiffs/outputGadgets.fs
-include /spiffs/rcServo.fs		 
+include /spiffs/rcServo.fs	
+include /spiffs/fileops.fs
+
+( s" text" string $display )
+: string ( a0 len )
+      CREATE , , 
+     DOES>
+		>r
+		r@ 4 + @   ( a0 )
+		r> @  ( len )
+		;
+	 
 
 
 TC_DATUM settextdatum
 	z" StemStacks" 160 160 4 drawCenterString
-	z" v0.5"       300 310 1 drawCenterString	
+	z" v0.51"       300 310 1 drawCenterString	
 	
 : marker ;
  
-: autoload 
-	s" /sd/main.sst" file-exists? if 
-	s" /sd/main.sst" included  then 
-  ;   
 	
 	
 	

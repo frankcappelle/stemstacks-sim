@@ -1,0 +1,146 @@
+{
+	"exportDate": "2025-10-12T15:33:51.936Z",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": false
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"color": "#ff0000",
+									"label": "Push",
+									"value": "push button 1",
+									"x_pos": 123,
+									"y_pos": 255
+								},
+								"id": "V|Pq-^Qc^HW4)]iKdgG(",
+								"type": "push_button"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"display_ops": "setTextPadding ",
+									"padding": "5"
+								},
+								"id": "_:;C|al,ZR,$sI)!4M*#",
+								"next": {
+									"block": {
+										"fields": {
+											"get_widget_dropdown": "w_push_button_1"
+										},
+										"id": "gOUt(8{9}l;hHn7CGx2N",
+										"next": {
+											"block": {
+												"fields": {
+													"display_ops": "setTextPadding ",
+													"padding": "100"
+												},
+												"id": "[T_76T$uYUl-7*P-#[}K",
+												"next": {
+													"block": {
+														"fields": {
+															"true_false": "0 <> "
+														},
+														"id": "3M[I3Z:i?cf1eB*f@h+)",
+														"inputs": {
+															"if_false": {
+																"block": {
+																	"fields": {
+																		"align": "BC_DATUM",
+																		"bgcolour": "#000066",
+																		"fontcolour": "#009900",
+																		"fstyle": "FSSB24_font",
+																		"printtext": "ON",
+																		"xpos": 160,
+																		"ypos": 100
+																	},
+																	"id": "D3{qm55?W,Y~O7m!s,Zh",
+																	"type": "print_text"
+																}
+															},
+															"if_true": {
+																"block": {
+																	"fields": {
+																		"align": "BC_DATUM",
+																		"bgcolour": "#000066",
+																		"fontcolour": "#ff0000",
+																		"fstyle": "FSSB24_font",
+																		"printtext": "OFF",
+																		"xpos": 160,
+																		"ypos": 100
+																	},
+																	"id": "U[xmr$_rsU8~y7?T/=^p",
+																	"type": "print_text"
+																}
+															}
+														},
+														"next": {
+															"block": {
+																"fields": {
+																	"ms_delay": 100
+																},
+																"id": "d2^z6?7smvQae*;*P6fV",
+																"type": "ms_delay"
+															}
+														},
+														"type": "if_else_then"
+													}
+												},
+												"type": "stack_ops"
+											}
+										},
+										"type": "get_widget_words_dropdown"
+									}
+								},
+								"type": "stack_ops"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

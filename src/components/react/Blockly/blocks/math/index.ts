@@ -11,6 +11,6 @@ export const MATH_FUNCTION_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	contents: [MATH_INT_FUNCTION_TOOLBOX, MATH_FP_FUNCTION_TOOLBOX],
 	icon: Calculator,
 	kind: 'category',
-	name: 'Math',
+	name: 'Fixed & FP\nMath',
 	visible: true,
 };

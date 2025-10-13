@@ -17,17 +17,27 @@ export function useBlocklyWorkspaceManager({
 	onWorkspaceJsonChange,
 	onWorkspaceRefChange,
 	onCanvasCommandsChange,
+	onInitComplete,
 }: ForthBlockly.WorkspaceManagerProps) {
 	const isFirstLoad = useRef(true);
+	const hasLoadedFromStorage = useRef(false);
 	const [toolboxCache, setToolboxCache] = useState<{
 		items: any[];
 		contentMap: Record<string, any>;
 	} | null>(null);
 
+	// Check if we should skip initialization (empty initialJson means wait)
+	const shouldSkipInit = Object.keys(initialJson).length === 0;
+
 	// Workspace changed handler
 	const workspaceDidChange = useCallback(
 		(workspace: WorkspaceSvg) => {
-			if (isFirstLoad.current) {
+			if (isFirstLoad.current && !hasLoadedFromStorage.current) {
+				// Skip initialization if we're waiting for another workspace
+				if (shouldSkipInit) {
+					return;
+				}
+
 				const storageKey = `${workspaceType}WorkspaceState`;
 				const savedState = localStorage.getItem(storageKey);
 
@@ -45,11 +55,17 @@ export function useBlocklyWorkspaceManager({
 
 						// Update gadgets in function workspace based on frame workspace
 						updateGadgetsFromFrameWorkspace();
+						hasLoadedFromStorage.current = true;
 					} catch (error) {
-						console.error(`Error loading saved ${workspaceType} workspace:`, error);
+						console.error(`[${workspaceType}] Error loading saved workspace:`, error);
 					}
 				}
 				isFirstLoad.current = false;
+
+				// Signal initialization complete
+				if (onInitComplete) {
+					onInitComplete();
+				}
 			}
 
 			// Generate Forth code from the workspace
@@ -103,7 +119,14 @@ export function useBlocklyWorkspaceManager({
 				}
 			}
 		},
-		[workspaceType, onCodeChange, onWorkspaceJsonChange, onCanvasCommandsChange],
+		[
+			workspaceType,
+			onCodeChange,
+			onWorkspaceJsonChange,
+			onCanvasCommandsChange,
+			onInitComplete,
+			shouldSkipInit,
+		],
 	);
 
 	// Initialize the workspace
@@ -114,6 +137,44 @@ export function useBlocklyWorkspaceManager({
 		ref: workspaceRef,
 		workspaceConfiguration: workspaceConfig,
 	});
+
+	// Load from localStorage when initialJson changes from empty to populated
+	useEffect(() => {
+		if (
+			!shouldSkipInit &&
+			Object.keys(initialJson).length > 0 &&
+			workspace &&
+			!hasLoadedFromStorage.current
+		) {
+			const storageKey = `${workspaceType}WorkspaceState`;
+			const savedState = localStorage.getItem(storageKey);
+
+			if (savedState) {
+				try {
+					const state = JSON.parse(savedState);
+					// Disable events during load to prevent populateBlockPort from overriding saved values
+					Events.disable();
+					try {
+						serialization.workspaces.load(state, workspace);
+					} finally {
+						Events.enable();
+					}
+					svgResize(workspace);
+
+					// Update gadgets in function workspace based on frame workspace
+					updateGadgetsFromFrameWorkspace();
+					hasLoadedFromStorage.current = true;
+
+					// Signal initialization complete
+					if (onInitComplete) {
+						onInitComplete();
+					}
+				} catch (error) {
+					console.error(`[${workspaceType}] Error loading saved workspace:`, error);
+				}
+			}
+		}
+	}, [shouldSkipInit, initialJson, workspaceType, workspace, onInitComplete]);
 
 	// Store workspace reference in global store when it's available
 	useEffect(() => {
@@ -132,10 +193,10 @@ export function useBlocklyWorkspaceManager({
 					setToolboxCache({ contentMap, items });
 				}
 			} catch (_error) {
-				// console.warn(`Error caching ${workspaceType} toolbox items:`, error);
+				console.warn(`Error caching ${workspaceType} toolbox items:`, _error);
 			}
 		}
-	}, [workspace, onWorkspaceRefChange]);
+	}, [workspace, onWorkspaceRefChange, workspaceType]);
 
 	// Callback to select toolbox item
 	const onToolboxItemSelect = useCallback(

@@ -33,9 +33,12 @@ export const blockJsonDefinition = {
 		{
 			name: 'align',
 			options: [
-				['Left', 'left'],
-				['Center', 'center'],
-				['Right', 'right'],
+				['Bottom Left', 'BL_DATUM'],
+				['Bottom Center', 'BC_DATUM'],
+				['Bottom Right', 'BR_DATUM'],
+				['Top Left', 'TL_DATUM'],
+				['Top Center', 'TC_DATUM'],
+				['Top Right', 'TR_DATUM'],
 			],
 			type: 'field_dropdown',
 		},
@@ -51,17 +54,13 @@ export const blockJsonDefinition = {
 			value: 24,
 		},
 		{
-			name: 'weight',
-			options: [
-				['Lighter', 'lighter'],
-				['Normal', 'normal'],
-				['Bold', 'bold'],
-			],
-			type: 'field_dropdown',
+			colour: '#ff0000',
+			name: 'fontcolour',
+			type: 'field_colour',
 		},
 		{
-			colour: '#ff0000',
-			name: 'colour',
+			colour: '#000000',
+			name: 'bgcolour',
 			type: 'field_colour',
 		},
 		{
@@ -72,7 +71,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0:
-		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align:  %5 %6 Font Size: %7 Font Weight:  %8 Font Color: %9 %10',
+		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
 	nextStatement: null,
 	previousStatement: null,
 	tooltip: '',
@@ -85,10 +84,10 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const number_ypos = block.getFieldValue('ypos');
 	const dropdown_align = block.getFieldValue('align');
 	const number_fsize = block.getFieldValue('fsize');
-	const dropdown_weight = block.getFieldValue('weight');
-	const colour_colour = block.getFieldValue('colour');
+	const font_colour = block.getFieldValue('fontcolour');
+	const bg_colour = block.getFieldValue('bgcolour');
 
-	var code = `z" ${text_printtext}" ${number_xpos} ${number_ypos} ${colour_colour.replace('#', '$')} ${number_fsize} ${dropdown_weight} ${dropdown_align} w_displayText\r`;
+	var code = `s" ${text_printtext}" ${number_xpos} ${number_ypos} ${font_colour.replace('#', '$')} ${bg_colour.replace('#', '$')} ${number_fsize}  ${dropdown_align} displayText\r`;
 	return code;
 };
 
@@ -98,18 +97,17 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const number_ypos = block.getFieldValue('ypos');
 	const dropdown_align = block.getFieldValue('align');
 	const number_fsize = block.getFieldValue('fsize');
-	const dropdown_weight = block.getFieldValue('weight');
-	const colour_colour = block.getFieldValue('colour');
+	const bg_colour = block.getFieldValue('bgcolour');
 
 	// Generate properly formatted individual JSON command strings
 	let code = '';
 
 	// Set text style
-	code += `{"command":"setFillStyle","args":["${colour_colour}"]}`;
+	code += `{"command":"setFillStyle","args":["${bg_colour}"]}`;
 	code += ',';
 
 	// Set font
-	code += `{"command":"setFont","args":["${dropdown_weight} ${number_fsize}px Arial"]}`;
+	code += `{"command":"setFont","args":["${number_fsize}px Arial"]}`;
 	code += ',';
 
 	// Center text horizontally

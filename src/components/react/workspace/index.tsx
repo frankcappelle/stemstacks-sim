@@ -31,6 +31,7 @@ import { SaveIndicator } from '@forth-workspace/SaveIndicator';
 import {
 	$forthCode,
 	$frameCode,
+	$frameWorkspaceInitialized,
 	$frameWorkspaceJson,
 	$functionCode,
 	$functionWorkspaceJson,
@@ -62,6 +63,7 @@ export function ForthWorkspace() {
 	const functionCode = useStore($functionCode);
 	const frameWorkspaceJson = useStore($frameWorkspaceJson);
 	const functionWorkspaceJson = useStore($functionWorkspaceJson);
+	const frameWorkspaceInitialized = useStore($frameWorkspaceInitialized);
 
 	// Frame Workspace Setup
 	const frameWorkspaceId = useId();
@@ -104,6 +106,9 @@ export function ForthWorkspace() {
 				handleFrameSaved();
 			}
 		},
+		onInitComplete: () => {
+			$frameWorkspaceInitialized.set(true);
+		},
 		onWorkspaceJsonChange: (json) => {
 			updateFrameWorkspaceJson(json);
 			localStorage.setItem('frameWorkspaceState', json);
@@ -114,14 +119,15 @@ export function ForthWorkspace() {
 		workspaceType: 'frame',
 	});
 
-	// Initialize Function Workspace
+	// Initialize Function Workspace (only after frame workspace is ready)
 	const {
 		workspace: functionWorkspace,
 		resetWorkspaceZoom: resetFunctionWorkspaceZoom,
 		onToolboxItemSelect: onFunctionToolboxItemSelect,
 	} = useBlocklyWorkspaceManager({
-		initialJson:
-			functionWorkspaceJson === '{}'
+		initialJson: !frameWorkspaceInitialized
+			? {} // Don't load until frame is ready
+			: functionWorkspaceJson === '{}'
 				? defaultFunctionWorkspaceJson
 				: typeof functionWorkspaceJson === 'string'
 					? JSON.parse(functionWorkspaceJson)
