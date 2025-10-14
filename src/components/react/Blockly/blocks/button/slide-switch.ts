@@ -44,8 +44,8 @@ export const blockJsonDefinition = {
 	inputsInline: false,
 	message0: 'Slide Switch Name:  %1 Slide Switch Label:  %2 %3 Xpos: %4 Ypos: %5 ',
 
-	nextStatement: ['any'],
-	previousStatement: ['any'],
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: 'Add a slide switch with customizable properties',
 	type: blockType,
 };

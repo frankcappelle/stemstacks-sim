@@ -33,8 +33,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	message0: 'Song Name:%1%2Notes:%3',
-	nextStatement: ['newwords'],
-	previousStatement: ['newwords'],
+	nextStatement: ['dictionary', 'setup'],
+	previousStatement: ['dictionary', 'setup'],
 	tooltip: '',
 	type: blockType,
 };

@@ -192,7 +192,6 @@ export const blockType = 'frame_setup';
 export const blockJsonDefinition = {
 	args0: [
 		{
-			checked: 'TRUE',
 			name: 'preview',
 			type: 'field_checkbox',
 		},

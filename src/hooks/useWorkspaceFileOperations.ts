@@ -231,6 +231,7 @@ export function useWorkspaceFileOperations({
 
 			// Reset the input to allow importing the same file again
 			e.target.value = '';
+			
 		},
 		[
 			frameWorkspace,

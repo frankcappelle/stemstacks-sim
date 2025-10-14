@@ -3,7 +3,7 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'to-lcd';
+export const blockType = 'to_lcd';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -66,8 +66,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: ' Location:  X: %1  Y: %2 Align: %3 %4 Font Style: %5  Font Color: %6 BG Color: %7 ',
-	nextStatement: ['any'],
-	previousStatement: ['any'],
+	nextStatement: ['dictionary', 'setup', 'any'],
+	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
 	type: blockType,
 };

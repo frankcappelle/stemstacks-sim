@@ -3,13 +3,13 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'print_text';
+export const blockType = 'display_text';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
 			name: 'printtext',
-			text: 'Ola',
+			text: 'Hello',
 			type: 'field_input',
 		},
 		{
@@ -81,8 +81,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	message0:
 		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
-	nextStatement: ['any'],
-	previousStatement: ['any'],
+	nextStatement: ['dictionary', 'setup', 'any'],
+	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
 	type: blockType,
 };
