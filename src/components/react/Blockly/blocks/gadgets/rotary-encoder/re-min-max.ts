@@ -34,8 +34,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Roary Encoder Set Min: %1 Set Max: %2 on Port:  %3',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

@@ -20,8 +20,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: 'Millisecond Delay: %1 %2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

@@ -30,8 +30,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: 'Create File: %1 Mode: %2 %3',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['dictionary','setup'],
+	previousStatement: ['dictionary','setup'],
 	tooltip: '',
 	type: blockType,
 };

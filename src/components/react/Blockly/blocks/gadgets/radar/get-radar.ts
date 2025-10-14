@@ -24,8 +24,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Radar: Get XY From Port%1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

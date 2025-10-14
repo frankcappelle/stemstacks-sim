@@ -47,8 +47,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.BUTTON.block,
 	helpUrl: '',
 	message0: 'X:  %1 Y:  %2 %3 Button Color:  %4 Button Text:  %5 %6',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

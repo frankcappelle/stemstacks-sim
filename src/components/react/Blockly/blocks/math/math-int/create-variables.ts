@@ -25,8 +25,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.MATH.block,
 	helpUrl: '',
 	message0: 'Variable Name: %1 Initial Value: %2 %3',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

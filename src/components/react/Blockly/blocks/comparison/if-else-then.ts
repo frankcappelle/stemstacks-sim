@@ -39,8 +39,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
 	message0: 'IF %1 %2 do %3 ELSE %4 do %5 THEN move on %6',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

@@ -24,8 +24,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
 	message0: 'Index:  %1 %2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

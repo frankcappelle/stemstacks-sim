@@ -8,6 +8,7 @@ export const blockType = 'new_variable';
 export const blockJsonDefinition = {
 	args0: [
 		{
+			
 			name: 'new_variable_name',
 			text: 'NewVariable',
 			type: 'field_input',
@@ -26,8 +27,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: 'Create Variable %1 %2 Set Start Value to: %3 ',
-	nextStatement: null,
-	previousStatement: null,
+	previousStatement: ['dictionary','setup'],
+	nextStatement: ['dictionary','setup'],
 	tooltip: 'Variable Name',
 	type: blockType,
 };

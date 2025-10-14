@@ -50,9 +50,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
 	message0: 'Counted Do...Loop %1 Limit:%2 %3 Start:%4 Increment:%5 %6 DO %7 %8 LOOP %9',
-	nextStatement: null,
-
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

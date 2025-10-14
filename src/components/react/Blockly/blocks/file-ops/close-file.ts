@@ -15,8 +15,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: 'Close File: %1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

@@ -16,8 +16,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
 	message0: 'Text Code Entry:%1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

@@ -16,8 +16,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: 'String:%1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

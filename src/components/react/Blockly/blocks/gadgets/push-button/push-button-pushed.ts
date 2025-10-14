@@ -14,8 +14,8 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.GADGET.block,
 	message0: 'Push Button Pushed? %1 ',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	type: blockType,
 };
 

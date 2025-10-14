@@ -20,8 +20,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	message0: ' Show Gadget On Cube:  %1 %2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

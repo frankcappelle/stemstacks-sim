@@ -69,7 +69,7 @@ export const CategoryItem = ({
 						'flex flex-col items-center w-full transition-all duration-300 py-1 rounded-lg',
 						'hover:bg-secondary/40 cursor-pointer group',
 						isExpanded && hasChildren && 'bg-secondary/30 shadow-sm',
-						hasChildren && 'pb-2.5', // Extra padding at bottom for categories with children
+						hasChildren && 'pb-2.0', // Extra padding at bottom for categories with children
 					)}
 				>
 					{/* Main button that selects the category in Blockly */}
@@ -124,7 +124,7 @@ export const CategoryItem = ({
 
 						{/* Name text with wrap and limited width */}
 						<div className="w-full min-h-[1.25rem] max-h-[2.5rem] px-1 flex items-center justify-center">
-							<p className="text-xs font-medium text-center break-words hyphens-auto max-w-[3.5rem] transition-all duration-300 group-hover:font-semibold">
+							<p className="text-xs font-medium text-center break-words hyphens-auto max-w-[4.5rem] transition-all duration-300 group-hover:font-semibold">
 								{name}
 							</p>
 						</div>

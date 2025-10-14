@@ -1,146 +1,146 @@
 {
-	"exportDate": "2025-10-12T21:20:23.344Z",
-	"frameWorkspace": {
-		"blocks": {
-			"blocks": [
-				{
-					"deletable": false,
-					"fields": {
-						"port_1": "",
-						"port_2": "",
-						"port_3": "",
-						"port_4": "",
-						"port_5": "",
-						"preview": false
-					},
-					"id": "uMKqh`jr)@iw6C9VLU}{",
-					"inputs": {
-						"setup_blocks": {
-							"block": {
-								"fields": {
-									"color": "#ff0000",
-									"label": "Push",
-									"value": "push button 1",
-									"x_pos": 123,
-									"y_pos": 255
-								},
-								"id": "V|Pq-^Qc^HW4)]iKdgG(",
-								"type": "push_button"
-							}
-						}
-					},
-					"movable": false,
-					"type": "frame_setup",
-					"x": 163,
-					"y": 163
-				}
-			],
-			"languageVersion": 0
-		}
-	},
-	"functionWorkspace": {
-		"blocks": {
-			"blocks": [
-				{
-					"deletable": false,
-					"id": "uMKqh`jr)@iw6C9VLU",
-					"movable": false,
-					"type": "new_words_function_setup",
-					"x": 100,
-					"y": 150
-				},
-				{
-					"deletable": false,
-					"id": "F+67UanLGDo5my:%8+ll",
-					"inputs": {
-						"loop": {
-							"block": {
-								"fields": {
-									"display_ops": "setTextPadding ",
-									"padding": "5"
-								},
-								"id": "cu?(*@0J}u(0E8TvbFow",
-								"next": {
-									"block": {
-										"fields": {
-											"get_widget_dropdown": "w_push_button_1"
-										},
-										"id": "gOUt(8{9}l;hHn7CGx2N",
-										"next": {
-											"block": {
-												"fields": {
-													"display_ops": "setTextPadding ",
-													"padding": "200"
-												},
-												"id": "xe+W=YUvVMN?$G{M587%",
-												"next": {
-													"block": {
-														"fields": {
-															"true_false": "0 <> "
-														},
-														"id": "3M[I3Z:i?cf1eB*f@h+)",
-														"inputs": {
-															"if_false": {
-																"block": {
-																	"fields": {
-																		"align": "BC_DATUM",
-																		"bgcolour": "#000066",
-																		"fontcolour": "#ff0000",
-																		"fstyle": "roboto100",
-																		"printtext": "OFF",
-																		"xpos": 160,
-																		"ypos": 100
-																	},
-																	"id": "U[xmr$_rsU8~y7?T/=^p",
-																	"type": "print_text"
-																}
-															},
-															"if_true": {
-																"block": {
-																	"fields": {
-																		"align": "BC_DATUM",
-																		"bgcolour": "#000066",
-																		"fontcolour": "#ffff99",
-																		"fstyle": "roboto100",
-																		"printtext": "ON",
-																		"xpos": 160,
-																		"ypos": 100
-																	},
-																	"id": "D3{qm55?W,Y~O7m!s,Zh",
-																	"type": "print_text"
-																}
-															}
-														},
-														"next": {
-															"block": {
-																"fields": {
-																	"ms_delay": 100
-																},
-																"id": "d2^z6?7smvQae*;*P6fV",
-																"type": "ms_delay"
-															}
-														},
-														"type": "if_else_then"
-													}
-												},
-												"type": "display_ops"
-											}
-										},
-										"type": "get_widget_words_dropdown"
-									}
-								},
-								"type": "display_ops"
-							}
-						}
-					},
-					"movable": false,
-					"type": "function_setup",
-					"x": 700,
-					"y": 150
-				}
-			],
-			"languageVersion": 0
-		}
-	},
-	"version": "1.0"
+  "exportDate": "2025-10-13T00:24:57.020Z",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": false,
+            "port_1": "",
+            "port_2": "",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "push_button",
+                "id": "V|Pq-^Qc^HW4)]iKdgG(",
+                "fields": {
+                  "value": "push button 1",
+                  "label": "Push",
+                  "x_pos": 123,
+                  "y_pos": 255,
+                  "color": "#ff0000"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "loop": {
+              "block": {
+                "type": "display_ops",
+                "id": "cu?(*@0J}u(0E8TvbFow",
+                "fields": {
+                  "display_ops": "setTextPadding ",
+                  "padding": "5"
+                },
+                "next": {
+                  "block": {
+                    "type": "get_widget_words_dropdown",
+                    "id": "gOUt(8{9}l;hHn7CGx2N",
+                    "fields": {
+                      "get_widget_dropdown": "w_push_button_1"
+                    },
+                    "next": {
+                      "block": {
+                        "type": "display_ops",
+                        "id": "xe+W=YUvVMN?$G{M587%",
+                        "fields": {
+                          "display_ops": "setTextPadding ",
+                          "padding": "200"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "if_else_then",
+                            "id": "3M[I3Z:i?cf1eB*f@h+)",
+                            "fields": {
+                              "true_false": "0 <> "
+                            },
+                            "inputs": {
+                              "if_true": {
+                                "block": {
+                                  "type": "print_text",
+                                  "id": "D3{qm55?W,Y~O7m!s,Zh",
+                                  "fields": {
+                                    "printtext": "ON",
+                                    "xpos": 160,
+                                    "ypos": 100,
+                                    "align": "BC_DATUM",
+                                    "fstyle": "roboto100",
+                                    "fontcolour": "#ffff99",
+                                    "bgcolour": "#000066"
+                                  }
+                                }
+                              },
+                              "if_false": {
+                                "block": {
+                                  "type": "print_text",
+                                  "id": "U[xmr$_rsU8~y7?T/=^p",
+                                  "fields": {
+                                    "printtext": "OFF",
+                                    "xpos": 160,
+                                    "ypos": 100,
+                                    "align": "BC_DATUM",
+                                    "fstyle": "roboto100",
+                                    "fontcolour": "#ff0000",
+                                    "bgcolour": "#000066"
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "ms_delay",
+                                "id": "d2^z6?7smvQae*;*P6fV",
+                                "fields": {
+                                  "ms_delay": 100
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
 }
