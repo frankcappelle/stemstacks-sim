@@ -11,7 +11,7 @@ export const blockJsonDefinition = {
 			type: 'input_dummy',
 		},
 		{
-			check: ['setup','any'],
+			check: ['setup', 'any'],
 			name: 'setup',
 			type: 'input_statement',
 		},
