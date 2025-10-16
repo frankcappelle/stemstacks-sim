@@ -1,6 +1,6 @@
 <img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="40" />
 
-# StemStacks  
+# StemStacks & StemCubes
 
 # Build, Prototype, and Control with StemStacks & StemCubes.
 
@@ -136,6 +136,7 @@ If you’d like, I can:
 
 
 This site was built using [GitHub Pages](https://pages.github.com/)
+
 
 
 
