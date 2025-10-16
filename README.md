@@ -1,10 +1,12 @@
-# Stem Stacker
+<img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="40" />
 
-Stem Stacker is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling hardware that understands Forth over a serial connection.
+# StemStacks  
+
+StemStacks is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling a StemCube that understands Forth over a serial connection. StemStacks can further embed the firmware in the StemCube as to have a program execute on startup as a stand alone console.
 
 ## Table of contents
 
-- [Why Stem Stacker](#why-stem-stacker)
+- [Why StemStacks](#why-stem-stacker)
 - [Key features](#key-features)
 - [Technology stack](#technology-stack)
 - [Project structure](#project-structure)
@@ -14,7 +16,7 @@ Stem Stacker is a web-based visual programming environment that lets you build F
 - [Contributing](#contributing)
 - [License & contact](#license--contact)
 
-## Why Stem Stacker
+## Why StemStacks
 
 - Low barrier to entry for learning Forth through visual programming.
 - Rapidly convert block-based logic into real Forth code.
@@ -72,7 +74,7 @@ npm install
 npm run dev
 ```
 
-Open the local development URL printed by the dev server (commonly http://localhost:3000).
+Open the local development URL printed by the dev server (commonly http://localhost:4321).
 
 Build for production:
 ```bash
@@ -115,7 +117,7 @@ Guidelines:
 - Report bugs using GitHub Issues with steps to reproduce.
 
 ## License & contact
-
+TODO!
 - License: (please add the appropriate license file to the repo if not present)
 - Contact / Maintainers: Open issues or PRs on the repository for questions and contributions.
 
@@ -128,4 +130,9 @@ If you’d like, I can:
 - Create a CONTRIBUTING.md and ISSUE template
 - Open a PR with these README changes
 
-```
+
+This site was built using [GitHub Pages](https://pages.github.com/)
+
+
+
+
