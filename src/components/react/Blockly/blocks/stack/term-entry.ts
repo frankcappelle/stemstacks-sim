@@ -24,7 +24,7 @@ export const blockJsonDefinition = {
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const text_term_code = block.getFieldValue('term_code');
-	const code = `${text_term_code} `;
+	const code = `." ${text_term_code}" `;
 	return code;
 };
 

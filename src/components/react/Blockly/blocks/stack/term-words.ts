@@ -12,8 +12,6 @@ export const blockJsonDefinition = {
 			options: [
 				['Print Number', '.'],
 				['CR', 'CR'],
-				['Start Text', '."'],
-				['End Text', '"'],
 			],
 			type: 'field_dropdown',
 		},
