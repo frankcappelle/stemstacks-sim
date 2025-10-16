@@ -21,8 +21,7 @@ export const blockJsonDefinition = {
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const us_ticks = block.getFieldValue('us_ticks');
+forthGenerator.forBlock[blockType] = (_block: Block, _generator: CodeGenerator) => {
 	const code = `US-Ticks `;
 	return code;
 };
