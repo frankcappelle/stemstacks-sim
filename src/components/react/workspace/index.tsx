@@ -9,6 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 import { PublicNavbar } from '@/components/react/navbar/public';
+import { EditableFilename } from '@/components/react/workspace/EditableFilename';
 import { XtermTerminal, type XtermTerminalRef } from '@/components/react/xterm';
 
 // Import our custom hooks
@@ -29,6 +30,7 @@ import { CanvasDisplay } from '@forth-workspace/canvas';
 import { SaveIndicator } from '@forth-workspace/SaveIndicator';
 
 import {
+	$currentFilename,
 	$forthCode,
 	$frameCode,
 	$frameWorkspaceInitialized,
@@ -39,6 +41,7 @@ import {
 	defaultFunctionWorkspaceJson,
 	resetFrameWorkspaceJson,
 	resetFunctionWorkspaceJson,
+	updateCurrentFilename,
 	updateFrameCode,
 	updateFrameWorkspaceJson,
 	updateFrameWorkspaceRef,
@@ -58,6 +61,7 @@ export function ForthWorkspace() {
 	const [functionSaved, setFunctionSaved] = useState(false);
 
 	// Get state from nano stores
+	const currentFilename = useStore($currentFilename);
 	const forthCode = useStore($forthCode);
 	const frameCode = useStore($frameCode);
 	const functionCode = useStore($functionCode);
@@ -360,7 +364,10 @@ export function ForthWorkspace() {
 							<div className="flex-shrink-0 p-1">
 								<div className="rounded-xl border bg-card shadow-sm transition-all duration-300 hover:shadow-md">
 									<div className="flex items-center justify-between border-b px-3 py-1.5 bg-muted/30">
-										<h3 className="text-base font-medium">StemCube Display</h3>
+										<EditableFilename
+											filename={currentFilename}
+											onFilenameChange={updateCurrentFilename}
+										/>
 									</div>
 									<div className="p-8">
 										<div className="overflow-hidden rounded-lg outline-black outline-10  h-[320px] w-[320px] mx-auto flex items-center justify-center">
