@@ -2,14 +2,12 @@ import { Timer } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
+import { blockType as get_ms_ticks_blockID } from '../timers/get-ms-ticks';
+import { blockType as get_us_ticks_blockID } from '../timers/get-us-ticks';
 import {
 	blockType as ms_delay_blockID,
 	blockJsonDefinition as ms_delay_blockJsonDefinition,
 } from '../timers/ms-delay';
-
-import { blockType as get_ms_ticks_blockID } from '../timers/get-ms-ticks';
-import { blockType as get_us_ticks_blockID } from '../timers/get-us-ticks';
-
 
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [ms_delay_blockJsonDefinition];
