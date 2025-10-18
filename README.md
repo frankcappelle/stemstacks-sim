@@ -1,10 +1,16 @@
-# Stem Stacker
+<img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="40" />
 
-Stem Stacker is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling hardware that understands Forth over a serial connection.
+# StemStacks & StemCubes
+
+# Build, Prototype, and Control with StemStacks & StemCubes.
+
+StemStacks is a visual, web-based coding environment that lets you drag-and-drop blocks (powered by Google Blockly) to create powerful Forth programs. It's the perfect tool for quickly learning Forth, rapidly prototyping ideas, and sending commands to a StemCube via a serial connection. For autonomous operation, you can embed your finished program directly into the StemCube's firmware to run automatically when the device powers on.
+
+The StemStacks/StemCubes system is engineered to support STEM and Technology educators in developing engaging, hands-on projects. Science teachers can use it to measure and log real-world data—from temperature and humidity to speed and proximity. Technology teachers can challenge students to build active systems by integrating sensors with a host of actuators, including motors (stepper, DC, servo), sound, and LED arrays.
 
 ## Table of contents
 
-- [Why Stem Stacker](#why-stem-stacker)
+- [Why StemStacks](#why-stem-stacker)
 - [Key features](#key-features)
 - [Technology stack](#technology-stack)
 - [Project structure](#project-structure)
@@ -14,7 +20,7 @@ Stem Stacker is a web-based visual programming environment that lets you build F
 - [Contributing](#contributing)
 - [License & contact](#license--contact)
 
-## Why Stem Stacker
+## Why StemStacks
 
 - Low barrier to entry for learning Forth through visual programming.
 - Rapidly convert block-based logic into real Forth code.
@@ -72,7 +78,7 @@ npm install
 npm run dev
 ```
 
-Open the local development URL printed by the dev server (commonly http://localhost:3000).
+Open the local development URL printed by the dev server (commonly http://localhost:4321).
 
 Build for production:
 ```bash
@@ -115,7 +121,7 @@ Guidelines:
 - Report bugs using GitHub Issues with steps to reproduce.
 
 ## License & contact
-
+TODO!
 - License: (please add the appropriate license file to the repo if not present)
 - Contact / Maintainers: Open issues or PRs on the repository for questions and contributions.
 
@@ -128,4 +134,11 @@ If you’d like, I can:
 - Create a CONTRIBUTING.md and ISSUE template
 - Open a PR with these README changes
 
-```
+
+This site was built using [GitHub Pages](https://pages.github.com/)
+
+
+
+
+
+
