@@ -10,7 +10,7 @@ export const blockJsonDefinition = {
 		{
 			name: 'my_code',
 			text: 'nop',
-			type: 'field_input',
+			type: 'field_multilinetext',
 		},
 	],
 	colour: COLOR_MAP.METER.block,

@@ -1,0 +1,264 @@
+{
+  "exportDate": "2025-10-18T13:04:53.451Z",
+  "filename": "Ball drop",
+  "frameWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "frame_setup",
+          "id": "uMKqh`jr)@iw6C9VLU}{",
+          "x": 163,
+          "y": 163,
+          "deletable": false,
+          "movable": false,
+          "fields": {
+            "preview": true,
+            "port_1": "PUSH-BUTTON",
+            "port_2": "PUSH-BUTTON",
+            "port_3": "",
+            "port_4": "",
+            "port_5": ""
+          },
+          "inputs": {
+            "setup_blocks": {
+              "block": {
+                "type": "analog_meter",
+                "id": "W]:|jbRaC-l7A`VtJW(w",
+                "fields": {
+                  "value": "M1",
+                  "meter_size": "1.0",
+                  "label": "RPM",
+                  "pos_x": 0,
+                  "pos_y": 64,
+                  "scale_start": 0,
+                  "scale_end": 100
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "functionWorkspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "new_words_function_setup",
+          "id": "uMKqh`jr)@iw6C9VLU",
+          "x": 100,
+          "y": 150,
+          "deletable": false,
+          "movable": false
+        },
+        {
+          "type": "function_setup",
+          "id": "F+67UanLGDo5my:%8+ll",
+          "x": 700,
+          "y": 150,
+          "deletable": false,
+          "movable": false,
+          "inputs": {
+            "setup": {
+              "block": {
+                "type": "display_text",
+                "id": "tE/[)W].{OXJ.cg]{vJo",
+                "fields": {
+                  "printtext": "Dist = .5 * 9.8 * time * time",
+                  "xpos": 160,
+                  "ypos": 70,
+                  "align": "TC_DATUM",
+                  "fstyle": "roboto24",
+                  "fontcolour": "#ffff00",
+                  "bgcolour": "#3333ff"
+                }
+              }
+            },
+            "loop": {
+              "block": {
+                "type": "wait_for_Low_function",
+                "id": "zf^ExQ@P.U+M_z3/ekx]",
+                "fields": {
+                  "button_pressed": "0",
+                  "port_dropdown": "P1"
+                },
+                "next": {
+                  "block": {
+                    "type": "get_ms_ticks",
+                    "id": "dk{gUx/*A{70be]Cp!Fz",
+                    "next": {
+                      "block": {
+                        "type": "wait_for_Low_function",
+                        "id": "cc,F{tOPGFRcij]^9-Kk",
+                        "fields": {
+                          "button_pressed": "0",
+                          "port_dropdown": "P2"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "get_ms_ticks",
+                            "id": "=hvCNWe5:D(S{MQ];:yb",
+                            "next": {
+                              "block": {
+                                "type": "stack_ops",
+                                "id": "3KKqex0R)7#74?~:.bEA",
+                                "fields": {
+                                  "stack_ops": "SWAP"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "math_words",
+                                    "id": "-=V(#h,/nTC/q$a]DIx8",
+                                    "fields": {
+                                      "mathwords": "- "
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "math_number",
+                                        "id": ":6P)+mU^NUZR)Q]hQ]xw",
+                                        "fields": {
+                                          "get_number": 115
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "math_words",
+                                            "id": "J5Vgd}FU!D#/]k-xz?-:",
+                                            "fields": {
+                                              "mathwords": "* "
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "math_number",
+                                                "id": "6ElDFm/**+VLwb8[;Q=X",
+                                                "fields": {
+                                                  "get_number": 100
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "math_words",
+                                                    "id": "LfCfR{GmH=K#$C^Ka57*",
+                                                    "fields": {
+                                                      "mathwords": "/ "
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "stack_ops",
+                                                        "id": "~s_(EDs1V9|_y{7$+m(-",
+                                                        "fields": {
+                                                          "stack_ops": "DUP"
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "term_ops",
+                                                            "id": "=b$Bg?{[r.kdRk9Ed,Hh",
+                                                            "fields": {
+                                                              "term_ops": "."
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "term_ops",
+                                                                "id": "1:Y4GpKe(EiWxU%QP(C?",
+                                                                "fields": {
+                                                                  "term_ops": "CR"
+                                                                },
+                                                                "next": {
+                                                                  "block": {
+                                                                    "type": "display_ops",
+                                                                    "id": "WwZ*70RJz;9WnD^4-5ey",
+                                                                    "fields": {
+                                                                      "display_ops": "setTextPadding ",
+                                                                      "padding": "200"
+                                                                    },
+                                                                    "next": {
+                                                                      "block": {
+                                                                        "type": "manual_entry",
+                                                                        "id": "J)IM?LESN/(vr3RfQNIs",
+                                                                        "fields": {
+                                                                          "my_code": "<# #S #>"
+                                                                        },
+                                                                        "next": {
+                                                                          "block": {
+                                                                            "type": "to_lcd",
+                                                                            "id": "ri}G:P;mj|[_devf?G}3",
+                                                                            "fields": {
+                                                                              "xpos": 160,
+                                                                              "ypos": 200,
+                                                                              "align": "BC_DATUM",
+                                                                              "fstyle": "roboto30",
+                                                                              "fontcolour": "#ffffff",
+                                                                              "bgcolour": "#000099"
+                                                                            },
+                                                                            "next": {
+                                                                              "block": {
+                                                                                "type": "display_text",
+                                                                                "id": ";XT-0a;)1=xb#Q{j2$7y",
+                                                                                "fields": {
+                                                                                  "printtext": "MilliSeconds",
+                                                                                  "xpos": 160,
+                                                                                  "ypos": 210,
+                                                                                  "align": "TC_DATUM",
+                                                                                  "fstyle": "roboto24",
+                                                                                  "fontcolour": "#ff0000",
+                                                                                  "bgcolour": "#3333ff"
+                                                                                },
+                                                                                "next": {
+                                                                                  "block": {
+                                                                                    "type": "manual_entry",
+                                                                                    "id": "axc!Hv5CU,R@9wM|Fx[3",
+                                                                                    "fields": {
+                                                                                      "my_code": "clearstack"
+                                                                                    },
+                                                                                    "next": {
+                                                                                      "block": {
+                                                                                        "type": "ms_delay",
+                                                                                        "id": "~y/%aNt@%R%sX!!8}Hvl",
+                                                                                        "fields": {
+                                                                                          "ms_delay": 2000
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}
