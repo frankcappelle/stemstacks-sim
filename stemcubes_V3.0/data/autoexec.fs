@@ -67,8 +67,10 @@ $fffff value textColor
 0 value state
 0 value _val
 
-2 set-precision
+: clearstack depth 0 > if depth 0 do drop loop then ;
 
+2 set-precision
+: clearstack depth 0 > if depth 0 do drop loop then  ;
 : noType  
     2drop ; 
 visual 
@@ -240,11 +242,13 @@ include /spiffs/fileops.fs
 		r> @  ( len )
 		;
 	 
-
+: waitForHighPulse { port i/o } begin port i/o  + c@  digitalread 1 = until ;
+: waitForLowPulse { port i/o } begin port i/o  + c@  digitalread 0 = until ;
 
 TC_DATUM settextdatum
 	z" StemStacks" 160 160 4 drawCenterString
-	z" v0.51"       300 310 1 drawCenterString	
+
+	z" v0.511"       300 310 1 drawCenterString	
 	
 : marker ;
  

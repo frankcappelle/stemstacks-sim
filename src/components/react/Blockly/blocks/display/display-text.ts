@@ -96,7 +96,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const font_colour = block.getFieldValue('fontcolour');
 	const bg_colour = block.getFieldValue('bgcolour');
 
-	var code = `${dropdown_fstyle} s" ${text_printtext}" ${number_xpos} ${number_ypos} ${font_colour.replace('#', '$')} ${bg_colour.replace('#', '$')} ${dropdown_align} displayText unloadfont\r`;
+	var code = `${dropdown_fstyle} s" ${text_printtext}" ${number_xpos} ${number_ypos} ${font_colour.replace('#', '$')} ${bg_colour.replace('#', '$')} ${dropdown_align} displayText unloadfont `;
 	return code;
 };
 
