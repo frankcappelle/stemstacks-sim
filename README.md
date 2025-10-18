@@ -1,10 +1,10 @@
-# Stem Stacker
+# StemStacks
 
 Stem Stacker is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling hardware that understands Forth over a serial connection.
 
 ## Table of contents
 
-- [Why Stem Stacker](#why-stem-stacker)
+- [Why StemStacks](#why-stem-stacker)
 - [Key features](#key-features)
 - [Technology stack](#technology-stack)
 - [Project structure](#project-structure)
@@ -14,7 +14,7 @@ Stem Stacker is a web-based visual programming environment that lets you build F
 - [Contributing](#contributing)
 - [License & contact](#license--contact)
 
-## Why Stem Stacker
+## Why StemStacks
 
 - Low barrier to entry for learning Forth through visual programming.
 - Rapidly convert block-based logic into real Forth code.
@@ -129,3 +129,4 @@ If you’d like, I can:
 - Open a PR with these README changes
 
 ```
+
