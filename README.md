@@ -1,3 +1,4 @@
+<img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="50" />
 # StemStacks
 
 Stem Stacker is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling hardware that understands Forth over a serial connection.
@@ -129,4 +130,5 @@ If you’d like, I can:
 - Open a PR with these README changes
 
 ```
+
 
