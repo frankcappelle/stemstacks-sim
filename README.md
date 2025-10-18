@@ -1,6 +1,6 @@
 <img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="50" />
 
-## StemStacks & stemCubes
+## StemStacks & StemCubes
 
 ## Build, Prototype, and Control with StemStacks & StemCubes.
 
@@ -135,6 +135,7 @@ If you’d like, I can:
 - Open a PR with these README changes
 
 ```
+
 
 
 
