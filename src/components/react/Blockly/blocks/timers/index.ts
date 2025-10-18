@@ -2,17 +2,15 @@ import { Timer } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
+import { blockType as get_ms_ticks_blockID } from '../timers/get-ms-ticks';
+import { blockType as get_us_ticks_blockID } from '../timers/get-us-ticks';
 import {
-	blockType as print_text_blockID,
-	blockJsonDefinition as print_text_blockJsonDefinition,
-} from '../print/print-text';
-import {
-	blockType as text_box_blockID,
-	blockJsonDefinition as text_box_blockJsonDefinition,
-} from '../print/text-box';
+	blockType as ms_delay_blockID,
+	blockJsonDefinition as ms_delay_blockJsonDefinition,
+} from '../timers/ms-delay';
 
 // If want to define separately through defineBlocksJsonArray
-export const categoryBlocks = [print_text_blockJsonDefinition, text_box_blockJsonDefinition];
+export const categoryBlocks = [ms_delay_blockJsonDefinition];
 
 export const NEW_TIMERS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.PRINT.category,
@@ -20,11 +18,15 @@ export const NEW_TIMERS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	contents: [
 		{
 			kind: 'block',
-			type: print_text_blockID,
+			type: ms_delay_blockID,
 		},
 		{
 			kind: 'block',
-			type: text_box_blockID,
+			type: get_ms_ticks_blockID,
+		},
+		{
+			kind: 'block',
+			type: get_us_ticks_blockID,
 		},
 	],
 	icon: Timer,

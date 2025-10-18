@@ -12,6 +12,7 @@ export const blockJsonDefinition = {
 			type: 'input_dummy',
 		},
 		{
+			check: 'any',
 			name: 'begin_until',
 			type: 'input_statement',
 		},
@@ -23,8 +24,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
 	message0: 'Begin %1 %2 Until? %3',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

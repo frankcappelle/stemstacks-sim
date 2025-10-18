@@ -19,8 +19,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Read Moisture Sensor From Port',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

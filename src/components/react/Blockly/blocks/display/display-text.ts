@@ -3,13 +3,13 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'print_text';
+export const blockType = 'display_text';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
 			name: 'printtext',
-			text: 'Ola',
+			text: 'Hello',
 			type: 'field_input',
 		},
 		{
@@ -81,8 +81,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	message0:
 		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['dictionary', 'setup', 'any'],
+	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
 	type: blockType,
 };
@@ -96,7 +96,7 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 	const font_colour = block.getFieldValue('fontcolour');
 	const bg_colour = block.getFieldValue('bgcolour');
 
-	var code = `${dropdown_fstyle} s" ${text_printtext}" ${number_xpos} ${number_ypos} ${font_colour.replace('#', '$')} ${bg_colour.replace('#', '$')} ${dropdown_align} displayText unloadfont\r`;
+	var code = `${dropdown_fstyle} s" ${text_printtext}" ${number_xpos} ${number_ypos} ${font_colour.replace('#', '$')} ${bg_colour.replace('#', '$')} ${dropdown_align} displayText unloadfont `;
 	return code;
 };
 

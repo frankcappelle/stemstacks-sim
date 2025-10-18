@@ -32,8 +32,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Read Light Sensor%1 From Port%2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

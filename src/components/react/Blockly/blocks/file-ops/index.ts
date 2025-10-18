@@ -2,7 +2,9 @@ import { HardDrive } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
+import { blockType as close_file_blockID } from './close-file';
 import { blockType as create_file_blockID } from './create-file';
+import { blockType as open_file_blockID } from './open-file';
 import { blockType as write_num_file_blockID } from './write-num-file';
 
 export const FILE_OPS_TOOLBOX: ForthBlockly.ToolboxCategory = {
@@ -16,6 +18,14 @@ export const FILE_OPS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: write_num_file_blockID,
+		},
+		{
+			kind: 'block',
+			type: open_file_blockID,
+		},
+		{
+			kind: 'block',
+			type: close_file_blockID,
 		},
 	],
 	icon: HardDrive,

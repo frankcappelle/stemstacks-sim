@@ -42,8 +42,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: ' New Task : %1  %2 Begin%3  %4 Again ;  %5Task Interval:%6  %7',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: 'Task Name',
 	type: blockType,
 };

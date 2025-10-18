@@ -19,8 +19,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WIDGET.block,
 	helpUrl: '',
 	message0: '',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: 'Select a INPUT widget from the frame workspace',
 	type: blockType,
 };

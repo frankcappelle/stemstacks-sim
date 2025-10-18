@@ -72,8 +72,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	message0:
 		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: '',
 	type: blockType,
 };

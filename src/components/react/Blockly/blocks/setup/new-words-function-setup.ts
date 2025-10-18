@@ -11,7 +11,7 @@ export const blockJsonDefinition = {
 			type: 'input_dummy',
 		},
 		{
-			check: 'newwords',
+			check: ['dictionary'],
 			name: 'newwords',
 			type: 'input_statement',
 		},

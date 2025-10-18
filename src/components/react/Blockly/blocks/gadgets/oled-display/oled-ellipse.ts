@@ -64,8 +64,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'OLED-Ellipse Xpos: %1 Ypos: %2 XDia: %3 YDia: %4 %5 Color: %6 Filled: %7 Port:%8',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

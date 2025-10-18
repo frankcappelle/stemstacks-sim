@@ -71,8 +71,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.BUTTON.block,
 	helpUrl: '',
 	message0: 'Toggle Button %1 %2 %3 Name:  %4 Label:  %5 %6 Position  X:%7 Y:%8 %9 Color:%10 ',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: '',
 	type: blockType,
 };

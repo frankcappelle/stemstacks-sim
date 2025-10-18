@@ -15,8 +15,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	message0: '',
-	nextStatement: ['any', 'setup', 'loop'],
-	previousStatement: ['any', 'setup', 'loop'],
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: 'Select a word',
 	type: blockType,
 };

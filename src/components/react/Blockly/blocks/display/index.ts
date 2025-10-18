@@ -7,9 +7,9 @@ import {
 	blockJsonDefinition as display_ops_blockJsonDefinition,
 } from './display-ops';
 import {
-	blockType as print_text_blockID,
-	blockJsonDefinition as print_text_blockJsonDefinition,
-} from './print-text';
+	blockType as display_text_blockID,
+	blockJsonDefinition as display_text_blockJsonDefinition,
+} from './display-text';
 import {
 	blockType as to_LCD_blockID,
 	blockJsonDefinition as to_LCD_blockJsonDefinition,
@@ -18,7 +18,7 @@ import {
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [
 	to_LCD_blockJsonDefinition,
-	print_text_blockJsonDefinition,
+	display_text_blockJsonDefinition,
 	display_ops_blockJsonDefinition,
 ];
 
@@ -28,7 +28,7 @@ export const DISPLAY_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	contents: [
 		{
 			kind: 'block',
-			type: print_text_blockID,
+			type: display_text_blockID,
 		},
 		{
 			kind: 'block',

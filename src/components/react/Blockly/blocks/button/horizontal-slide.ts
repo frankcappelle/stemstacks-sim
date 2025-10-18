@@ -44,8 +44,8 @@ export const blockJsonDefinition = {
 	inputsInline: false,
 	message0: 'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
 
-	nextStatement: true,
-	previousStatement: true,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: 'Add a slider with customizable properties',
 	type: blockType,
 };

@@ -44,8 +44,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: 'Text Box %1 Xpos: %2 Ypos:%3 %4 %5',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: '',
 	type: blockType,
 };

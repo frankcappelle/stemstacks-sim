@@ -3,32 +3,28 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'ms_delay';
+export const blockType = 'term_entry';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
-			name: 'ms_delay',
-			type: 'field_number',
-			value: 100,
-		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
+			name: 'term_code',
+			text: ' Hello World ',
+			type: 'field_input',
 		},
 	],
-	colour: COLOR_MAP.WORDS.block,
+	colour: COLOR_MAP.COMPARISON.block,
 	helpUrl: '',
-	message0: 'Millisecond Delay: %1 %2',
-	nextStatement: null,
-	previousStatement: null,
+	message0: 'Text Code Entry:%1',
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const text_my_code = block.getFieldValue('ms_delay');
-	const code = `${text_my_code} ms `;
+	const text_term_code = block.getFieldValue('term_code');
+	const code = `." ${text_term_code}" `;
 	return code;
 };
 

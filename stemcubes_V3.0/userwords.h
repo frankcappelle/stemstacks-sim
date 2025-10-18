@@ -459,6 +459,7 @@ ESP32Encoder encoderP4;
   Y(tftReadRect, tft.readRect(n3,n2,n1,n0,plotBuffer);DROPn(4))\
   Y(tftWriteRect,tft.pushRect(n3,n2,n1,n0,plotBuffer);DROPn(4))\
   Y(plotbuffer, PUSH plotBuffer;)\
+  X("US-TICKS", US_TICKS, PUSH micros();)\
   
  
    

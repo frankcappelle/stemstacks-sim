@@ -2,9 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Events, serialization, svgResize, type WorkspaceSvg } from 'blockly';
 
+import { useStore } from '@nanostores/react';
+
 import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { updateGadgetsFromFrameWorkspace } from '@forth-blockly/blocks/setup/frame-setup';
+
+import { $currentFilename, updateCurrentFilename } from '@forth-state';
 
 interface UseWorkspaceFileOperationsProps {
 	frameWorkspace: WorkspaceSvg | null;
@@ -40,6 +44,9 @@ export function useWorkspaceFileOperations({
 	const [isSaving, setIsSaving] = useState(false);
 	const [lastSaveTime, setLastSaveTime] = useState<string>('');
 	const fileInputRef = useRef<HTMLInputElement>(null);
+
+	// Get current filename from store
+	const currentFilename = useStore($currentFilename);
 
 	// Update last save time on mount
 	useEffect(() => {
@@ -88,9 +95,10 @@ export function useWorkspaceFileOperations({
 		try {
 			// Make sure both workspaces are up to date
 			if (frameWorkspace && functionWorkspace) {
-				// Create the export object with both workspace states
+				// Create the export object with both workspace states and filename
 				const exportData = {
 					exportDate: new Date().toISOString(),
+					filename: currentFilename,
 					frameWorkspace:
 						typeof frameWorkspaceJson === 'string'
 							? JSON.parse(frameWorkspaceJson)
@@ -110,7 +118,9 @@ export function useWorkspaceFileOperations({
 				const url = URL.createObjectURL(blob);
 				const a = document.createElement('a');
 				a.href = url;
-				a.download = `stem-stacks-workspaces-${new Date().toISOString().slice(0, 10)}.json`;
+				// Use current filename for download, fallback to date-based name
+				const sanitizedFilename = currentFilename.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+				a.download = `${sanitizedFilename || 'stem-stacks-workspaces'}-${new Date().toISOString().slice(0, 10)}.json`;
 				document.body.appendChild(a);
 				a.click();
 
@@ -128,7 +138,13 @@ export function useWorkspaceFileOperations({
 		} finally {
 			setIsExporting(false);
 		}
-	}, [frameWorkspace, functionWorkspace, frameWorkspaceJson, functionWorkspaceJson]);
+	}, [
+		frameWorkspace,
+		functionWorkspace,
+		frameWorkspaceJson,
+		functionWorkspaceJson,
+		currentFilename,
+	]);
 
 	// Function to trigger file selector
 	const handleImportClick = useCallback(() => {
@@ -153,6 +169,15 @@ export function useWorkspaceFileOperations({
 					// Validate the imported data
 					if (!jsonData.frameWorkspace || !jsonData.functionWorkspace) {
 						throw new Error('Invalid workspace data format');
+					}
+
+					// Update filename if present in imported data
+					if (jsonData.filename) {
+						updateCurrentFilename(jsonData.filename);
+					} else {
+						// If no filename in import, extract from file name
+						const fileName = file.name.replace(/\.json$/, '').replace(/_/g, ' ');
+						updateCurrentFilename(fileName || 'Imported Project');
 					}
 
 					// First, update the frame workspace
@@ -251,6 +276,9 @@ export function useWorkspaceFileOperations({
 			// Reset workspace JSON state stores
 			resetFrameWorkspaceJson();
 			resetFunctionWorkspaceJson();
+
+			// Reset filename to default
+			updateCurrentFilename('Untitled Project');
 
 			// Clear and reinitialize the actual workspaces
 			if (frameWorkspace) {

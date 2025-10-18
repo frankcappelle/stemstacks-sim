@@ -89,8 +89,8 @@ export const blockJsonDefinition = {
 	inputsInline: false,
 	message0:
 		'Analog Meter %1 %2 %3 Name: %4 ..... Size: %5 ..... Label: %6 %7 Position X: %8 Y: %9  ... Scale: From %10 To %11 %12',
-	nextStatement: true,
-	previousStatement: true,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: 'Add an analog meter display with customizable properties',
 	type: blockType,
 };

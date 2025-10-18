@@ -2,7 +2,6 @@ import { BookOpenText } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
-import { blockType as ms_delay_blockID } from './ms-delay';
 import { blockType as my_code_blockID } from './my-code';
 import { blockType as my_words_blockID } from './my-words';
 import { blockType as new_word_blockID } from './new-word';
@@ -25,10 +24,6 @@ export const NEW_WORDS_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: my_code_blockID,
-		},
-		{
-			kind: 'block',
-			type: ms_delay_blockID,
 		},
 	],
 	icon: BookOpenText,

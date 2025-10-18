@@ -3,7 +3,7 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'to-lcd';
+export const blockType = 'to_lcd';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -40,15 +40,16 @@ export const blockJsonDefinition = {
 		{
 			name: 'fstyle',
 			options: [
-				['Tom Thumb', 'TT1_font'],
-				['9pt Sans', 'FSS9_font'],
-				['12pt Sans', 'FSS12_font'],
-				['18pt Sans', 'FSS18_font'],
-				['24pt Sans', 'FSS24_font'],
-				['9pt Sans Bold', 'FSSB9_font'],
-				['12pt Sans Bold', 'FSSB12_font'],
-				['18pt Sans Bold', 'FSSB18_font'],
-				['24pt Sans Bold', 'FSSB24_font'],
+				['6', 'roboto6'],
+				['9', 'roboto9'],
+				['12', 'roboto12'],
+				['14', 'roboto14'],
+				['16', 'roboto16'],
+				['20', 'roboto20'],
+				['24', 'roboto24'],
+				['30', 'roboto30'],
+				['60', 'roboto60'],
+				['100', 'roboto100'],
 			],
 			type: 'field_dropdown',
 		},
@@ -66,8 +67,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: ' Location:  X: %1  Y: %2 Align: %3 %4 Font Style: %5  Font Color: %6 BG Color: %7 ',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['dictionary', 'setup', 'any'],
+	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
 	type: blockType,
 };

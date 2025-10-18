@@ -60,8 +60,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'OLED-Rect X1:%1 Y1:%2 X2:%3 Y2:%4 Color:%5 Filled: %6 Port:%7',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

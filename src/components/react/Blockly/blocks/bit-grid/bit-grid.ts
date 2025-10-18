@@ -21,8 +21,8 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.BUTTON.block,
 	message0: 'Set Bits: %1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	type: 'test_field_bitmap',
 };
 

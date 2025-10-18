@@ -30,6 +30,9 @@ export const $functionWorkspaceRef = atom<any>(null);
 // Workspace Initialization State
 export const $frameWorkspaceInitialized = atom<boolean>(false);
 
+// Filename Persistent Atom
+export const $currentFilename = persistentAtom('currentFilename', 'Untitled Project');
+
 // Code Update Functions
 export const updateFrameCode = (code: string) => {
 	$frameCode.set(code);
@@ -51,6 +54,11 @@ export const updateFrameWorkspaceRef = (workspace: any) => {
 
 export const updateFunctionWorkspaceRef = (workspace: any) => {
 	$functionWorkspaceRef.set(workspace);
+};
+
+// Filename Update Function
+export const updateCurrentFilename = (filename: any) => {
+	$currentFilename.set(filename);
 };
 
 // Workspace Reset Functions

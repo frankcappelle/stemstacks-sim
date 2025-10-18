@@ -26,8 +26,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: 'Create Variable %1 %2 Set Start Value to: %3 ',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['dictionary', 'setup'],
+	previousStatement: ['dictionary', 'setup'],
 	tooltip: 'Variable Name',
 	type: blockType,
 };

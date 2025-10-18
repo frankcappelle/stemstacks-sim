@@ -21,8 +21,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0: '%1 to %2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['dictionary', 'setup', 'any'],
+	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
 	type: blockType,
 };

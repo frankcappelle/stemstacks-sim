@@ -30,8 +30,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.SETUP.block,
 	helpUrl: '',
 	message0: 'Normal Input : %1 %2  Multiline Input : %3 %4',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: 'Block Name Tooltip Text',
 	type: 'block',
 };

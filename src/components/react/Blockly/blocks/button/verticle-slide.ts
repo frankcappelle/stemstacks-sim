@@ -43,9 +43,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Verticle Slider Name:  %1 Verticle Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
-
-	nextStatement: true,
-	previousStatement: true,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: 'Add a slider with customizable properties',
 	type: blockType,
 };

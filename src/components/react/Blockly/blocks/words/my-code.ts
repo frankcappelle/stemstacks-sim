@@ -10,14 +10,14 @@ export const blockJsonDefinition = {
 		{
 			name: 'my_code',
 			text: 'nop',
-			type: 'field_input',
+			type: 'field_multilinetext',
 		},
 	],
 	colour: COLOR_MAP.METER.block,
 	helpUrl: '',
 	message0: 'Manual Code Entry:%1',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };

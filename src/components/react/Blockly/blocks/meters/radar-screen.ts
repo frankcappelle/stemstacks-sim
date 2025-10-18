@@ -66,8 +66,8 @@ export const blockJsonDefinition = {
 	helpUrl: '',
 	inputsInline: false,
 	message0: 'Radar Screen %1 %2 %3 Name:%4 Size:%5  %6 Position X:%7  Y:%8   ',
-	nextStatement: true,
-	previousStatement: true,
+	nextStatement: [null],
+	previousStatement: [null],
 	tooltip: 'Add a radar screen display with customizable properties',
 	type: blockType,
 };

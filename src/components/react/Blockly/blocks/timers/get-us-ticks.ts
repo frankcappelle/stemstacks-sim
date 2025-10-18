@@ -3,28 +3,26 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'term_entry';
+export const blockType = 'get_us_ticks';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
-			name: 'term_code',
-			text: ' Hello World ',
-			type: 'field_input',
+			name: 'NAME',
+			type: 'input_dummy',
 		},
 	],
-	colour: COLOR_MAP.COMPARISON.block,
+	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
-	message0: 'Text Code Entry:%1',
-	nextStatement: null,
-	previousStatement: null,
+	message0: 'Get Microsecond Ticks %1',
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const text_term_code = block.getFieldValue('term_code');
-	const code = `${text_term_code} `;
+forthGenerator.forBlock[blockType] = (_block: Block, _generator: CodeGenerator) => {
+	const code = `US-Ticks `;
 	return code;
 };
 

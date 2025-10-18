@@ -29,8 +29,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.WORDS.block,
 	helpUrl: '',
 	message0: ': My New Word %1 %2 %3 ; %4',
-	nextStatement: 'newwords',
-	previousStatement: 'newwords',
+	nextStatement: ['dictionary', 'setup'],
+	previousStatement: ['dictionary', 'setup'],
 	tooltip: 'Word Name',
 	type: blockType,
 };

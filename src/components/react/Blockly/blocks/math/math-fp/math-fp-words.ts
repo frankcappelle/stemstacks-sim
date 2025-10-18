@@ -25,8 +25,8 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.MATH.block,
 	helpUrl: '',
 	message0: 'Floating Point Math: %1 %2',
-	nextStatement: null,
-	previousStatement: null,
+	nextStatement: ['any'],
+	previousStatement: ['any'],
 	tooltip: '',
 	type: blockType,
 };
