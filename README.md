@@ -1,7 +1,11 @@
 <img src="https://developers.google.com/static/blockly/images/logos/built-with-blockly-badge-white.png" alt="Built with Blockly - Stem Stacks" height="50" />
-# StemStacks
+## StemStacks
 
-Stem Stacker is a web-based visual programming environment that lets you build Forth programs using drag-and-drop blocks powered by Google Blockly. It's designed for learning, rapid prototyping, and controlling hardware that understands Forth over a serial connection.
+## Build, Prototype, and Control with StemStacks.
+
+StemStacks is a visual, web-based coding environment that lets you drag-and-drop blocks (powered by Google Blockly) to create powerful Forth programs. It's the perfect tool for quickly learning Forth, rapidly prototyping ideas, and sending commands to a StemCube via a serial connection. For autonomous operation, you can embed your finished program directly into the StemCube's firmware to run automatically when the device powers on.
+
+The StemStacks/StemCubes system is engineered to support STEM and Technology educators in developing engaging, hands-on projects. Science teachers can use it to measure and log real-world data—from temperature and humidity to speed and proximity. Technology teachers can challenge students to build active systems by integrating sensors with a host of actuators, including motors (stepper, DC, servo), sound, and LED arrays.
 
 ## Table of contents
 
@@ -130,5 +134,6 @@ If you’d like, I can:
 - Open a PR with these README changes
 
 ```
+
 
 
