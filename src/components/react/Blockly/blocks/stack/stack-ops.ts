@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Stack Operators
+ * @blockDescription Provides stack manipulation operations for working with values on the Forth data stack.
+ *
+ * @param {field_dropdown} stack_ops - The stack operation to perform
+ *   @options ["Dup", "Drop", "Swap", "Over", "Rot"]
+ *   @default "Dup"
+ *
+ * @example
+ * // Duplicate the top stack value
+ * DUP
+ */
+
 export const blockType = 'stack_ops';
 
 export const blockJsonDefinition = {
@@ -24,11 +37,11 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.COMPARISON.block,
-	helpUrl: '',
+	helpUrl: 'https://stemstacks.org/help/#dup',
 	message0: 'Stack Operators: %1 %2',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: 'Stack operations like Dup, Drop, Swap, Over, and Rot',
 	type: blockType,
 };
 

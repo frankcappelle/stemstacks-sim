@@ -2,6 +2,17 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName My Dictionary
+ * @blockDescription Container block for defining custom Forth words (functions). Blocks placed here become reusable words in the Forth dictionary.
+ *
+ * @param {input_statement} newwords - Dictionary entries and variable/word definitions
+ *
+ * @example
+ * // Define custom words in the dictionary section
+ * : myWord 1 2 + . ;
+ */
+
 export const blockType = 'new_words_function_setup';
 
 export const blockJsonDefinition = {
@@ -23,7 +34,7 @@ export const blockJsonDefinition = {
 	colour: 225,
 	helpUrl: '',
 	inputsInline: false,
-	message0: ': My Dictionary %1 %2 ; %3',
+	message0: 'My Dictionary %1 %2 %3',
 	tooltip: '',
 	type: blockType,
 };

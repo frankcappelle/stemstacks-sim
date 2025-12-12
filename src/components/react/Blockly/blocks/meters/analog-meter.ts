@@ -7,6 +7,41 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 
 import { METER_IMAGE } from './_images';
 
+/**
+ * @blockName Analog Meter
+ * @blockDescription Creates an analog meter display widget on the TFT screen. The meter shows values with a needle indicator and customizable scale range.
+ *
+ * @param {field_input} value - Internal name/identifier for the meter
+ *   @default "M1"
+ *
+ * @param {field_dropdown} meter_size - Size of the meter display
+ *   @options ["Small", "Medium", "Large", "Extra Large"]
+ *   @default "Small"
+ *
+ * @param {field_input} label - Label text displayed on the meter (e.g., units)
+ *   @default "RPM"
+ *
+ * @param {field_slider} pos_x - X position of the meter on screen
+ *   @range 0-160
+ *   @default 0
+ *
+ * @param {field_slider} pos_y - Y position of the meter on screen
+ *   @range 0-240
+ *   @default 64
+ *
+ * @param {field_slider} scale_start - Starting value of the meter scale
+ *   @range -1000 to 1000
+ *   @default 0
+ *
+ * @param {field_slider} scale_end - Ending value of the meter scale
+ *   @range -1000 to 1000
+ *   @default 100
+ *
+ * @example
+ * // Create analog meter at (0, 64) with 0-100 scale
+ * 0 64 0e 1.0e 0e 100e z" RPM" z" 0" z" 25" z" 50" z" 75" z" 100" s" buildAmeter w_M1" evaluate
+ */
+
 // Define meter block ID
 export const blockType = 'analog_meter';
 

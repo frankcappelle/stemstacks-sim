@@ -1,38 +1,37 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
-
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
-
-export const blockType = 'oled_show_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
 
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
 
+/**
+ * @blockName OLED Update Display
+ * @blockDescription Updates the OLED display to show changes.
+ *
+ * @example
+ * // Update display
+ * oledDisplay
+ */
+
+export const blockType = 'oled_show_function';
+
 export const blockJsonDefinition = {
-	args0: [
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
-	],
+	args0: [],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20update%20display%20function',
 	inputsInline: false,
-	message0: 'OLED Show Port:%1',
+	message0: 'OLED Update Display',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Update the OLED display to reflect any changes made to its buffer.',
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
-	const code = `${dropdown_ddgc} c@ 1- 4 / 1+ ss_oledShow  `;
+forthGenerator.forBlock[blockType] = (_block: Block, _generator: CodeGenerator) => {
+	const code = ` oledDisplay `;
 	return code;
 };
 
@@ -40,18 +39,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

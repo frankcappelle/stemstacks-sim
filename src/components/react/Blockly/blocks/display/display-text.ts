@@ -3,6 +3,40 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Display Text
+ * @blockDescription Displays text on the TFT screen with customizable position, alignment, font size, and colors.
+ *
+ * @param {field_input} printtext - The text to display on screen
+ *   @default "Hello"
+ *
+ * @param {field_number} xpos - X position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_number} ypos - Y position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_dropdown} align - Text alignment relative to position
+ *   @options ["Bottom Left", "Bottom Center", "Bottom Right", "Top Left", "Top Center", "Top Right"]
+ *   @default "Bottom Left"
+ *
+ * @param {field_dropdown} fstyle - Font size in pixels
+ *   @options ["6", "9", "12", "14", "16", "20", "24", "30", "60", "100"]
+ *   @default "6"
+ *
+ * @param {field_colour} fontcolour - Color of the text (hex format)
+ *   @default #ff0000
+ *
+ * @param {field_colour} bgcolour - Background color for the text (hex format)
+ *   @default #000000
+ *
+ * @example
+ * // Display "Hello" at position (20, 20) with red text on black background
+ * roboto6 s" Hello" 20 20 $ff0000 $000000 BL_DATUM displayText unloadfont
+ */
+
 export const blockType = 'display_text';
 
 export const blockJsonDefinition = {
@@ -80,7 +114,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0:
-		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
+		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  BG Color: %8 Font Color: %9 %10',
 	nextStatement: ['dictionary', 'setup', 'any'],
 	previousStatement: ['dictionary', 'setup', 'any'],
 	tooltip: '',
@@ -106,13 +140,13 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	const number_ypos = block.getFieldValue('ypos');
 	const dropdown_align = block.getFieldValue('align');
 	const number_fsize = block.getFieldValue('fsize');
-	const bg_colour = block.getFieldValue('bgcolour');
+	const font_colour = block.getFieldValue('fontcolour');
 
 	// Generate properly formatted individual JSON command strings
 	let code = '';
 
 	// Set text style
-	code += `{"command":"setFillStyle","args":["${bg_colour}"]}`;
+	code += `{"command":"setFillStyle","args":["${font_colour}"]}`;
 	code += ',';
 
 	// Set font

@@ -1,0 +1,60 @@
+---
+title: OLED Draw Line
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_drawl_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Draws a line on the OLED display between two points.
+
+## Preview
+
+<Image src={blockImage} alt="OLED Draw Line block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="X1" icon="setting">
+    Start X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="Y1" icon="setting">
+    Start Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="X2" icon="setting">
+    End X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="Y2" icon="setting">
+    End Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="color" icon="setting">
+    Line color
+
+    - **Type:** `field_dropdown`
+    - **Default:** `White`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Draw white line from 0,0 to 10,10
+    0 0 10 10 1 OledDrawL oledDisplay
+    ```
+  </TabItem>
+</Tabs>

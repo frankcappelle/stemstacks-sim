@@ -17,6 +17,7 @@ import {
 	Play,
 	Search,
 	SendHorizontal,
+	SmartphoneNfc,
 	Square,
 	Wifi,
 	WifiOff,
@@ -322,6 +323,17 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 			[isConnected, sendCommand],
 		);
 
+		const postToRFID = useCallback(
+			(code: string) => {
+				if (isConnected) {
+					const rfidcode = `${code.replace(/\r|\n/g, ' ')} main `;
+
+					sendCommand(` r| ${rfidcode}| rfidreadid drop write-string-to-card \r`);
+				}
+			},
+			[isConnected, sendCommand],
+		);
+
 		const sendToCube = useCallback(
 			(code: string) => {
 				if (isConnected) {
@@ -604,6 +616,25 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 						<TooltipProvider>
 							<Tooltip>
 								<TooltipTrigger asChild>
+									<button
+										className={`p-2 rounded-md transition-all duration-200 flex items-center justify-center 
+									${isConnected ? 'bg-yellow-200 hover:bg-yellow-300 border border-yellow-300 hover:scale-110 active:scale-95 dark:bg-yellow-800/60 dark:hover:bg-yellow-700/60 dark:border-yellow-700 dark:hover:scale-110 dark:active:scale-95' : 'opacity-50 cursor-not-allowed bg-muted'}`}
+										disabled={!isConnected}
+										onClick={() => postToRFID(code)}
+										type="button"
+									>
+										<SmartphoneNfc className="h-6 w-6 text-yellow-700 dark:text-yellow-400" />
+									</button>
+								</TooltipTrigger>
+								<TooltipContent>
+									<p>Post to RFID</p>
+								</TooltipContent>
+							</Tooltip>
+						</TooltipProvider>
+
+						<TooltipProvider>
+							<Tooltip>
+								<TooltipTrigger asChild>
 									<Button className="h-9 w-9" onClick={handleCopy} size="icon" variant="ghost">
 										<Copy className="h-5 w-5" />
 									</Button>
@@ -679,7 +710,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 										</button>
 									</TooltipTrigger>
 									<TooltipContent>
-										<p>{isConnected ? 'Disconnect' : 'Connect to Serial Device'}</p>
+										<p>{isConnected ? 'Disconnect' : 'Connect to StemCube'}</p>
 									</TooltipContent>
 								</Tooltip>
 							</TooltipProvider>

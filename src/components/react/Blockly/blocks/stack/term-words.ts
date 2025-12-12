@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Terminal Output
+ * @blockDescription Provides terminal output operations for displaying numbers and formatting.
+ *
+ * @param {field_dropdown} term_ops - The terminal operation to perform
+ *   @options ["Print Number", "CR"]
+ *   @default "Print Number"
+ *
+ * @example
+ * // Print the top stack number to terminal
+ * .
+ */
+
 export const blockType = 'term_ops';
 
 export const blockJsonDefinition = {

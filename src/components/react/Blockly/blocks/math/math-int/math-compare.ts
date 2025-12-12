@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Math Compare
+ * @blockDescription Performs integer comparison operations on two values (n1 n2) from the stack. Returns a boolean flag.
+ *
+ * @param {field_dropdown} mathcompare - The comparison operation to perform
+ *   @options ["=", "<>", ">=", ">", "<=", "<"]
+ *   @default "="
+ *
+ * @example
+ * // Compare if two values are equal
+ * =
+ */
+
 export const blockType = 'math_compare';
 
 export const blockJsonDefinition = {

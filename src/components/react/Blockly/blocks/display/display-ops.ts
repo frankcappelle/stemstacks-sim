@@ -3,6 +3,22 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Display Operations
+ * @blockDescription Provides display configuration operations such as setting text padding for the TFT display.
+ *
+ * @param {field_dropdown} display_ops - The display operation to perform
+ *   @options ["Set Text Padding"]
+ *   @default "Set Text Padding"
+ *
+ * @param {field_input} padding - The padding value to set
+ *   @default "20"
+ *
+ * @example
+ * // Set text padding to 20 pixels
+ * 20 setTextPadding
+ */
+
 export const blockType = 'display_ops';
 
 export const blockJsonDefinition = {

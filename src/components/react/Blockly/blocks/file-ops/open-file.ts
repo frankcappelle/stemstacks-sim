@@ -3,6 +3,22 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Open File
+ * @blockDescription Opens an existing file on the SD card with the specified access mode.
+ *
+ * @param {field_input} FILENAME - Name of the file to open
+ *   @default "test.csv"
+ *
+ * @param {field_dropdown} mode - File access mode
+ *   @options ["Write Only", "Read Only", "Read & Write", "Binary"]
+ *   @default "Write Only"
+ *
+ * @example
+ * // Open an existing CSV file in read-only mode
+ * mountsd 0 value _current_file s" test.csv" r/o open-file DROP to _current_file
+ */
+
 export const blockType = 'open_file';
 
 export const blockJsonDefinition = {

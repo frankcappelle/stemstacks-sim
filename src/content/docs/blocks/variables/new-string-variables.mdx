@@ -1,0 +1,42 @@
+---
+title: Create String Variable
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./new_string_variable.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a new string variable with an initial text value.
+
+## Preview
+
+<Image src={blockImage} alt="Create String Variable block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="my_string" icon="setting">
+    Initial text value for the string
+
+    - **Type:** `field_input`
+    - **Default:** `Text String...`
+  </Card>
+  <Card title="new_string_variable_name" icon="setting">
+    Name for the new string variable
+
+    - **Type:** `field_input`
+    - **Default:** `StringName`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a string variable named "greeting"
+    s" Hello" string $greeting
+    ```
+  </TabItem>
+</Tabs>

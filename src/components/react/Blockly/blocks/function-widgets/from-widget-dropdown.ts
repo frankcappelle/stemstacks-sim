@@ -4,9 +4,27 @@ import { Blocks, type CodeGenerator, FieldDropdown } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PUSH_BUTTON_TYPE, TFT_BUTTON_TYPE, TOGGLE_BUTTON_TYPE } from '@forth-blockly/utils';
+import {
+	HORIZONTAL_SLIDE_TYPE,
+	PUSH_BUTTON_TYPE,
+	SLIDE_SWITCH_TYPE,
+	TFT_BUTTON_TYPE,
+	TOGGLE_BUTTON_TYPE,
+	VERTICAL_SLIDE_TYPE,
+} from '@forth-blockly/utils';
 
 import { $frameWorkspaceRef } from '@forth-state';
+
+/**
+ * @blockName From Widget Dropdown
+ * @blockDescription Gets a value from an input widget (buttons, sliders, switches) in the frame workspace. Use this to read user input from TFT interface elements.
+ *
+ * @param {field_dropdown} get_widget_dropdown - Dynamic dropdown of available input widgets (buttons, sliders, switches)
+ *
+ * @example
+ * // Get value from widget named "hs1"
+ * w_hs1
+ */
 
 export const blockType = 'get_widget_words_dropdown';
 
@@ -43,7 +61,14 @@ Blocks[blockType] = {
 		if (!frameWorkspace) return blocksNAME;
 
 		// Get all relevant block types in one go
-		const blockTypes = [TFT_BUTTON_TYPE, TOGGLE_BUTTON_TYPE, PUSH_BUTTON_TYPE];
+		const blockTypes = [
+			TFT_BUTTON_TYPE,
+			TOGGLE_BUTTON_TYPE,
+			PUSH_BUTTON_TYPE,
+			VERTICAL_SLIDE_TYPE,
+			HORIZONTAL_SLIDE_TYPE,
+			SLIDE_SWITCH_TYPE,
+		];
 
 		// Process each block type
 		blockTypes.forEach((blockType) => {

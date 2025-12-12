@@ -45,7 +45,7 @@ declare global {
 			onWorkspaceJsonChange: (json: string) => void;
 			onWorkspaceRefChange: (workspace: any) => void;
 			onCanvasCommandsChange?: (commands: CanvasCommand[]) => void;
-			onInitComplete?: () => void;
+			onInitComplete?: (workspace: any) => void;
 		}
 	}
 }

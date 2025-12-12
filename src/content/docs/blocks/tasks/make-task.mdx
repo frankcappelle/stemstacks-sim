@@ -1,0 +1,34 @@
+---
+title: Make Task
+---
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a reusable task/function definition that can be called from elsewhere in the program.
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="new_task_name" icon="setting">
+    Name for the new task
+
+    - **Type:** `field_input`
+    - **Default:** `NewTask`
+  </Card>
+  <Card title="TASK" icon="setting">
+    The statements that make up the task body
+
+    - **Type:** `input_statement`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Define a task named "blink"
+    : _blink led_on 500 ms led_off 500 ms ;
+    ```
+  </TabItem>
+</Tabs>

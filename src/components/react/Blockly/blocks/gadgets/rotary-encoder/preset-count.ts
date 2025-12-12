@@ -5,6 +5,20 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Preset Count
+ * @blockDescription Sets a preset count value for the rotary encoder on a specific port.
+ *
+ * @param {field_number} precount - The preset count value
+ *   @default 0
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set preset count to 0 on port
+ * 0 encoderSetCountP1
+ */
+
 export const blockType = 'preset_count';
 
 const PORT_NAME = PORT_NAMES.ROTARY_ENCODER;

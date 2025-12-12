@@ -3,6 +3,15 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Get Millisecond Ticks
+ * @blockDescription Gets the current system time in milliseconds. Useful for timing operations and creating delays.
+ *
+ * @example
+ * // Get current millisecond tick count
+ * MS-Ticks
+ */
+
 export const blockType = 'get_ms_ticks';
 
 export const blockJsonDefinition = {

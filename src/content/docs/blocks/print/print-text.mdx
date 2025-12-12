@@ -1,0 +1,75 @@
+---
+title: Print Text
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./print_text.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Prints text on the TFT screen with customizable position, alignment, font size, and colors.
+
+## Preview
+
+<Image src={blockImage} alt="Print Text block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="printtext" icon="setting">
+    The text to display
+
+    - **Type:** `field_input`
+    - **Default:** `Ola`
+  </Card>
+  <Card title="xpos" icon="setting">
+    X position for the text
+
+    - **Type:** `field_number`
+    - **Range:** 0 - 300
+    - **Default:** `20`
+  </Card>
+  <Card title="ypos" icon="setting">
+    Y position for the text
+
+    - **Type:** `field_number`
+    - **Range:** 0 - 300
+    - **Default:** `20`
+  </Card>
+  <Card title="align" icon="setting">
+    Text alignment
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Bottom Left`
+  </Card>
+  <Card title="fsize" icon="setting">
+    Font size in pixels
+
+    - **Type:** `field_number`
+    - **Range:** 8 - 72
+    - **Default:** `24`
+  </Card>
+  <Card title="fontcolour" icon="setting">
+    Text color (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#ff0000`
+  </Card>
+  <Card title="bgcolour" icon="setting">
+    Background color (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#2308f3ff`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Print "Hello" at position (20, 20) with 24px font
+    s" Hello" 20 20 $ff0000 $000000 24 BL_DATUM displayText
+    ```
+  </TabItem>
+</Tabs>

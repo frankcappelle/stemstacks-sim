@@ -1,0 +1,157 @@
+{
+	"exportDate": "2025-11-11T15:01:33.581Z",
+	"filename": "17-Button Widget with ON-OFF Display",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": false
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"color": "#ff0000",
+									"label": "Push",
+									"value": "push button 1",
+									"x_pos": 123,
+									"y_pos": 255
+								},
+								"id": "V|Pq-^Qc^HW4)]iKdgG(",
+								"type": "push_button"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"display_ops": "setTextPadding ",
+									"padding": "5"
+								},
+								"id": "cu?(*@0J}u(0E8TvbFow",
+								"next": {
+									"block": {
+										"fields": {
+											"get_widget_dropdown": "w_push_button_1"
+										},
+										"id": "gOUt(8{9}l;hHn7CGx2N",
+										"next": {
+											"block": {
+												"fields": {
+													"true_false": " "
+												},
+												"id": "3M[I3Z:i?cf1eB*f@h+)",
+												"inputs": {
+													"if_false": {
+														"block": {
+															"fields": {
+																"display_ops": "setTextPadding ",
+																"padding": "200"
+															},
+															"id": "`tbn^w7PL[iuits~ARZX",
+															"next": {
+																"block": {
+																	"fields": {
+																		"align": "BC_DATUM",
+																		"bgcolour": "#000066",
+																		"fontcolour": "#ff0000",
+																		"fstyle": "roboto60",
+																		"printtext": "OFF",
+																		"xpos": 160,
+																		"ypos": 100
+																	},
+																	"id": "AJFvtsUm7=BNi/8+f!/c",
+																	"type": "display_text"
+																}
+															},
+															"type": "display_ops"
+														}
+													},
+													"if_true": {
+														"block": {
+															"fields": {
+																"display_ops": "setTextPadding ",
+																"padding": "200"
+															},
+															"id": "xe+W=YUvVMN?$G{M587%",
+															"next": {
+																"block": {
+																	"fields": {
+																		"align": "BC_DATUM",
+																		"bgcolour": "#000066",
+																		"fontcolour": "#ff0000",
+																		"fstyle": "roboto60",
+																		"printtext": "ON",
+																		"xpos": 160,
+																		"ypos": 100
+																	},
+																	"id": "sP*0T.hzPa[54dOEG[$P",
+																	"type": "display_text"
+																}
+															},
+															"type": "display_ops"
+														}
+													}
+												},
+												"next": {
+													"block": {
+														"fields": {
+															"ms_delay": 100
+														},
+														"id": "d2^z6?7smvQae*;*P6fV",
+														"type": "ms_delay"
+													}
+												},
+												"type": "if_else_then"
+											}
+										},
+										"type": "get_widget_words_dropdown"
+									}
+								},
+								"type": "display_ops"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

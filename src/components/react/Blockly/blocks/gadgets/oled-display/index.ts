@@ -13,10 +13,6 @@ import {
 	blockJsonDefinition as oled_drawl_blockJsonDefinition,
 } from './oled-drawl';
 import {
-	blockType as oled_ellipse_blockID,
-	blockJsonDefinition as oled_ellipse_blockJsonDefinition,
-} from './oled-ellipse';
-import {
 	blockType as oled_number_function_blockID,
 	blockJsonDefinition as oled_number_function_blockJsonDefinition,
 } from './oled-num';
@@ -37,6 +33,14 @@ import {
 	blockJsonDefinition as oled_rect_blockJsonDefinition,
 } from './oled-rect';
 import {
+	blockType as oled_round_rect_blockID,
+	blockJsonDefinition as oled_round_rect_blockJsonDefinition,
+} from './oled-round-rect';
+import {
+	blockType as oled_select_blockID,
+	blockJsonDefinition as oled_select_blockJsonDefinition,
+} from './oled-select';
+import {
 	blockType as oled_setcursor_blockID,
 	blockJsonDefinition as oled_setcursor_blockJsonDefinition,
 } from './oled-setcursor';
@@ -50,11 +54,12 @@ import {
 } from './oled-string-input';
 
 export const categoryBlocks = [
+	oled_select_blockJsonDefinition,
 	oled_cls_blockJsonDefinition,
 	oled_circ_blockJsonDefinition,
-	oled_ellipse_blockJsonDefinition,
 	oled_drawl_blockJsonDefinition,
 	oled_rect_blockJsonDefinition,
+	oled_round_rect_blockJsonDefinition,
 	oled_number_function_blockJsonDefinition,
 	oled_setcursor_blockJsonDefinition,
 	oled_pixel_blockJsonDefinition,
@@ -65,11 +70,12 @@ export const categoryBlocks = [
 ];
 
 export const blockIDs = [
+	oled_select_blockID,
 	oled_cls_blockID,
 	oled_circ_blockID,
-	oled_ellipse_blockID,
 	oled_drawl_blockID,
 	oled_rect_blockID,
+	oled_round_rect_blockID,
 	oled_number_function_blockID,
 	oled_setcursor_blockID,
 	oled_pixel_blockID,

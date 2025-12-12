@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Logic Words
+ * @blockDescription Provides logical operations for combining or manipulating boolean values on the stack.
+ *
+ * @param {field_dropdown} logic_words - The logical operation to perform
+ *   @options ["Logical and", "Logical or", "Logical not", "Logical xor"]
+ *   @default "Logical and"
+ *
+ * @example
+ * // Perform logical AND on two values
+ * and
+ */
+
 export const blockType = 'logic_words';
 
 export const blockJsonDefinition = {

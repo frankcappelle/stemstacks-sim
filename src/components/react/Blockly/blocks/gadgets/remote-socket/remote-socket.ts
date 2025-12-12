@@ -5,6 +5,21 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Remote Socket
+ * @blockDescription Controls a remote socket (power outlet) connected to the specified port.
+ *
+ * @param {field_dropdown} ONOFF - Socket state
+ *   @options ["ON", "OFF"]
+ *   @default "ON"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Turn socket on
+ * P1 socketOn
+ */
+
 export const blockType = 'remote_socket';
 
 const PORT_NAME = PORT_NAMES.REMOTE_SOCKET;

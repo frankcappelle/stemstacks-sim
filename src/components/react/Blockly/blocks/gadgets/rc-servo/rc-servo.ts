@@ -5,6 +5,25 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName RC Servo
+ * @blockDescription Sets the position of an RC servo motor connected to the specified port.
+ *
+ * @param {field_number} position - Servo position (0-180 degrees)
+ *   @range 0-180
+ *   @default 0
+ *
+ * @param {field_dropdown} rc_servo - Servo number
+ *   @options ["1", "2"]
+ *   @default "1"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set servo 1 to 90 degrees
+ * 90 P1 1 moveServo
+ */
+
 export const blockType = 'rc_servo';
 
 const PORT_NAME = PORT_NAMES.SERVO;

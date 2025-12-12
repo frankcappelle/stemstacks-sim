@@ -8,6 +8,17 @@ import { blockType as song_function_blockID } from '@forth-blockly/blocks/gadget
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName My Songs
+ * @blockDescription Selects and plays a user-defined song.
+ *
+ * @param {field_dropdown} my_new_song - Dynamic list of available songs
+ *
+ * @example
+ * // Play selected song "MySong"
+ * g_MySong
+ */
+
 export const blockType = 'my_songs';
 
 export const blockJsonDefinition = {

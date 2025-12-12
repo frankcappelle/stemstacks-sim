@@ -1,0 +1,25 @@
+---
+title: RFID Read
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./rfid_read_function.png";
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Waits for and reads data from an RFID card/tag.
+
+## Preview
+
+<Image src={blockImage} alt="RFID Read block" />
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Wait for RFID card and read data
+    waitForRFID RFIDdata
+    ```
+  </TabItem>
+</Tabs>

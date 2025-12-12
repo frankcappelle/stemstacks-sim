@@ -3,6 +3,24 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName New Task
+ * @blockDescription Creates a looping task that runs repeatedly at a specified interval. Useful for background operations.
+ *
+ * @param {field_input} new_task_name - Name for the new task
+ *   @default "NewTask"
+ *
+ * @param {input_statement} task - The statements to execute in each iteration
+ *
+ * @param {field_number} INTERVAL - Time in milliseconds between each iteration
+ *   @min 50
+ *   @default 1000
+ *
+ * @example
+ * // Create a task that loops every 1000ms
+ * : _NewTask Begin do_something 1000 ms Again ;
+ */
+
 export const blockType = 'new_task';
 
 export const blockJsonDefinition = {

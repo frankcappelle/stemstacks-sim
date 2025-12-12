@@ -5,6 +5,21 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Read Light Sensor
+ * @blockDescription Reads the light level value from a light sensor connected to the specified port.
+ *
+ * @param {field_dropdown} light_sensor_dd - Light sensor number
+ *   @options ["LS1", "LS2"]
+ *   @default "LS1"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read light sensor 1 from selected port
+ * 0 P1 getLightSensor
+ */
+
 export const blockType = 'light_sensor_function';
 
 const PORT_NAME = PORT_NAMES.LIGHT_LEVEL;
@@ -29,12 +44,12 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=light%20sensor%20function',
 	inputsInline: false,
 	message0: 'Read Light Sensor%1 From Port%2',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Read the value from a light sensor connected to the specified port.',
 	type: blockType,
 };
 

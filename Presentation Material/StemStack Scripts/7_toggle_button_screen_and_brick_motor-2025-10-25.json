@@ -1,0 +1,121 @@
+{
+	"exportDate": "2025-11-11T14:02:11.194Z",
+	"filename": "7-Toggle Button Screen and Brick Motor",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "",
+						"port_2": "DC-MOTOR",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"color": "#ff0000",
+									"label": "Motor",
+									"value": "tb1",
+									"x_pos": 131,
+									"y_pos": 147
+								},
+								"id": "aCP{4ntR)mWECKunlfE:",
+								"type": "toggle_button"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"get_widget_dropdown": "w_tb1"
+								},
+								"id": "2Q_rKCAnR$wsiXQRN*pM",
+								"next": {
+									"block": {
+										"fields": {
+											"true_false": " "
+										},
+										"id": "|SFJb3jAD|?d5hN5zo%_",
+										"inputs": {
+											"if_false": {
+												"block": {
+													"fields": {
+														"DIRECTION": "0",
+														"motor": "0",
+														"port_dropdown": "P2",
+														"SPEED": 0
+													},
+													"id": "V[@Ro:AFc2Fo=F#FqwA.",
+													"type": "dc_motor_control"
+												}
+											},
+											"if_true": {
+												"block": {
+													"fields": {
+														"DIRECTION": "0",
+														"motor": "0",
+														"port_dropdown": "P2",
+														"SPEED": 100
+													},
+													"id": ",)8%MpRb{_*XBgx9%!3h",
+													"type": "dc_motor_control"
+												}
+											}
+										},
+										"next": {
+											"block": {
+												"fields": {
+													"ms_delay": 100
+												},
+												"id": "1jBW]**.lgxYKX`6wV#Z",
+												"type": "ms_delay"
+											}
+										},
+										"type": "if_else_then"
+									}
+								},
+								"type": "get_widget_words_dropdown"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

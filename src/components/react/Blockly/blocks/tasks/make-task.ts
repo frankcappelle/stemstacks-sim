@@ -3,6 +3,20 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Make Task
+ * @blockDescription Creates a reusable task/function definition that can be called from elsewhere in the program.
+ *
+ * @param {field_input} new_task_name - Name for the new task
+ *   @default "NewTask"
+ *
+ * @param {input_statement} TASK - The statements that make up the task body
+ *
+ * @example
+ * // Define a task named "blink"
+ * : _blink led_on 500 ms led_off 500 ms ;
+ */
+
 export const blockType = 'make_task';
 
 export const blockJsonDefinition = {

@@ -1,0 +1,54 @@
+---
+title: OLED Print Number
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_number_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Prints a number on the OLED display at the specified position.
+
+## Preview
+
+<Image src={blockImage} alt="OLED Print Number block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="x" icon="setting">
+    X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="y" icon="setting">
+    Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="font" icon="setting">
+    Font size
+
+    - **Type:** `field_dropdown`
+    - **Default:** `1`
+  </Card>
+  <Card title="text_color" icon="setting">
+    Text color
+
+    - **Type:** `field_dropdown`
+    - **Default:** `White`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Print number at 10, 10 with font size 2 in white
+    10 10 oledSetCursor 1 OledTextsize 1 oledTextC oledNum oledDisplay
+    ```
+  </TabItem>
+</Tabs>

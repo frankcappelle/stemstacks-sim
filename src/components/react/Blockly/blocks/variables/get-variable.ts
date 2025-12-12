@@ -8,6 +8,17 @@ import { blockType as new_variable_blockID } from '@forth-blockly/blocks/variabl
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName Get Variable
+ * @blockDescription Copies the value of a variable to the top of the stack (TOS). The variable's value remains unchanged.
+ *
+ * @param {field_dropdown} my_new_variable - Dynamic dropdown of available variables
+ *
+ * @example
+ * // Copy variable value to stack
+ * _myVar
+ */
+
 export const blockType = 'get_variable';
 
 export const blockJsonDefinition = {

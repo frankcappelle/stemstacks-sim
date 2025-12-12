@@ -5,6 +5,17 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Read Moisture Sensor
+ * @blockDescription Reads the moisture level value from a moisture sensor connected to the specified port.
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read moisture sensor from selected port
+ * P1 getMoistureSensor
+ */
+
 export const blockType = 'moisture_sensor_function';
 
 const PORT_NAME = PORT_NAMES.MOISTURE;
@@ -16,12 +27,12 @@ export const dynamicFields = {
 export const blockJsonDefinition = {
 	args0: [],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=moisture%20sensor%20function',
 	inputsInline: false,
 	message0: 'Read Moisture Sensor From Port',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Read the value from a moisture sensor connected to the specified port.',
 	type: blockType,
 };
 

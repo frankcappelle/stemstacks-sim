@@ -1,17 +1,32 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
-
-export const blockType = 'oled_println_string_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
-
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
+
+/**
+ * @blockName OLED Print Line
+ * @blockDescription Prints a string followed by a newline character on the OLED display.
+ *
+ * @param {field_number} x - X coordinate
+ *   @default 0
+ *
+ * @param {field_number} y - Y coordinate
+ *   @default 0
+ *
+ * @param {field_dropdown} font - Font size
+ *   @options ["1", "2", "3", "4", "5"]
+ *   @default "1"
+ *
+ * @example
+ * // Print line at 0, 0 with font 1
+ * 0 0 oledSetCursor 0 OledTextsize 1 oledTextC oledPrintLn oledDisplay
+ */
+
+export const blockType = 'oled_println_string_function';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -36,30 +51,24 @@ export const blockJsonDefinition = {
 			],
 			type: 'field_dropdown',
 		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20println%20string%20function',
 	inputsInline: false,
-	message0: 'PrintLine String: Xpos:  %1 Ypos:  %2  FontSz:%3  Port: %4',
+	message0: 'PrintLine String: Xpos:  %1 Ypos:  %2  FontSz:%3',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip:
+		'	Print a string on the OLED display at the specified position and font size, followed by a newline.',
 	type: blockType,
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const port_dd = block.getFieldValue(dynamicFields.port_dropdown);
-	const oled_xscroll = '0'; // This is a constant value, as per the original code
 	const oled_xpos = block.getFieldValue('x');
 	const oled_ypos = block.getFieldValue('y');
 	const oled_font = block.getFieldValue('font');
-	const oled_invert = '0';
-	const oled_render = '1';
-	const code = ` ${port_dd} c@ 1- 4 / 1+  ${oled_xscroll} ${oled_xpos} ${oled_ypos} ${oled_font} ${oled_invert} ${oled_render} cr ss_oledwritestring `;
+	const oled_color = '1';
+	const code = `${oled_xpos} ${oled_ypos} oledSetCursor ${oled_font} OledTextsize ${oled_color} oledTextC oledPrintLn oledDisplay `;
 	return code;
 };
 
@@ -67,18 +76,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

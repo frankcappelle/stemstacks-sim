@@ -4,6 +4,7 @@ import { svgResize } from 'blockly';
 
 import { useStore } from '@nanostores/react';
 
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -51,6 +52,8 @@ import {
 } from '@forth-state';
 
 import { FRAME_WORKSPACE_CONFIG, FUNCTION_WORKSPACE_CONFIG } from '@forth-blockly/config';
+import { configureInfoIcon, installInfoIconPlugin } from '@forth-blockly/plugins';
+import { registerPluginSaveToImage } from '@forth-blockly/plugins/save-to-image';
 
 export function ForthWorkspace() {
 	const [selectedValue, setSelectedValue] = useState<ForthBlockly.WorkspaceType>('frame');
@@ -79,6 +82,20 @@ export function ForthWorkspace() {
 
 	// Terminal ref for triggering resize
 	const terminalRef = useRef<XtermTerminalRef>(null);
+
+	// Help dialog state (shadcn)
+	const [helpOpen, setHelpOpen] = useState(false);
+	const [helpUrl, setHelpUrl] = useState<string | null>(null);
+
+	// Configure and install Info Icon plugin on this workspace
+	configureInfoIcon({
+		onClick: ({ block }) => {
+			const url = `https://stemstacks.org/help/#search=${block.type}`;
+			setHelpUrl(url);
+			setHelpOpen(true);
+		},
+		size: 16,
+	});
 
 	// Handle showing save indicator
 	const handleFrameSaved = useCallback(() => {
@@ -110,8 +127,12 @@ export function ForthWorkspace() {
 				handleFrameSaved();
 			}
 		},
-		onInitComplete: () => {
+		onInitComplete: (workspace) => {
 			$frameWorkspaceInitialized.set(true);
+
+			// Register the plugins here
+			registerPluginSaveToImage(workspace);
+			installInfoIconPlugin(workspace);
 		},
 		onWorkspaceJsonChange: (json) => {
 			updateFrameWorkspaceJson(json);
@@ -141,6 +162,11 @@ export function ForthWorkspace() {
 				updateFunctionCode(code);
 				handleFunctionSaved();
 			}
+		},
+		onInitComplete: (workspace) => {
+			// Register the plugins here
+			registerPluginSaveToImage(workspace);
+			installInfoIconPlugin(workspace);
 		},
 		onWorkspaceJsonChange: (json) => {
 			updateFunctionWorkspaceJson(json);
@@ -402,6 +428,21 @@ export function ForthWorkspace() {
 			/>
 			{/* Save indicator - shows when either workspace is saved */}
 			<SaveIndicator isVisible={frameSaved || functionSaved} />
+
+			{/* Help dialog (shadcn) - no padding/margins */}
+			<Dialog onOpenChange={setHelpOpen} open={helpOpen}>
+				<DialogContent className="max-w-[500px] h-[750px] p-0 gap-0 overflow-hidden">
+					<DialogTitle className="hidden">Help</DialogTitle>
+					<iframe
+						allow="fullscreen; clipboard-read; clipboard-write;"
+						className="h-full w-full border-0"
+						referrerPolicy="no-referrer-when-downgrade"
+						sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
+						src={helpUrl ?? ''}
+						title="StemStacks Help"
+					/>
+				</DialogContent>
+			</Dialog>
 		</div>
 	);
 }

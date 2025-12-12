@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Math Words
+ * @blockDescription Performs integer arithmetic operations (+, -, *, /) on values from the stack.
+ *
+ * @param {field_dropdown} mathwords - The arithmetic operation to perform
+ *   @options ["+", "-", "*", "/"]
+ *   @default "+"
+ *
+ * @example
+ * // Add two integer values
+ * +
+ */
+
 export const blockType = 'math_words';
 
 export const blockJsonDefinition = {

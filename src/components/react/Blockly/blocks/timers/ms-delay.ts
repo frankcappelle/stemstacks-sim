@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Millisecond Delay
+ * @blockDescription Pauses program execution for a specified number of milliseconds.
+ *
+ * @param {field_number} ms_delay - The delay duration in milliseconds
+ *   @default 100
+ *
+ * @example
+ * // Wait for 500 milliseconds
+ * 500 ms
+ */
+
 export const blockType = 'ms_delay';
 
 export const blockJsonDefinition = {

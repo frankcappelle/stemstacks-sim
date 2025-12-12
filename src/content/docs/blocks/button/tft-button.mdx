@@ -1,0 +1,64 @@
+---
+title: TFT Button
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./tft_button.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Block used to create a button on a TFT screen. The button can be positioned anywhere on the screen with customizable color and text.
+
+## Preview
+
+<Image src={blockImage} alt="TFT Button block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="x" icon="setting">
+    X position of the button on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 260
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+  <Card title="y" icon="setting">
+    Y position of the button on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 240
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+  <Card title="button_color" icon="setting">
+    Color of the button (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#ff0000`
+  </Card>
+  <Card title="value" icon="setting">
+    Text label displayed on the button
+
+    - **Type:** `field_input`
+    - **Default:** `B0`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a red button at position (100, 50) with text "Push"
+    z" Push" 150 50 $ff0000  buildButton get_Push
+    ```
+  </TabItem>
+  <TabItem label="Example 2">
+    ```js
+    // Create a blue button at the top-left corner
+    z" Start" 0 0 $0000ff  buildButton get_Start
+    ```
+  </TabItem>
+</Tabs>

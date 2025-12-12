@@ -113,7 +113,7 @@ Contributions welcome! Suggested workflow:
 1. Fork the repository
 2. Create a feature branch: git checkout -b feat/your-feature
 3. Make changes and add tests where appropriate
-4. Open a pull request describing the change and why it’s useful
+4. Open a pull request describing the change and why it's useful
 
 Guidelines:
 - Keep commits focused and descriptive.
@@ -128,15 +128,3 @@ Guidelines:
 ## Acknowledgements
 
 - Built with Google Blockly and inspired by visual programming environments for education and embedded development.
-
-If you’d like, I can:
-- Add a short usage walkthrough with screenshots or GIFs
-- Create a CONTRIBUTING.md and ISSUE template
-- Open a PR with these README changes
-
-```
-
-
-
-
-

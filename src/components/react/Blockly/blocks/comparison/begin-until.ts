@@ -3,6 +3,17 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Begin Until
+ * @blockDescription Creates a conditional loop that executes the enclosed statements repeatedly until a condition becomes true. The loop continues as long as the condition on the stack is false.
+ *
+ * @param {input_statement} begin_until - The statements to execute in each loop iteration
+ *
+ * @example
+ * // Loop until a condition is met
+ * Begin do_something check_condition Until
+ */
+
 export const blockType = 'begin_until';
 
 export const blockJsonDefinition = {
@@ -22,11 +33,11 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.COMPARISON.block,
-	helpUrl: '',
+	helpUrl: 'https://stemstacks.org/help/help.html?search=begin_until',
 	message0: 'Begin %1 %2 Until? %3',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Begin ... Until block',
 	type: blockType,
 };
 

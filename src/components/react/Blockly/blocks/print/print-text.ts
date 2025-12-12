@@ -3,6 +3,40 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Print Text
+ * @blockDescription Prints text on the TFT screen with customizable position, alignment, font size, and colors.
+ *
+ * @param {field_input} printtext - The text to display
+ *   @default "Ola"
+ *
+ * @param {field_number} xpos - X position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_number} ypos - Y position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_dropdown} align - Text alignment
+ *   @options ["Bottom Left", "Bottom Center", "Bottom Right", "Top Left", "Top Center", "Top Right"]
+ *   @default "Bottom Left"
+ *
+ * @param {field_number} fsize - Font size in pixels
+ *   @range 8-72
+ *   @default 24
+ *
+ * @param {field_colour} fontcolour - Text color (hex format)
+ *   @default #ff0000
+ *
+ * @param {field_colour} bgcolour - Background color (hex format)
+ *   @default #2308f3ff
+ *
+ * @example
+ * // Print "Hello" at position (20, 20) with 24px font
+ * s" Hello" 20 20 $ff0000 $000000 24 BL_DATUM displayText
+ */
+
 export const blockType = 'print_text';
 
 export const blockJsonDefinition = {
@@ -59,7 +93,7 @@ export const blockJsonDefinition = {
 			type: 'field_colour',
 		},
 		{
-			colour: '#000000',
+			colour: '#2308f3ff',
 			name: 'bgcolour',
 			type: 'field_colour',
 		},
@@ -71,7 +105,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.PRINT.block,
 	helpUrl: '',
 	message0:
-		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %8 BG Color: %9 %10',
+		'Print Text: %1 %2 Location:  X: %3  Y: %4 Align: %5 %6 Font Size: %7  Font Color: %9 BG Color: %8 %10',
 	nextStatement: [null],
 	previousStatement: [null],
 	tooltip: '',

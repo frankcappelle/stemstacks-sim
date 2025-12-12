@@ -64,7 +64,7 @@ export function useBlocklyWorkspaceManager({
 
 				// Signal initialization complete
 				if (onInitComplete) {
-					onInitComplete();
+					onInitComplete(workspace);
 				}
 			}
 
@@ -167,7 +167,7 @@ export function useBlocklyWorkspaceManager({
 
 					// Signal initialization complete
 					if (onInitComplete) {
-						onInitComplete();
+						onInitComplete(workspace);
 					}
 				} catch (error) {
 					console.error(`[${workspaceType}] Error loading saved workspace:`, error);

@@ -8,6 +8,17 @@ import { ANALOG_METER_TYPE, GYRO_SCREEN_TYPE, RADAR_SCREEN_TYPE } from '@forth-b
 
 import { $frameWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName To Widget Dropdown
+ * @blockDescription Sends a value to an output widget (meters, screens) in the frame workspace. Use this to update display elements like analog meters and radar screens.
+ *
+ * @param {field_dropdown} set_widget_dropdown - Dynamic dropdown of available output widgets (meters, screens)
+ *
+ * @example
+ * // Send value to analog meter named "M1"
+ * w_M1
+ */
+
 export const blockType = 'set_widget_words_dropdown';
 
 export const dynamicFields = {

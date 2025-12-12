@@ -1,0 +1,41 @@
+---
+title: Read Push Button
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./push_button_pushed.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Reads the state of a push button connected to the specified port.
+
+## Preview
+
+<Image src={blockImage} alt="Read Push Button block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="button_pressed" icon="setting">
+    Button number to read
+
+    - **Type:** `field_dropdown`
+    - **Default:** `PB1`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Read button 1 from selected port
+    P1 1 readButton
+    ```
+  </TabItem>
+</Tabs>

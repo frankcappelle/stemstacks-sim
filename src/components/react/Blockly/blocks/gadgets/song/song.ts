@@ -5,6 +5,22 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Song
+ * @blockDescription Defines a song with notes to be played on a speaker connected to the specified port.
+ *
+ * @param {field_input} new_song_name - Name of the song
+ *   @default "My Song"
+ *
+ * @param {input_statement} notes - Note blocks that make up the song
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic speaker port selection
+ *
+ * @example
+ * // Define a song named "MySong" with notes
+ * : g_MySong forth also music also P1 c@ initTones C4 D4 E4 MUSICCHANNEL ledcDetachPin ;
+ */
+
 export const blockType = 'song_function';
 
 const PORT_NAME = PORT_NAMES.SPEAKER;

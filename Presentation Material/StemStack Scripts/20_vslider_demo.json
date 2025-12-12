@@ -1,0 +1,127 @@
+{
+	"exportDate": "2025-11-11T17:20:47.458Z",
+	"filename": "Untitled Project",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": false
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"SS_NAME": "vs1",
+									"VS_LABEL": "VSlider",
+									"xpos": 243,
+									"ypos": 113
+								},
+								"id": "+QZw62k[+]_T$9L@x/p.",
+								"type": "vertical_slide"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"my_code": "w_vs1"
+								},
+								"id": "Ml,}:fD$#AaYW)(JSE!E",
+								"next": {
+									"block": {
+										"fields": {
+											"my_code": "<# #s #>"
+										},
+										"id": "ot$DXg{[v=Smv~mScyB]",
+										"next": {
+											"block": {
+												"fields": {
+													"align": "BC_DATUM",
+													"bgcolour": "#000066",
+													"fontcolour": "#ff0000",
+													"fstyle": "roboto30",
+													"xpos": 50,
+													"ypos": 100
+												},
+												"id": "xs5H30/j!Z#4JrKHaP[R",
+												"type": "to_lcd"
+											}
+										},
+										"type": "manual_entry"
+									}
+								},
+								"type": "manual_entry"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"stack_ops": "DROP"
+								},
+								"id": "3u,,cj:Ico5QryeF*v7j",
+								"next": {
+									"block": {
+										"fields": {
+											"stack_ops": "DROP"
+										},
+										"id": "+lKd^HY^MTr=NX]0^7fE",
+										"next": {
+											"block": {
+												"fields": {
+													"display_ops": "setTextPadding ",
+													"padding": "50"
+												},
+												"id": "1AE?c1[$wu=^kuk;otY;",
+												"type": "display_ops"
+											}
+										},
+										"type": "stack_ops"
+									}
+								},
+								"type": "stack_ops"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

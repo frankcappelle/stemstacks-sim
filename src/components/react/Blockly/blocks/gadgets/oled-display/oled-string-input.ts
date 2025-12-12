@@ -3,11 +3,23 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'oled_string_input';
-
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
+
+/**
+ * @blockName OLED String Input
+ * @blockDescription Provides a string value for OLED display operations.
+ *
+ * @param {field_input} STRING - The string content
+ *   @default "Hello"
+ *
+ * @example
+ * // String literal "Hello"
+ * z" Hello"
+ */
+
+export const blockType = 'oled_string_input';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -18,12 +30,12 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20string%20input%20function',
 	inputsInline: false,
 	message0: 'String Input:%1',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Input a string to be used with the OLED display.',
 	type: blockType,
 };
 

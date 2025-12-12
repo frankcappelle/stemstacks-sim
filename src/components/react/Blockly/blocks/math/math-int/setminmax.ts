@@ -3,6 +3,21 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Set Min Max
+ * @blockDescription Sets minimum and maximum boundary values for constraining input ranges.
+ *
+ * @param {field_number} min - The minimum value
+ *   @default 0
+ *
+ * @param {field_number} max - The maximum value
+ *   @default 100
+ *
+ * @example
+ * // Set range from 0 to 100
+ * 0 100 setMinMax
+ */
+
 export const blockType = 'set_min_max';
 
 export const blockJsonDefinition = {

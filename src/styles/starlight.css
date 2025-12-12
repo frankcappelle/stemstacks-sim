@@ -1,0 +1,212 @@
+ul.starlight-sidebar-topics {
+	/* list-style: none;
+	padding: 0; */
+	list-style: revert;
+	padding: revert;
+}
+
+ul.starlight-sidebar-topics::after {
+	/* content: '';
+    display: block;
+    margin-top: 1rem;
+    height: 1px;
+    border-top: 1px solid var(--sl-color-hairline-light); */
+
+	display: none;
+}
+
+.starlight-sidebar-topics li {
+	/* overflow-wrap: anywhere; */
+
+	overflow-wrap: revert;
+}
+
+.starlight-sidebar-topics li + li {
+	/* margin-top: 0.25rem; */
+
+	margin-top: revert;
+}
+
+.starlight-sidebar-topics a {
+	/* align-items: center;
+    color: var(--sl-color-white);
+    display: flex;
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    gap: 0.5rem;
+    line-height: 1.5;
+    padding: 0.3em 0.5rem;
+    text-decoration: none; */
+
+	align-items: revert;
+	color: revert;
+	display: revert;
+	font-size: revert;
+	font-weight: revert;
+	gap: revert;
+	line-height: revert;
+	padding: revert;
+	text-decoration: revert;
+}
+
+.starlight-sidebar-topics a:is(.starlight-sidebar-topics-current, :hover, :focus-visible) {
+	/* color: var(--sl-color-accent-high); */
+
+	color: revert;
+}
+
+[data-theme="light"] .starlight-sidebar-topics a.starlight-sidebar-topics-current {
+	/* color: var(--sl-color-accent); */
+
+	color: revert;
+}
+
+.starlight-sidebar-topics .starlight-sidebar-topics-icon {
+	/* align-items: center;
+	border-radius: 0.25rem;
+	border: 1px solid var(--sl-color-gray-4);
+	display: flex;
+	justify-content: center;
+	padding: 0.1875rem;
+	padding: 0.25rem; */
+
+	align-items: revert;
+	border-radius: revert;
+	border: revert;
+	display: revert;
+	justify-content: revert;
+	padding: revert;
+}
+
+.starlight-sidebar-topics
+	a:is(.starlight-sidebar-topics-current, :hover, :focus-visible)
+	.starlight-sidebar-topics-icon {
+	/* background-color: var(--sl-color-text-accent);
+	border-color: var(--sl-color-text-accent);
+	color: var(--sl-color-text-invert); */
+
+	background-color: revert;
+	border-color: revert;
+	color: revert;
+}
+
+.starlight-sidebar-topics .starlight-sidebar-topics-badge {
+	/* margin-inline-start: 0.25em; */
+
+	margin-inline-start: revert;
+}
+
+/* Styles for the custom tab switcher. */
+ul.starlight-sidebar-topics {
+	/* Layout variables */
+	--tab-switcher-border-width: 1px;
+	--tab-switcher-padding: calc(0.25rem - var(--tab-switcher-border-width));
+	--tab-item-border-radius: 0.5rem;
+	--tab-switcher-border-radius: calc(
+		var(--tab-item-border-radius) +
+		var(--tab-switcher-padding) +
+		var(--tab-switcher-border-width)
+	);
+
+	/* Color variables */
+	--tab-switcher-border-color: var(--sl-color-hairline-light);
+	--tab-switcher-background-color: var(--sl-color-gray-7, var(--sl-color-gray-6));
+	--tab-switcher-text-color: var(--sl-color-gray-3);
+	--tab-switcher-text-color--active: var(--sl-color-white);
+	--tab-switcher-icon-color: var(--sl-color-gray-4);
+	--tab-switcher-icon-color--active: var(--sl-color-text-accent);
+	--tab-item-background-color--hover: var(--sl-color-gray-6);
+	--tab-item-background-color--active: var(--sl-color-black);
+}
+
+/* Dark theme variations */
+[data-theme="dark"] ul.starlight-sidebar-topics {
+	--tab-switcher-text-color: var(--sl-color-gray-2);
+	--tab-switcher-icon-color: var(--sl-color-gray-3);
+	--tab-item-background-color--hover: var(--sl-color-gray-5);
+}
+
+@media (min-width: 50rem) {
+	/* Dark theme variations with the desktop sidebar visible */
+	[data-theme="dark"] ul.starlight-sidebar-topics {
+		--tab-switcher-background-color: var(--sl-color-black);
+		--tab-item-background-color--hover: var(--sl-color-gray-6);
+		--tab-item-background-color--active: var(--sl-color-gray-6);
+	}
+}
+
+ul.starlight-sidebar-topics {
+	border: var(--tab-switcher-border-width) solid var(--tab-switcher-border-color);
+	border-radius: var(--tab-switcher-border-radius);
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: var(--tab-switcher-padding);
+	background-color: var(--tab-switcher-background-color);
+	margin-bottom: 1.5rem;
+
+	/* from .tab-list */
+	list-style: none;
+	/* padding: 0; */
+	/* do not need to add this to above padding since it is 0 */
+}
+
+.starlight-sidebar-topics li a {
+	border: var(--tab-switcher-border-width) solid transparent;
+	border-radius: var(--tab-item-border-radius);
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: calc(0.5rem - var(--tab-switcher-border-width));
+	background-clip: padding-box;
+	line-height: var(--sl-line-height-headings);
+	text-decoration: none;
+	color: var(--tab-switcher-text-color);
+	font-weight: 600;
+}
+
+.starlight-sidebar-topics li a:hover {
+	color: var(--tab-switcher-text-color--active);
+	background-color: var(--tab-item-background-color--hover);
+}
+
+.starlight-sidebar-topics li a.starlight-sidebar-topics-current {
+	border-color: var(--tab-switcher-border-color);
+	color: var(--tab-switcher-text-color--active);
+	background-color: var(--tab-item-background-color--active);
+}
+
+.starlight-sidebar-topics .starlight-sidebar-topics-icon {
+	margin: 0.25rem;
+	color: var(--tab-switcher-icon-color);
+}
+
+.starlight-sidebar-topics li a:hover .starlight-sidebar-topics-icon {
+	color: inherit;
+}
+
+.starlight-sidebar-topics li a.starlight-sidebar-topics-current .starlight-sidebar-topics-icon {
+	color: var(--tab-switcher-icon-color--active);
+}
+
+/**
+ * Step 3. Adapt for Starlight + starlight-sidebar-topics markup
+ *
+ * - Remove bottom margins from astro/docs (Starlight handles spacing differently)
+ * - Icons are wrapped in a <div> in starlight-sidebar-topics (vs inline in astro/docs)
+ *   - Default: `display: block; align-items: normal;` → adds extra height
+ *   - Fix: force the `<div>` to inherit flex styles from the parent `<a>`
+ */
+ul.starlight-sidebar-topics {
+	margin-bottom: 0;
+}
+
+.starlight-sidebar-topics li {
+	overflow-wrap: anywhere;
+}
+
+.starlight-sidebar-topics .starlight-sidebar-topics-icon {
+	align-items: inherit;
+	display: inherit;
+	justify-content: center;
+}

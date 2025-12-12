@@ -7,6 +7,30 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 
 import { RADAR_SCREEN_IMAGE } from './_images';
 
+/**
+ * @blockName Radar Screen
+ * @blockDescription Creates a radar visualization widget on the TFT screen. Displays distance and angle data for obstacle detection.
+ *
+ * @param {field_input} value - Internal name/identifier for the radar screen
+ *   @default "RDR1"
+ *
+ * @param {field_dropdown} meter_size - Size of the display
+ *   @options ["Small", "Medium", "Large", "Extra Large"]
+ *   @default "Small"
+ *
+ * @param {field_slider} pos_x - X position on screen
+ *   @range 0-160
+ *   @default 0
+ *
+ * @param {field_slider} pos_y - Y position on screen
+ *   @range 0-240
+ *   @default 64
+ *
+ * @example
+ * // Create radar screen at position (0, 64)
+ * 0 64 1.0 s" buildRadarScreen w_RDR1" evaluate
+ */
+
 // Define meter block ID
 export const blockType = 'radar_screen';
 

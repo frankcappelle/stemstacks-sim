@@ -1,0 +1,42 @@
+---
+title: Open File
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./open_file.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Opens an existing file on the SD card with the specified access mode.
+
+## Preview
+
+<Image src={blockImage} alt="Open File block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="FILENAME" icon="setting">
+    Name of the file to open
+
+    - **Type:** `field_input`
+    - **Default:** `test.csv`
+  </Card>
+  <Card title="mode" icon="setting">
+    File access mode
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Write Only`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Open an existing CSV file in read-only mode
+    mountsd 0 value _current_file s" test.csv" r/o open-file DROP to _current_file
+    ```
+  </TabItem>
+</Tabs>

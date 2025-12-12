@@ -1,0 +1,36 @@
+---
+title: Get Variable Value (Math)
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./math_int_get_variable.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Retrieves the value from a named variable and pushes it onto the stack.
+
+## Preview
+
+<Image src={blockImage} alt="Get Variable Value (Math) block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="var_name" icon="setting">
+    Name of the variable to read
+
+    - **Type:** `field_input`
+    - **Default:** `new_variable`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Get value from variable "counter"
+    counter
+    ```
+  </TabItem>
+</Tabs>

@@ -92,9 +92,12 @@ import {
 	blockType as temperature_probe_type,
 } from '@/components/react/Blockly/blocks/gadgets/temperature-probe/temperature-probe';
 
+import { blockType as HORIZONTAL_SLIDE_TYPE } from '@forth-blockly/blocks/button/horizontal-slide';
 import { blockType as PUSH_BUTTON_TYPE } from '@forth-blockly/blocks/button/push-button';
+import { blockType as SLIDE_SWITCH_TYPE } from '@forth-blockly/blocks/button/slide-switch';
 import { blockType as TFT_BUTTON_TYPE } from '@forth-blockly/blocks/button/tft-button';
 import { blockType as TOGGLE_BUTTON_TYPE } from '@forth-blockly/blocks/button/toggle-button';
+import { blockType as VERTICAL_SLIDE_TYPE } from '@forth-blockly/blocks/button/vertical-slide';
 import { blockType as ANALOG_METER_TYPE } from '@forth-blockly/blocks/meters/analog-meter';
 import { blockType as GYRO_SCREEN_TYPE } from '@forth-blockly/blocks/meters/gyro-screen';
 import { blockType as RADAR_SCREEN_TYPE } from '@forth-blockly/blocks/meters/radar-screen';
@@ -107,6 +110,9 @@ export {
 	PUSH_BUTTON_TYPE,
 	TFT_BUTTON_TYPE,
 	TOGGLE_BUTTON_TYPE,
+	VERTICAL_SLIDE_TYPE,
+	HORIZONTAL_SLIDE_TYPE,
+	SLIDE_SWITCH_TYPE,
 	ANALOG_METER_TYPE,
 	RADAR_SCREEN_TYPE,
 	GYRO_SCREEN_TYPE,

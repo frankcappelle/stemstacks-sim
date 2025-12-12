@@ -73,7 +73,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!**/*.astro"]
+		"includes": ["**", "!**/*.astro", "!scripts/*.ts", "!src/styles/starlight.css"]
 	},
 	"formatter": {
 		"enabled": true,

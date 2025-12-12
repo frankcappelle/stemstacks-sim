@@ -8,6 +8,20 @@ import { blockType as new_variable_blockID } from '@forth-blockly/blocks/variabl
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName Set Variable To
+ * @blockDescription Sets a variable to a specific numeric value directly.
+ *
+ * @param {field_number} VALUE - The value to assign to the variable
+ *   @default 0
+ *
+ * @param {field_dropdown} my_new_variable - Dynamic dropdown of available variables
+ *
+ * @example
+ * // Set variable to 42
+ * 42 to _myVar
+ */
+
 export const blockType = 'set_variable_to';
 
 export const blockJsonDefinition = {

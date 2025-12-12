@@ -8,6 +8,17 @@ import { blockType as new_word_blockID } from '@forth-blockly/blocks/words/new-w
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName My Words
+ * @blockDescription Calls/executes a previously defined custom word. Select from available words defined in the workspace.
+ *
+ * @param {field_dropdown} my_new_word - Dynamic dropdown of available custom words
+ *
+ * @example
+ * // Call a custom word named "blink"
+ * _blink
+ */
+
 export const blockType = 'my_words';
 
 export const blockJsonDefinition = {

@@ -1,0 +1,60 @@
+---
+title: OLED Circle
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_circ_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Draws a circle on the OLED display with specified position, diameter, color, and fill option.
+
+## Preview
+
+<Image src={blockImage} alt="OLED Circle block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="XPOS" icon="setting">
+    X coordinate of the center
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="YPOS" icon="setting">
+    Y coordinate of the center
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="DIA" icon="setting">
+    Diameter of the circle
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Circle color
+
+    - **Type:** `field_dropdown`
+    - **Default:** `White`
+  </Card>
+  <Card title="FILLED" icon="setting">
+    Whether to fill the circle
+
+    - **Type:** `field_dropdown`
+    - **Default:** `No`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Draw unfilled white circle at 64, 32 with diameter 10
+    64 32 10 1 oledCirc oledDisplay
+    ```
+  </TabItem>
+</Tabs>

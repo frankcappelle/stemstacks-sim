@@ -1,17 +1,32 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
-
-export const blockType = 'oled_OledPixel_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
-
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
+
+/**
+ * @blockName OLED Set Pixel
+ * @blockDescription Sets a single pixel on the OLED display at the specified coordinates.
+ *
+ * @param {field_number} X - X coordinate
+ *   @default 0
+ *
+ * @param {field_number} Y - Y coordinate
+ *   @default 0
+ *
+ * @param {field_dropdown} COLOR - Pixel color
+ *   @options ["White", "Black"]
+ *   @default "White"
+ *
+ * @example
+ * // Set white pixel at 50, 50
+ * 50 50 1 OledPixel oledDisplay
+ */
+
+export const blockType = 'oled_OledPixel_function';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -28,32 +43,27 @@ export const blockJsonDefinition = {
 		{
 			name: 'COLOR',
 			options: [
-				['White', '$ffffff'],
-				['Black', '$000000'],
+				['White', '1'],
+				['Black', '0'],
 			],
 			type: 'field_dropdown',
 		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20set%20pixel%20function',
 	inputsInline: false,
-	message0: 'Set Pixel Xpos:%1 Ypos:%2 Color:%3  Port:%4',
+	message0: 'Set Pixel Xpos:%1 Ypos:%2 Color:%3',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Set a pixel on the OLED display at the specified position and color.',
 	type: blockType,
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const number_x = block.getFieldValue('X');
 	const number_y = block.getFieldValue('Y');
 	const _color = block.getFieldValue('COLOR');
-	const code = `${dropdown_ddgc} ${number_x} ${number_y}  OledPixel oledDisplay `;
+	const code = `${number_x} ${number_y} ${_color} OledPixel oledDisplay `;
 	return code;
 };
 
@@ -61,18 +71,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

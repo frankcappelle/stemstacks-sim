@@ -245,10 +245,18 @@ include /spiffs/fileops.fs
 : waitForHighPulse { port i/o } begin port i/o  + c@  digitalread 1 = until ;
 : waitForLowPulse { port i/o } begin port i/o  + c@  digitalread 0 = until ;
 
+0 value wire1scl
+0 value wire1sda
+: clearWire1 wire1scl 0 <> if wire1scl input pinmode 0 to wire1scl then wire1sda 0 <> if wire1sda input pinmode 0 to wire1sda then ;
+
+wire also oled also
+: oledinitport { port } wire1.end clearWire1  port 3 + c@ port 2 + c@  wire1.begin 0 oledaddr ! oledinit port 3 + c@ to wire1sda port 2 + c@  to wire1scl ;
+forth
+
 TC_DATUM settextdatum
 	z" StemStacks" 160 160 4 drawCenterString
 
-	z" v0.511"       300 310 1 drawCenterString	
+	z" ssv3.0 scv0.511"       280 305 1 drawCenterString	
 	
 : marker ;
  

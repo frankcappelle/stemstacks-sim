@@ -1,0 +1,41 @@
+---
+title: New Word
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./new_word.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Defines a new custom word (function) that can be called from other parts of the program.
+
+## Preview
+
+<Image src={blockImage} alt="New Word block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="new_word_name" icon="setting">
+    Name for the new word
+
+    - **Type:** `field_input`
+    - **Default:** `NewWord`
+  </Card>
+  <Card title="CONTAINER" icon="setting">
+    The statements that make up the word's body
+
+    - **Type:** `input_statement`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Define a word named "add_five" that adds 5 to TOS
+    : _add_five 5 + ;
+    ```
+  </TabItem>
+</Tabs>

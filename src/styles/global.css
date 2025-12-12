@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./blockly.css";
+@import "./starlight.css";
 
 @plugin 'tailwindcss-animate';
 
@@ -30,11 +32,6 @@
 	--chart-4: hsl(230 60% 65%);
 	--chart-5: hsl(180 65% 50%);
 	--radius: 0.6rem;
-
-	/* New Variables for New Classes - Light Mode */
-	--blocklyScrollbarHandle: 214 50% 65%;
-	--blocklyScrollbarBackground: 215 30% 85%;
-	--blocklyFlyoutBackground: 216 35% 75%;
 }
 
 .dark {
@@ -62,11 +59,6 @@
 	--chart-3: hsl(30 80% 55%);
 	--chart-4: hsl(280 65% 60%);
 	--chart-5: hsl(340 75% 55%);
-
-	/* New Variables for New Classes - Dark Mode */
-	--blocklyScrollbarHandle: 220 30% 20%;
-	--blocklyScrollbarBackground: 220 30% 15%;
-	--blocklyFlyoutBackground: 218 33% 25%;
 }
 
 [data-theme="dark"] {
@@ -94,11 +86,6 @@
 	--chart-3: hsl(30 80% 55%);
 	--chart-4: hsl(280 65% 60%);
 	--chart-5: hsl(340 75% 55%);
-
-	/* New Variables for New Classes - Dark Mode */
-	--blocklyScrollbarHandle: 220 30% 20%;
-	--blocklyScrollbarBackground: 220 30% 15%;
-	--blocklyFlyoutBackground: 218 33% 25%;
 }
 
 @theme inline {
@@ -136,6 +123,7 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+
 	body {
 		@apply bg-background text-foreground;
 	}
@@ -145,44 +133,35 @@ svg[display="none"] {
 	display: none;
 }
 
-.blocklyScrollbarHandle {
-	fill: hsl(var(--blocklyScrollbarHandle));
-}
-.blocklyScrollbarBackground {
-	fill: hsl(var(--blocklyScrollbarBackground));
-	opacity: 0.3;
-}
-.blocklyFlyoutBackground {
-	fill: hsl(var(--blocklyFlyoutBackground));
-}
-
-.blocklyMainBackground {
-	stroke-width: 1;
-	stroke: hsl(var(--secondary));
-}
-
 /* Custom Scrollbar Styles */
 ::-webkit-scrollbar {
-	width: 14px; /* Adjust scrollbar width */
+	width: 14px;
+	/* Adjust scrollbar width */
 }
 
 ::-webkit-scrollbar-track {
-	background: hsl(var(--background)); /* Scrollbar track color */
+	background: hsl(var(--background));
+	/* Scrollbar track color */
 }
 
 ::-webkit-scrollbar-thumb {
-	background-color: hsl(var(--secondary)); /* Scrollbar thumb color */
-	border-radius: var(--radius); /* Scrollbar thumb border radius */
-	border: 3px solid hsl(var(--background)); /* Creates padding around the thumb */
+	background-color: hsl(var(--secondary));
+	/* Scrollbar thumb color */
+	border-radius: var(--radius);
+	/* Scrollbar thumb border radius */
+	border: 3px solid hsl(var(--background));
+	/* Creates padding around the thumb */
 }
 
 /* Scrollbar styles for dark mode */
 .dark ::-webkit-scrollbar-track {
-	background: hsl(var(--dark-background)); /* Scrollbar track color for dark mode */
+	background: hsl(var(--dark-background));
+	/* Scrollbar track color for dark mode */
 }
 
 .dark ::-webkit-scrollbar-thumb {
-	background-color: hsl(var(--dark-primary)); /* Scrollbar thumb color for dark mode */
+	background-color: hsl(var(--dark-primary));
+	/* Scrollbar thumb color for dark mode */
 }
 
 /* Modern code display scrollbar */
@@ -218,9 +197,11 @@ svg[display="none"] {
 	0% {
 		background-position: 0% 50%;
 	}
+
 	50% {
 		background-position: 100% 50%;
 	}
+
 	100% {
 		background-position: 0% 50%;
 	}

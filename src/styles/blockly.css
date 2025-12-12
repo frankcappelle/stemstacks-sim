@@ -1,0 +1,186 @@
+/* Blockly-specific CSS Variables */
+:root {
+	/* Blockly Variables - Light Mode */
+	--blocklyScrollbarHandle: 214 50% 65%;
+	--blocklyScrollbarBackground: 215 30% 85%;
+	--blocklyFlyoutBackground: 216 35% 75%;
+}
+
+.dark {
+	/* Blockly Variables - Dark Mode */
+	--blocklyScrollbarHandle: 220 30% 20%;
+	--blocklyScrollbarBackground: 220 30% 15%;
+	--blocklyFlyoutBackground: 218 33% 25%;
+}
+
+[data-theme="dark"] {
+	/* Blockly Variables - Dark Mode */
+	--blocklyScrollbarHandle: 220 30% 20%;
+	--blocklyScrollbarBackground: 220 30% 15%;
+	--blocklyFlyoutBackground: 218 33% 25%;
+}
+
+/* Blockly Component Styles */
+.blocklyScrollbarHandle {
+	fill: hsl(var(--blocklyScrollbarHandle));
+}
+
+.blocklyScrollbarBackground {
+	fill: hsl(var(--blocklyScrollbarBackground));
+	opacity: 0.3;
+}
+
+.blocklyFlyoutBackground {
+	fill: hsl(var(--blocklyFlyoutBackground));
+}
+
+.blocklyMainBackground {
+	stroke-width: 1;
+	stroke: hsl(var(--secondary));
+}
+
+/* Blockly Widget Fixes - Prevent double text rendering */
+.blocklyWidgetDiv {
+	/* Reset any inherited text properties that might cause duplication */
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+
+	/* Ensure proper font inheritance */
+	font-family: inherit;
+	font-weight: normal;
+	line-height: normal;
+
+	/* Don't interfere with Blockly's positioning system */
+	/* position: relative; - REMOVED: This interferes with Blockly's positioning */
+}
+
+.blocklyWidgetDiv::before,
+.blocklyWidgetDiv::after {
+	display: none !important;
+}
+
+/* Blockly HTML Input specific fixes */
+.blocklyHtmlInput {
+	/* Reset Tailwind's base layer effects */
+	border: 1px solid #ccc !important;
+	outline: none !important;
+	box-shadow: none !important;
+
+	/* Use more neutral colors that work with Blockly themes */
+	background-color: white !important;
+	color: #000 !important;
+
+	/* Smaller font size to match Blockly's default */
+	font-size: 10pt !important;
+	font-family: sans-serif;
+	font-weight: normal;
+	line-height: 1.2;
+
+	/* Minimal border radius to match Blockly style */
+	border-radius: 2px !important;
+
+	/* Prevent text duplication */
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+
+	/* Minimal padding to match Blockly's compact style */
+	padding: 1px 3px;
+	margin: 0;
+
+	/* Don't interfere with Blockly's positioning system */
+	/* position: relative; - REMOVED: This interferes with Blockly's absolute positioning */
+}
+
+.blocklyHtmlInput::before,
+.blocklyHtmlInput::after {
+	display: none !important;
+}
+
+/* Dark theme specific overrides */
+.dark .blocklyWidgetDiv {
+	color: #fff;
+	/* Ensure same text properties as light theme */
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+	font-family: inherit;
+	font-weight: normal;
+	line-height: normal;
+}
+
+.dark .blocklyHtmlInput {
+	background-color: #2d2d2d !important;
+	color: #fff !important;
+	border-color: #555 !important;
+	/* Ensure same styling properties as light theme */
+	font-size: 10pt !important;
+	font-family: sans-serif;
+	font-weight: normal;
+	line-height: 1.2;
+	border-radius: 2px !important;
+	padding: 1px 3px;
+	margin: 0;
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+}
+
+/* Light theme specific overrides */
+.blocklyWidgetDiv:not(.dark *) {
+	color: #000;
+	/* Ensure same text properties as dark theme */
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+	font-family: inherit;
+	font-weight: normal;
+	line-height: normal;
+}
+
+.blocklyHtmlInput:not(.dark *) {
+	background-color: white !important;
+	color: #000 !important;
+	border-color: #ccc !important;
+	/* Ensure same styling properties as dark theme */
+	font-size: 10pt !important;
+	font-family: sans-serif;
+	font-weight: normal;
+	line-height: 1.2;
+	border-radius: 2px !important;
+	padding: 1px 3px;
+	margin: 0;
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	text-decoration: none !important;
+}
+
+/* Ensure proper focus states for both themes */
+.blocklyHtmlInput:focus {
+	outline: 1px solid #4285f4 !important;
+	outline-offset: 1px;
+	border-color: #4285f4 !important;
+}
+
+/* Dark theme focus state */
+.dark .blocklyHtmlInput:focus {
+	outline: 1px solid #4285f4 !important;
+	outline-offset: 1px;
+	border-color: #4285f4 !important;
+}
+
+/* Light theme focus state */
+.blocklyHtmlInput:not(.dark *):focus {
+	outline: 1px solid #4285f4 !important;
+	outline-offset: 1px;
+	border-color: #4285f4 !important;
+}
+
+/* Override any conflicting Tailwind utilities */
+.blocklyWidgetDiv *,
+.blocklyHtmlInput {
+	box-sizing: border-box;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}

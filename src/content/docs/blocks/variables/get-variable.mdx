@@ -1,0 +1,35 @@
+---
+title: Get Variable
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./get_variable.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Copies the value of a variable to the top of the stack (TOS). The variable's value remains unchanged.
+
+## Preview
+
+<Image src={blockImage} alt="Get Variable block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="my_new_variable" icon="setting">
+    Dynamic dropdown of available variables
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Copy variable value to stack
+    _myVar
+    ```
+  </TabItem>
+</Tabs>

@@ -1,0 +1,15 @@
+internals definitions also serial
+: serial2-type ( a n -- ) Serial2.write drop ;
+: serial2-key ( -- n )
+   begin pause Serial2.available until 0 >r rp@ 1 Serial2.readBytes drop r> ;
+: serial2-key? ( -- n ) Serial2.available ;
+also forth definitions
+: aux-type serial2-type ;
+: aux-key serial2-key ;
+: aux-key? serial2-key? ;
+: uart2 ' aux-type is type ' aux-key is key ' aux-key? is key? ;
+: uart1 ' default-type is type ' default-key is key ' default-key? is key? ;
+
+
+' raw-terminate is terminate
+only forth definitions

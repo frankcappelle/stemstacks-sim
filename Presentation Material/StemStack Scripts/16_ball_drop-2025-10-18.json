@@ -1,0 +1,247 @@
+{
+	"exportDate": "2025-11-10T21:22:51.628Z",
+	"filename": "Untitled Project",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "PUSH-BUTTON",
+						"port_2": "PUSH-BUTTON",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"button_pressed": "1",
+									"port_dropdown": "P1"
+								},
+								"id": "4KP@n{39N;==;`HL?%ol",
+								"next": {
+									"block": {
+										"id": "uQ5TSO@yeTU=:H(MI[I5",
+										"next": {
+											"block": {
+												"fields": {
+													"button_pressed": "1",
+													"port_dropdown": "P2"
+												},
+												"id": "^TT}fEM$wuNt1et7fX$v",
+												"next": {
+													"block": {
+														"id": "),,]gyH@kxOO_l`;VN`;",
+														"next": {
+															"block": {
+																"fields": {
+																	"stack_ops": "SWAP"
+																},
+																"id": "v`!NzqPgt(L,(JKWVm6L",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"mathwords": "- "
+																		},
+																		"id": "IPb6wFbYl,:k~72P.fH/",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"get_number": 108
+																				},
+																				"id": "*yG,RZZ9*+ekdxswrcQ3",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"mathwords": "* "
+																						},
+																						"id": "5)X/Z=k-!hne$Gi3#Oq(",
+																						"next": {
+																							"block": {
+																								"fields": {
+																									"get_number": 100
+																								},
+																								"id": "SEa,zTO|5YrFt;ef]Vu*",
+																								"next": {
+																									"block": {
+																										"fields": {
+																											"mathwords": "/ "
+																										},
+																										"id": "}U4|CG^lGflDPb)g8UZR",
+																										"next": {
+																											"block": {
+																												"fields": {
+																													"stack_ops": "DUP"
+																												},
+																												"id": "~]z4yjPb8YK-?M8IKKly",
+																												"next": {
+																													"block": {
+																														"fields": {
+																															"term_ops": "."
+																														},
+																														"id": "wXFP)-zpEF|Rk5n]TcQx",
+																														"next": {
+																															"block": {
+																																"fields": {
+																																	"term_ops": "CR"
+																																},
+																																"id": "KY.7-H_I|l,n~1pIeTs8",
+																																"next": {
+																																	"block": {
+																																		"fields": {
+																																			"display_ops": "setTextPadding ",
+																																			"padding": "200"
+																																		},
+																																		"id": "7363wqu^SjLHcB7@(+SB",
+																																		"next": {
+																																			"block": {
+																																				"fields": {
+																																					"my_code": "<# #S #>"
+																																				},
+																																				"id": "0w+]Ifj,rs=5*n67frn(",
+																																				"next": {
+																																					"block": {
+																																						"fields": {
+																																							"align": "BC_DATUM",
+																																							"bgcolour": "#000066",
+																																							"fontcolour": "#ffff00",
+																																							"fstyle": "roboto30",
+																																							"xpos": 160,
+																																							"ypos": 200
+																																						},
+																																						"id": "~=#]CYqt^hujm0H##^po",
+																																						"next": {
+																																							"block": {
+																																								"fields": {
+																																									"align": "BC_DATUM",
+																																									"bgcolour": "#000066",
+																																									"fontcolour": "#ff0000",
+																																									"fstyle": "roboto30",
+																																									"printtext": "Milliseconds",
+																																									"xpos": 160,
+																																									"ypos": 240
+																																								},
+																																								"id": "?nz*jc.;heGyNbCTe]~O",
+																																								"next": {
+																																									"block": {
+																																										"fields": {
+																																											"my_code": "clearstack"
+																																										},
+																																										"id": "1#jz3fK!@KMNkt*zBZtl",
+																																										"next": {
+																																											"block": {
+																																												"fields": {
+																																													"ms_delay": 2000
+																																												},
+																																												"id": "e+_~I{gSvwB4L*}cJf8y",
+																																												"type": "ms_delay"
+																																											}
+																																										},
+																																										"type": "manual_entry"
+																																									}
+																																								},
+																																								"type": "display_text"
+																																							}
+																																						},
+																																						"type": "to_lcd"
+																																					}
+																																				},
+																																				"type": "manual_entry"
+																																			}
+																																		},
+																																		"type": "display_ops"
+																																	}
+																																},
+																																"type": "term_ops"
+																															}
+																														},
+																														"type": "term_ops"
+																													}
+																												},
+																												"type": "stack_ops"
+																											}
+																										},
+																										"type": "math_words"
+																									}
+																								},
+																								"type": "math_number"
+																							}
+																						},
+																						"type": "math_words"
+																					}
+																				},
+																				"type": "math_number"
+																			}
+																		},
+																		"type": "math_words"
+																	}
+																},
+																"type": "stack_ops"
+															}
+														},
+														"type": "get_ms_ticks"
+													}
+												},
+												"type": "wait_for_low_function"
+											}
+										},
+										"type": "get_ms_ticks"
+									}
+								},
+								"type": "wait_for_low_function"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"align": "BC_DATUM",
+									"bgcolour": "#000000",
+									"fontcolour": "#ff0000",
+									"fstyle": "roboto24",
+									"printtext": "dist = .5 * 9.8 * time * time",
+									"xpos": 160,
+									"ypos": 90
+								},
+								"id": "q?5`-O2qxd|nasgj_mY*",
+								"type": "display_text"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

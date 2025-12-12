@@ -1,0 +1,25 @@
+---
+title: RFID Select
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./rfid_select_function.png";
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Selects the active RFID port.
+
+## Preview
+
+<Image src={blockImage} alt="RFID Select block" />
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Select RFID on port 5
+    P5 RFIDSelectPort
+    ```
+  </TabItem>
+</Tabs>

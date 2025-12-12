@@ -5,7 +5,22 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
-export const blockType = 'push_button_function';
+/**
+ * @blockName Read Push Button
+ * @blockDescription Reads the state of a push button connected to the specified port.
+ *
+ * @param {field_dropdown} button_pressed - Button number to read
+ *   @options ["PB1", "PB2", "PB3", "PB4"]
+ *   @default "PB1"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read button 1 from selected port
+ * P1 1 readButton
+ */
+
+export const blockType = 'push_button_pushed';
 
 const PORT_NAME = PORT_NAMES.PUSH_BUTTON;
 
@@ -18,10 +33,10 @@ export const blockJsonDefinition = {
 		{
 			name: 'button_pressed',
 			options: [
-				['PB1', '0'],
-				['PB2', '1'],
-				['PB3', '2'],
-				['PB4', '3'],
+				['PB1', '1'],
+				['PB2', '2'],
+				['PB3', '3'],
+				['PB4', '4'],
 			],
 			type: 'field_dropdown',
 		},
@@ -43,7 +58,7 @@ export const blockJsonDefinition = {
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const button_pressed = block.getFieldValue('button_pressed');
-	const code = `${button_pressed}  ${dropdown_ddgc} readButton `;
+	const code = `${dropdown_ddgc} ${button_pressed}  readButton `;
 	return code;
 };
 

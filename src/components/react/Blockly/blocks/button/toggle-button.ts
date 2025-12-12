@@ -7,6 +7,34 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 
 import { TOGGLE_BUTTON_IMAGE } from './_images';
 
+/**
+ * @blockName Toggle Button
+ * @blockDescription Creates a toggle button widget on the TFT screen. The button maintains its state (on/off) after being pressed and can be positioned anywhere with customizable color.
+ *
+ * @param {field_input} value - Internal name/identifier for the toggle button
+ *   @default "tb1"
+ *
+ * @param {field_input} label - Text label displayed on the button
+ *   @default "Toggle"
+ *
+ * @param {field_slider} x_pos - X position of the button on the screen
+ *   @range 0-260
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_slider} y_pos - Y position of the button on the screen
+ *   @range 0-240
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_colour} color - Color of the button (hex format)
+ *   @default #ff0000
+ *
+ * @example
+ * // Create a red toggle button at position (50, 50) with label "Motor"
+ * 0 z" Motor" 50 50 $ff0000 s" buildToggleButton w_tb1" evaluate
+ */
+
 export const blockType = 'toggle_button';
 
 export const blockJsonDefinition = {

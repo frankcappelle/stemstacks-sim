@@ -3,6 +3,21 @@ import { type Block, Blocks } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Create String Variable
+ * @blockDescription Creates a new string variable with an initial text value.
+ *
+ * @param {field_input} my_string - Initial text value for the string
+ *   @default "Text String..."
+ *
+ * @param {field_input} new_string_variable_name - Name for the new string variable
+ *   @default "StringName"
+ *
+ * @example
+ * // Create a string variable named "greeting"
+ * s" Hello" string $greeting
+ */
+
 export const blockType = 'new_string_variable';
 
 export const blockJsonDefinition = {

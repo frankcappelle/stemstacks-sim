@@ -1,0 +1,150 @@
+{
+	"exportDate": "2025-10-25T21:23:25.139Z",
+	"filename": "Untitled Project",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "TEMPERATURE",
+						"port_2": "OLED-DISPLAY",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"OPTION": "0",
+									"port_dropdown": "P1"
+								},
+								"id": "r+PKr-RFQheN],+j#2NX",
+								"next": {
+									"block": {
+										"fields": {
+											"stack_ops": "SWAP"
+										},
+										"id": "WU2bFV97^q9`8u(n#a]R",
+										"next": {
+											"block": {
+												"fields": {
+													"my_code": "<# # # 46 hold #s #> s>z"
+												},
+												"id": "-3aezh#UEZE9f{}5hL)P",
+												"next": {
+													"block": {
+														"fields": {
+															"font": "4",
+															"text_color": "0",
+															"x": 7,
+															"y": 17
+														},
+														"id": "odPlR/s~Kc7a5#Y;cu%g",
+														"next": {
+															"block": {
+																"fields": {
+																	"stack_ops": "DUP"
+																},
+																"id": "I%@oNCO;Da6.gUPlSM)B",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"my_code": "<# # # 46 hold #s #> s>z"
+																		},
+																		"id": "[]iOa)zX_^8jMo]B^Z[G",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"font": "4",
+																					"text_color": "1",
+																					"x": 7,
+																					"y": 17
+																				},
+																				"id": "jkReJzT%|(vpa=ugWRlN",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"ms_delay": 100
+																						},
+																						"id": "*ovD.$b--hoTjQ4|F_Ru",
+																						"type": "ms_delay"
+																					}
+																				},
+																				"type": "oled_print_string_function"
+																			}
+																		},
+																		"type": "manual_entry"
+																	}
+																},
+																"type": "stack_ops"
+															}
+														},
+														"type": "oled_print_string_function"
+													}
+												},
+												"type": "manual_entry"
+											}
+										},
+										"type": "stack_ops"
+									}
+								},
+								"type": "temperature_probe"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P2"
+								},
+								"id": "m4j#57+3;i[IOb|HL|}C",
+								"next": {
+									"block": {
+										"fields": {
+											"get_number": 2000
+										},
+										"id": "qbC9LiC$O908PX!6d+c$",
+										"type": "math_number"
+									}
+								},
+								"type": "oled_select_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

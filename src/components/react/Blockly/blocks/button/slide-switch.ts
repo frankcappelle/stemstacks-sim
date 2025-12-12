@@ -5,18 +5,43 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
 import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils';
 
+/**
+ * @blockName Slide Switch
+ * @blockDescription Creates a slide switch widget on the TFT screen. The switch can be toggled on/off and positioned anywhere on the screen.
+ *
+ * @param {field_input} value - Internal name/identifier for the switch
+ *   @default "ss1"
+ *
+ * @param {field_input} label - Text label displayed below the switch
+ *   @default "SLIDER"
+ *
+ * @param {field_slider} xpos - X position of the switch on the screen
+ *   @range 0-320
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_slider} ypos - Y position of the switch on the screen
+ *   @range 0-320
+ *   @step 1
+ *   @default 0
+ *
+ * @example
+ * // Create a slide switch at position (100, 50) with label "Power"
+ * 0  z" Power" 100 50 s" buildSlideSwitch w_ss1" evaluate
+ */
+
 // Define meter block ID
 export const blockType = 'slide_switch';
 
 export const blockJsonDefinition = {
 	args0: [
 		{
-			name: 'SS_NAME',
+			name: 'value',
 			text: 'ss1',
 			type: 'field_input',
 		},
 		{
-			name: 'SS_LABEL',
+			name: 'label',
 			text: 'SLIDER',
 			type: 'field_input',
 		},
@@ -54,8 +79,8 @@ export const blockJsonDefinition = {
 forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
 	generator.STATEMENT_PREFIX = '';
 
-	const ssName = `w_${block.getFieldValue('SS_NAME')}`;
-	const ssLabel = block.getFieldValue('SS_LABEL');
+	const ssName = `w_${block.getFieldValue('value')}`;
+	const ssLabel = block.getFieldValue('label');
 	const posX = block.getFieldValue('xpos');
 	const posY = block.getFieldValue('ypos');
 
@@ -65,7 +90,7 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const ssLabel: string = block.getFieldValue('SS_LABEL');
+	const ssLabel: string = block.getFieldValue('label');
 	const posX = parseFloat(block.getFieldValue('xpos'));
 	const posY = parseFloat(block.getFieldValue('ypos'));
 	let code = '';

@@ -5,6 +5,17 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName LED Array
+ * @blockDescription Writes data to an LED array connected to the specified port.
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Write to LED array on port
+ * P1 writeLedArray
+ */
+
 export const blockType = 'led_array';
 
 const PORT_NAME = PORT_NAMES.LED_BANK;
@@ -14,14 +25,17 @@ export const dynamicFields = {
 };
 
 export const blockJsonDefinition = {
+	allowedSections: ['Dictionary', 'Setup', 'Loop'],
 	args0: [],
+	category: 'Setup',
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=led%20array',
+	imageUrl: 'https://stemstacks.org/help/images/led-array.png',
 	inputsInline: false,
 	message0: '',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: 'ToolTip Text.',
 	type: blockType,
 };
 

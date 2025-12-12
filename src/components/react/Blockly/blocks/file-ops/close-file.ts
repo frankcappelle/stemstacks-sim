@@ -3,6 +3,15 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Close File
+ * @blockDescription Closes the currently open file on the SD card. Should be called after file operations are complete.
+ *
+ * @example
+ * // Close the current file
+ * _current-file close-file drop
+ */
+
 export const blockType = 'close_file';
 
 export const blockJsonDefinition = {

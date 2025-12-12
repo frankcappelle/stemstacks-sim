@@ -1,0 +1,15 @@
+---
+/**
+ * Block Renderer Page for Documentation
+ * This page renders a single Blockly block for screenshot capture.
+ * Used by the generate-block-images.ts script.
+ * 
+ * Usage: /block-renderer?type=block_type_name
+ */
+import BlocklyLayout from "@/layouts/Blockly.astro";
+import { BlockRenderer } from "@/components/react/BlockRenderer";
+---
+
+<BlocklyLayout title="Block Renderer" description="Block Renderer for Documentation">
+	<BlockRenderer client:only="react" />
+</BlocklyLayout>

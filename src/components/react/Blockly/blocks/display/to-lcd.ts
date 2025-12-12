@@ -3,6 +3,37 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName To LCD
+ * @blockDescription Configures text display settings for LCD output including position, alignment, font style, and colors.
+ *
+ * @param {field_number} xpos - X position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_number} ypos - Y position for the text
+ *   @range 0-300
+ *   @default 20
+ *
+ * @param {field_dropdown} align - Text alignment relative to position
+ *   @options ["Bottom Left", "Bottom Center", "Bottom Right", "Top Left", "Top Center", "Top Right"]
+ *   @default "Bottom Left"
+ *
+ * @param {field_dropdown} fstyle - Font size/style
+ *   @options ["6", "9", "12", "14", "16", "20", "24", "30", "60", "100"]
+ *   @default "6"
+ *
+ * @param {field_colour} fontcolour - Color of the text (hex format)
+ *   @default #ff0000
+ *
+ * @param {field_colour} bgcolour - Background color (hex format)
+ *   @default #000000
+ *
+ * @example
+ * // Display text at position (20, 20) with roboto6 font
+ * roboto6 20 20 $ff0000 $000000 BL_DATUM displayText
+ */
+
 export const blockType = 'to_lcd';
 
 export const blockJsonDefinition = {

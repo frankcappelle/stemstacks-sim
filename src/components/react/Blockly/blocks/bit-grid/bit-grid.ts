@@ -3,6 +3,21 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Bit Grid
+ * @blockDescription Block used to set the bits in a 4x1 LED array. Each bit can be set to on (filled) or off (empty) to create patterns.
+ *
+ * @param {field_bitmap} fieldname - Bitmap field representing the 4x1 LED grid
+ *   @default [[0, 0, 0, 0]]
+ *
+ * @example
+ * // Set all LEDs to on (all bits set to 1)
+ * Set Bits: [[1, 1, 1, 1]]
+ *
+ * @example
+ * // Create a pattern with first and last LEDs on
+ * Set Bits: [[1, 0, 0, 1]]
+ */
 export const blockType = 'bit_grid';
 
 export const blockJsonDefinition = {
@@ -13,7 +28,7 @@ export const blockJsonDefinition = {
 				filled: '#ff0000',
 			},
 			height: 1,
-			name: 'FIELDNAME',
+			name: 'fieldname',
 			type: 'field_bitmap',
 			value: [[0, 0, 0, 0]],
 			width: 4,
@@ -27,7 +42,7 @@ export const blockJsonDefinition = {
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const grid_value = block.getFieldValue('FIELDNAME');
+	const grid_value = block.getFieldValue('fieldname');
 	var code = `${grid_value}`;
 	code = `${code.replace(/,/g, ' ')} `;
 	return code;

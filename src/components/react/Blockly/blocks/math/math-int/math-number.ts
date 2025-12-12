@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Math Number
+ * @blockDescription Pushes a numeric value onto the stack for use in calculations.
+ *
+ * @param {field_number} get_number - The number value to push to stack
+ *   @default 0
+ *
+ * @example
+ * // Push number 42 to stack
+ * 42
+ */
+
 export const blockType = 'math_number';
 
 export const blockJsonDefinition = {

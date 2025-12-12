@@ -1,0 +1,35 @@
+---
+title: My Songs
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./my_songs.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Selects and plays a user-defined song.
+
+## Preview
+
+<Image src={blockImage} alt="My Songs block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="my_new_song" icon="setting">
+    Dynamic list of available songs
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Play selected song "MySong"
+    g_MySong
+    ```
+  </TabItem>
+</Tabs>

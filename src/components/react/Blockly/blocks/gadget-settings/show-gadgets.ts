@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Preview Gadgets
+ * @blockDescription Controls whether gadgets/widgets are visible on the cube display. Toggle to show or hide interface elements.
+ *
+ * @param {field_checkbox} preview - Whether to show gadgets on cube
+ *   @default TRUE
+ *
+ * @example
+ * // Enable gadget preview on cube
+ * flag_TRUE setPreviewGadgets
+ */
+
 export const blockType = 'preview_gadgets';
 
 export const blockJsonDefinition = {

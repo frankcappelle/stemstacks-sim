@@ -1,38 +1,37 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
+/**
+ * @blockName OLED Clear Screen
+ * @blockDescription Clears the OLED display screen.
+ *
+ * @example
+ * // Clear the OLED display
+ * oledCls oledDisplay
+ */
 
 export const blockType = 'oled_cls_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
 
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
 
 export const blockJsonDefinition = {
-	args0: [
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
-	],
+	args0: [],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20clear%20screen%20function',
 	inputsInline: false,
-	message0: 'OLED Clear Screen Port:%1',
+	message0: 'OLED-ClearScreen',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Clear the OLED display screen.',
 	type: blockType,
 };
 
-forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
-	const code = `${dropdown_ddgc}  c@ 1- 4 / 1+ ss_oledcls `;
+forthGenerator.forBlock[blockType] = (_block: Block, _generator: CodeGenerator) => {
+	const code = `oledCls oledDisplay `;
 	return code;
 };
 
@@ -40,18 +39,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

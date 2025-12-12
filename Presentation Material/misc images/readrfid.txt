@@ -1,0 +1,145 @@
+void readRFID() {
+
+  nfc.begin();
+  nfc.SAMConfig();  // configure board to read RFID tags
+  uint8_t success = false;
+  uint8_t uid[] = { 0, 0, 0, 0, 0, 0, 0 };  // Buffer to store the returned UID
+  uint8_t uidLength;                        // Length of the UID (4 or 7 bytes depending on ISO14443A card type)
+
+  // Wait for an ISO14443A type cards (Mifare, etc.).  When one is found
+  // 'uid' will be populated with the UID, and uidLength will indicate
+  // if the uid is 4 bytes (Mifare Classic) or 7 bytes (Mifare Ultralight)
+  success = nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 40);
+
+  if (success) {
+    if (uidLength == 4)
+    {
+      // We probably have a Mifare Classic card ...
+      uint8_t keya[6] = { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF };
+      success = nfc.mifareclassic_AuthenticateBlock(uid, uidLength, 4, 0, keya);
+      if (success)
+      {
+        uint8_t data[16];
+        // Try to read the contents of block 4
+        success = nfc.mifareclassic_ReadDataBlock(4, data);
+        // Serial.println(data[0]);
+        if (success)
+        {
+          switch (data[0]) {
+            case 0x10:
+              tileData = data[1];
+              break;
+            case 0x20:
+              tileData = data[1];
+              calibrate();
+              break;
+            case 0x30:
+              displayMeter();
+              break;
+            case 0x31:
+              displayDigitalMeter();
+              break;
+            case 0x32:
+              eSentence_touchCalibrate();
+              break;
+            case 0x33:
+              andGate();
+              break;
+//            case 0x34:
+//              displayWindMeter();
+//              break;
+          }
+        }
+
+      }
+    }
+  }
+  if (uidLength == 7)
+  {
+    // We probably have a Mifare Ultralight card ...
+    uint8_t data[32];
+    success = nfc.mifareultralight_ReadPage (4, data);
+    //   Serial.println(data[0]);
+    if (success)
+    { switch (data[0]) {
+        case 0x10:
+          tileData = data[1];
+          break;
+        case 0x20:
+          tileData = data[1];
+          calibrate();
+          break;
+        case 0x30:
+          displayMeter();
+          break;
+        case 0x31:
+          displayDigitalMeter();
+          break;
+        case 0x32:
+          eSentence_touchCalibrate();
+          break;
+      }
+
+
+    }
+
+  }
+}
+
+
+============================================================== example
+
+#include <Adafruit_PN532.h>
+
+// ... (setup code for PN532)
+
+void loop() {
+  // ... (code to find and get UID of card)
+
+  uint8_t key universal[6] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; // Default key
+  uint8_t blockNumber = 4;
+  uint8_t data[16];
+
+  // Step 1: Authenticate the sector (sector 1 contains block 4)
+  bool authenticated = nfc.mifareclassic_AuthenticateBlock(uid, uidLength, blockNumber, 1, keyuniversal);
+
+  if (authenticated) {
+    // Step 2: Read the data block if authentication is successful
+    bool success = nfc.mifareclassic_ReadDataBlock(blockNumber, data);
+    
+    if (success) {
+      Serial.print("Block ");
+      Serial.print(blockNumber, DEC);
+      Serial.println(" read successfully:");
+      nfc.PrintHexChar(data, 16); // Print the 16 bytes of data
+    } else {
+      Serial.println("Error reading block.");
+    }
+  } else {
+    Serial.println("Authentication failed.");
+  }
+}
+
+
+=========reading sectors
+
+uint8_t key_sector2[] = {0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5}; // Example key
+uint8_t block_9_data[16];
+
+// Authenticate block 9 to gain access to all of Sector 2
+authenticated = nfc.mifareclassic_AuthenticateBlock(uid, uidLength, 9, 0, key_sector2);
+
+if (authenticated) {
+    // Read block 9 after successful authentication
+    nfc.mifareclassic_ReadDataBlock(9, block_9_data);
+    // ... (do something with the data)
+}
+
+
+
+
+  
+  
+  
+  Y(waitForRFID, PUSH nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, &uid[0], &uidLength);)\
+  Y(getRFIDdata, PUSH (&uid); PUSH (uidLength);)PUSH (&dblock);)\

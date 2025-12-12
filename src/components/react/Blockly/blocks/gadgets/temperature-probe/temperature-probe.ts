@@ -5,6 +5,21 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Temperature Probe
+ * @blockDescription Reads temperature from the selected probe or on-board sensor connected to a port.
+ *
+ * @param {field_dropdown} OPTION - Temperature source selection
+ *   @options ["Probe", "On Board"]
+ *   @default "Probe"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read temperature from probe on selected port
+ * 0 P1 + @ Temperature
+ */
+
 export const blockType = 'temperature_probe';
 
 const PORT_NAME = PORT_NAMES.TEMPERATURE;
@@ -34,7 +49,7 @@ export const blockJsonDefinition = {
 	message0: 'Read Temperature%1From Port%2',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: 'Reads the temperature from the selected probe or on-board sensor.',
 	type: blockType,
 };
 

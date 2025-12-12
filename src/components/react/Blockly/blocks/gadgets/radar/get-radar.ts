@@ -5,6 +5,17 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Get Radar XY
+ * @blockDescription Gets the XY position data from a radar sensor connected to the specified port.
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Get radar XY values from port
+ * P1 drop getRadar 100 ms
+ */
+
 export const blockType = 'get_radar_function';
 
 const PORT_NAME = PORT_NAMES.RADAR;

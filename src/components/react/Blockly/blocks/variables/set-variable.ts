@@ -8,6 +8,17 @@ import { blockType as new_variable_blockID } from '@forth-blockly/blocks/variabl
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName Set Variable
+ * @blockDescription Pops the top of stack (TOS) value and stores it in the selected variable.
+ *
+ * @param {field_dropdown} my_new_variable - Dynamic dropdown of available variables
+ *
+ * @example
+ * // Store TOS value in variable
+ * to _myVar
+ */
+
 export const blockType = 'set_variable';
 
 export const blockJsonDefinition = {

@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName To Variable (Math)
+ * @blockDescription Stores the top of stack value into a named variable.
+ *
+ * @param {field_input} var_name - Name of the variable to store value in
+ *   @default "new_variable"
+ *
+ * @example
+ * // Store TOS value into variable "counter"
+ * TO counter
+ */
+
 export const blockType = 'to_variable';
 
 export const blockJsonDefinition = {

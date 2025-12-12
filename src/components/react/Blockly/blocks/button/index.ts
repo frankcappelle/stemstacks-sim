@@ -9,9 +9,9 @@ import {
 	blockJsonDefinition as slide_switch_blockJsonDefinition,
 } from '@/components/react/Blockly/blocks/button/slide-switch';
 import {
-	blockType as verticle_slide_blockID,
-	blockJsonDefinition as verticle_slide_blockJsonDefinition,
-} from '@/components/react/Blockly/blocks/button/verticle-slide';
+	blockType as vertical_slide_blockID,
+	blockJsonDefinition as vertical_slide_blockJsonDefinition,
+} from '@/components/react/Blockly/blocks/button/vertical-slide';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
@@ -19,7 +19,10 @@ import {
 	blockType as push_button_blockID,
 	blockJsonDefinition as push_button_blockJsonDefinition,
 } from '@forth-blockly/blocks/button/push-button';
-import { blockJsonDefinition as tft_button_blockJsonDefinition } from '@forth-blockly/blocks/button/tft-button';
+import {
+	blockType as tft_button_blockID,
+	blockJsonDefinition as tft_button_blockJsonDefinition,
+} from '@forth-blockly/blocks/button/tft-button';
 import {
 	blockType as toggle_button_blockID,
 	blockJsonDefinition as toggle_button_blockJsonDefinition,
@@ -32,7 +35,7 @@ export const categoryBlocks = [
 	toggle_button_blockJsonDefinition,
 	slide_switch_blockJsonDefinition,
 	horizontal_slide_blockJsonDefinition,
-	verticle_slide_blockJsonDefinition,
+	vertical_slide_blockJsonDefinition,
 ];
 
 export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
@@ -49,6 +52,10 @@ export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		},
 		{
 			kind: 'block',
+			type: tft_button_blockID,
+		},
+		{
+			kind: 'block',
 			type: slide_switch_blockID,
 		},
 		{
@@ -57,7 +64,7 @@ export const BUTTON_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		},
 		{
 			kind: 'block',
-			type: verticle_slide_blockID,
+			type: vertical_slide_blockID,
 		},
 	],
 	icon: SquarePower,

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Content Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main>
+        <h1>Help Content Admin</h1>
+        <div class="message-area" id="message-area"></div>
+
+        <div class="load-section">
+            <input type="text" id="load-block-name" placeholder="Enter block name to edit...">
+            <button id="load-button" type="button">Load Block</button>
+            <button id="new-button" type="button">New Block</button>
+        </div>
+
+        <form id="admin-form">
+            <input type="hidden" id="id" name="id">
+
+            <fieldset>
+                <legend>Core Info</legend>
+                <div class="form-group">
+                    <label for="block_name">Block Name (Required, Unique)</label>
+                    <input type="text" id="block_name" name="block_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="search_keywords">Search Keywords (comma-separated)</label>
+                    <input type="text" id="search_keywords" name="search_keywords" placeholder="e.g., dc-motor, spin, rotate">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Categorization</legend>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="workspace_name">Workspace Name</label>
+                        <input type="text" id="workspace_name" name="workspace_name" placeholder="e.g., DESIGN" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="workspace_img_url">Workspace Image URL</label>
+                        <input type="url" id="workspace_img_url" name="workspace_img_url" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="category1_name">Major Category Name</label>
+                        <input type="text" id="category1_name" name="category1_name" placeholder="e.g., MATH" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category1_img_url">Major Category Image URL</label>
+                        <input type="url" id="category1_img_url" name="category1_img_url" placeholder="https://...">
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="category2_name">Sub-Category Name (Optional)</label>
+                        <input type="text" id="category2_name" name="category2_name" placeholder="e.g., FIXED POINT">
+                    </div>
+                     <div class="form-group">
+                        <label for="category2_img_url">Sub-Category Image URL (Optional)</label>
+                        <input type="url" id="category2_img_url" name="category2_img_url" placeholder="https://...">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Media</legend>
+                <div class="form-group">
+                    <label for="block_image_url">Block Image URL</label>
+                    <input type="url" id="block_image_url" name="block_image_url" placeholder="https://..." required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Content</legend>
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="additional_info">Additional Information</label>
+                    <textarea id="additional_info" name="additional_info" rows="5"></textarea>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Badges</legend>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="is_design_block" name="is_design_block"> Design Block</label>
+                    <label><input type="checkbox" id="is_dictionary" name="is_dictionary"> Dictionary</label>
+                    <label><input type="checkbox" id="is_setup" name="is_setup"> Setup</label>
+                    <label><input type="checkbox" id="is_loop" name="is_loop"> Loop</label>
+                    <label><input type="checkbox" id="is_build_tab" name="is_build_tab"> Build Tab</label>
+                </div>
+            </fieldset>
+
+            <button type="submit" id="save-button">Save Block</button>
+        </form>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>

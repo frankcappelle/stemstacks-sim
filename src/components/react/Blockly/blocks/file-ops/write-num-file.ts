@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Write Number to File
+ * @blockDescription Appends a number from the stack to a CSV file, followed by a comma separator.
+ *
+ * @param {field_input} FILENAME - Name of the CSV file to append to
+ *   @default "test.csv"
+ *
+ * @example
+ * // Append a number to test.csv with comma separator
+ * num>$ s" /sd/test.csv" appendToFile s" ," s" /sd/test.csv" appendToFile
+ */
+
 export const blockType = 'write_num_file';
 
 export const blockJsonDefinition = {

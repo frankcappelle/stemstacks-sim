@@ -1,0 +1,28 @@
+---
+title: My Tasks
+---
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Starts a previously defined task as a concurrent process. Tasks run in parallel with the main program.
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="my_new_task" icon="setting">
+    Dynamic dropdown of available tasks defined in the workspace
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Start the task named "blink" as a concurrent process
+    tasks ' _blink 100 100 task task_blink task_blink start-task
+    ```
+  </TabItem>
+</Tabs>

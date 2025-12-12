@@ -5,6 +5,26 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
 import { TEXT_BOX_IMAGE } from './_images';
 
+/**
+ * @blockName Text Box
+ * @blockDescription Creates a text box widget at the specified position for displaying text content.
+ *
+ * @param {field_input} printtext - The text content to display in the box
+ *   @default "Ola"
+ *
+ * @param {field_number} Xpos - X position of the text box
+ *   @range 0-315
+ *   @default 0
+ *
+ * @param {field_number} Ypos - Y position of the text box
+ *   @range 0-315
+ *   @default 0
+ *
+ * @example
+ * // Create text box with "Hello" at position (10, 20)
+ * {Hello,10,20}
+ */
+
 export const blockType = 'text_box';
 
 export const blockJsonDefinition = {

@@ -3,6 +3,18 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Note
+ * @blockDescription logical representation of a musical note, duration, or octave for a song.
+ *
+ * @param {field_dropdown} note - Note/Duration/Octave selection
+ *   @options ["set Whole Note", "set 3/4 Note", "C", "C#", "D", "Rest", etc.]
+ *
+ * @example
+ * // Select Note C
+ * C
+ */
+
 export const blockType = 'note_function';
 
 export const blockJsonDefinition = {

@@ -7,6 +7,30 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 
 import { GYRO_SCREEN_IMAGE } from './_images';
 
+/**
+ * @blockName Gyro Screen
+ * @blockDescription Creates a gyroscope visualization widget on the TFT screen. Displays orientation data from a gyroscope sensor.
+ *
+ * @param {field_input} value - Internal name/identifier for the gyro screen
+ *   @default "GYRO1"
+ *
+ * @param {field_dropdown} meter_size - Size of the display
+ *   @options ["Small", "Medium", "Large"]
+ *   @default "Small"
+ *
+ * @param {field_slider} pos_x - X position on screen
+ *   @range 0-160
+ *   @default 0
+ *
+ * @param {field_slider} pos_y - Y position on screen
+ *   @range 0-240
+ *   @default 64
+ *
+ * @example
+ * // Create gyro screen at position (0, 64)
+ * 0 64 1.0 s" buildGyroScreen w_GYRO1" evaluate
+ */
+
 // Define meter block ID
 export const blockType = 'gyro_screen';
 

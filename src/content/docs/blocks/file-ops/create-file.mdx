@@ -1,0 +1,42 @@
+---
+title: Create File
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./create_file.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a new file on the SD card with the specified name and access mode.
+
+## Preview
+
+<Image src={blockImage} alt="Create File block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="FILENAME" icon="setting">
+    Name of the file to create
+
+    - **Type:** `field_input`
+    - **Default:** `test.csv`
+  </Card>
+  <Card title="mode" icon="setting">
+    File access mode
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Write Only`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a new CSV file in write-only mode
+    mountsd 0 value _current_file s" test.csv" create-file w/o DROP to _current_file
+    ```
+  </TabItem>
+</Tabs>

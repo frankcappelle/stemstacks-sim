@@ -1,0 +1,54 @@
+---
+title: DC Motor Control
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./dc_motor_control.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Sets the speed and direction of a DC motor connected to the specified port.
+
+## Preview
+
+<Image src={blockImage} alt="DC Motor Control block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="motor" icon="setting">
+    Motor selection
+
+    - **Type:** `field_dropdown`
+    - **Default:** `A`
+  </Card>
+  <Card title="DIRECTION" icon="setting">
+    Motor direction
+
+    - **Type:** `field_dropdown`
+    - **Default:** `STOP`
+  </Card>
+  <Card title="SPEED" icon="setting">
+    Motor speed (0-100)
+
+    - **Type:** `field_number`
+    - **Range:** 0 - 100
+    - **Default:** `0`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set motor A to clockwise at 50% speed
+    P1 0 + 0 + c@ 50 mcpwmSetDuty
+    ```
+  </TabItem>
+</Tabs>

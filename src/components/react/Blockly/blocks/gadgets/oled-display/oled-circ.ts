@@ -1,13 +1,35 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
+/**
+ * @blockName OLED Circle
+ * @blockDescription Draws a circle on the OLED display with specified position, diameter, color, and fill option.
+ *
+ * @param {field_number} XPOS - X coordinate of the center
+ *   @default 0
+ *
+ * @param {field_number} YPOS - Y coordinate of the center
+ *   @default 0
+ *
+ * @param {field_number} DIA - Diameter of the circle
+ *   @default 0
+ *
+ * @param {field_dropdown} COLOR - Circle color
+ *   @options ["White", "Black"]
+ *   @default "White"
+ *
+ * @param {field_dropdown} FILLED - Whether to fill the circle
+ *   @options ["No", "Yes"]
+ *   @default "No"
+ *
+ * @example
+ * // Draw unfilled white circle at 64, 32 with diameter 10
+ * 64 32 10 1 oledCirc oledDisplay
+ */
 
 export const blockType = 'oled_circ_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
 
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
@@ -50,29 +72,26 @@ export const blockJsonDefinition = {
 			],
 			type: 'field_dropdown',
 		},
-		{
-			name: 'NAME2',
-			type: 'input_dummy',
-		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20circle%20function',
 	inputsInline: false,
-	message0: 'OLED-Circle Xpos: %1 Ypos: %2 Dia: %3 %4 Color: %5 Filled: %6 Port:%7',
+	message0: 'OLED-Circle Xpos: %1 Ypos: %2 Dia: %3 %4 Color: %5 Filled: %6',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip:
+		'	Draw a circle on the OLED display with specified position, diameter, color, and fill option.',
 	type: blockType,
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const number_xpos = block.getFieldValue('XPOS');
 	const number_ypos = block.getFieldValue('YPOS');
 	const number_dia = block.getFieldValue('DIA');
 	const colour_color = block.getFieldValue('COLOR');
-	const filled_color = block.getFieldValue('FILLED');
-	const code = `${dropdown_ddgc} c@ 1- 4 / 1+ ${number_xpos} ${number_ypos} ${number_dia} ${number_dia} ${colour_color} ${filled_color} ss_oledEllipse `;
+	const filled_filled = block.getFieldValue('FILLED');
+	const selectedWord = filled_filled === '0' ? 'oledCirc' : 'oledCircF';
+	const code = `${number_xpos} ${number_ypos} ${number_dia} ${colour_color} ${selectedWord} oledDisplay `;
 	return code;
 };
 
@@ -80,18 +99,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

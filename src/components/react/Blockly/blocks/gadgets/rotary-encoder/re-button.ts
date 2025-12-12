@@ -5,6 +5,17 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Rotary Encoder Button
+ * @blockDescription Reads the button state of the rotary encoder on a specific port.
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read encoder button on port
+ * P1 getRotaryEncoderButton
+ */
+
 export const blockType = 're_button_value';
 
 const PORT_NAME = PORT_NAMES.ROTARY_ENCODER;

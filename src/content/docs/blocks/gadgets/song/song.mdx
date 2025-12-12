@@ -1,0 +1,46 @@
+---
+title: Song
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./song_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Defines a song with notes to be played on a speaker connected to the specified port.
+
+## Preview
+
+<Image src={blockImage} alt="Song block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="new_song_name" icon="setting">
+    Name of the song
+
+    - **Type:** `field_input`
+    - **Default:** `My Song`
+  </Card>
+  <Card title="notes" icon="setting">
+    Note blocks that make up the song
+
+    - **Type:** `input_statement`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic speaker port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Define a song named "MySong" with notes
+    : g_MySong forth also music also P1 c@ initTones C4 D4 E4 MUSICCHANNEL ledcDetachPin ;
+    ```
+  </TabItem>
+</Tabs>

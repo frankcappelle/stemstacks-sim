@@ -1,0 +1,64 @@
+---
+title: Toggle Button
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./toggle_button.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a toggle button widget on the TFT screen. The button maintains its state (on/off) after being pressed and can be positioned anywhere with customizable color.
+
+## Preview
+
+<Image src={blockImage} alt="Toggle Button block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="value" icon="setting">
+    Internal name/identifier for the toggle button
+
+    - **Type:** `field_input`
+    - **Default:** `tb1`
+  </Card>
+  <Card title="label" icon="setting">
+    Text label displayed on the button
+
+    - **Type:** `field_input`
+    - **Default:** `Toggle`
+  </Card>
+  <Card title="x_pos" icon="setting">
+    X position of the button on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 260
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+  <Card title="y_pos" icon="setting">
+    Y position of the button on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 240
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+  <Card title="color" icon="setting">
+    Color of the button (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#ff0000`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a red toggle button at position (50, 50) with label "Motor"
+    0 z" Motor" 50 50 $ff0000 s" buildToggleButton w_tb1" evaluate
+    ```
+  </TabItem>
+</Tabs>

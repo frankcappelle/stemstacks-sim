@@ -1,0 +1,115 @@
+{
+	"exportDate": "2025-11-11T15:03:56.157Z",
+	"filename": "Moisture Meter",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "MOISTURE-SENSOR",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"label": "%",
+									"meter_size": "2.0",
+									"pos_x": 0,
+									"pos_y": 64,
+									"scale_end": 100,
+									"scale_start": 0,
+									"value": "M1"
+								},
+								"id": ",bQ2a8lcFG6{Lu6#aK_B",
+								"type": "analog_meter"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1"
+								},
+								"id": "wZ3HYLpcOqn]p3mKQlr3",
+								"next": {
+									"block": {
+										"fields": {
+											"get_number": 100
+										},
+										"id": "LB3+x}-PI_0S8SrKQglQ",
+										"next": {
+											"block": {
+												"fields": {
+													"mathwords": "* "
+												},
+												"id": "!}^6_Xz9NipebQ!ooX)S",
+												"next": {
+													"block": {
+														"fields": {
+															"set_widget_dropdown": "w_M1"
+														},
+														"id": "Ta!B)vzqQ/5;cb057cSp",
+														"next": {
+															"block": {
+																"fields": {
+																	"ms_delay": 100
+																},
+																"id": "dF*;(h+GK)lmk7%[_O$8",
+																"type": "ms_delay"
+															}
+														},
+														"type": "set_widget_words_dropdown"
+													}
+												},
+												"type": "math_words"
+											}
+										},
+										"type": "math_number"
+									}
+								},
+								"type": "moisture_sensor_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

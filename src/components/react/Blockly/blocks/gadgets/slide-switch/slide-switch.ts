@@ -5,6 +5,21 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Read Slide Switch
+ * @blockDescription Reads the state of a slide switch connected to the specified port.
+ *
+ * @param {field_dropdown} slide_switch - Switch number to read
+ *   @options ["SS1", "SS2", "SS3", "SS4"]
+ *   @default "SS1"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Read slide switch 1 from selected port
+ * 1 P1 readSlideSwitch
+ */
+
 export const blockType = 'slide_switch_function';
 
 const PORT_NAME = PORT_NAMES.SLIDE_SWITCH;

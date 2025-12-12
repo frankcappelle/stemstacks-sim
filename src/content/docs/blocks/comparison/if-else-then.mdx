@@ -1,0 +1,46 @@
+---
+title: If Else Then
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./if_else_then.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a conditional branch with both true and false paths. Executes one set of statements if the condition is true, otherwise executes the alternative statements.
+
+## Preview
+
+<Image src={blockImage} alt="If Else Then block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="true_false" icon="setting">
+    Condition check mode
+
+    - **Type:** `field_dropdown`
+    - **Default:** `TRUE?`
+  </Card>
+  <Card title="if_true" icon="setting">
+    Statements to execute when condition is true
+
+    - **Type:** `input_statement`
+  </Card>
+  <Card title="if_false" icon="setting">
+    Statements to execute when condition is false
+
+    - **Type:** `input_statement`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // If condition is true, do action1, else do action2
+    IF action1 ELSE action2 THEN
+    ```
+  </TabItem>
+</Tabs>

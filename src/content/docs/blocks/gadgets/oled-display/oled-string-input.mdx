@@ -1,0 +1,36 @@
+---
+title: OLED String Input
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_string_input.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Provides a string value for OLED display operations.
+
+## Preview
+
+<Image src={blockImage} alt="OLED String Input block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="STRING" icon="setting">
+    The string content
+
+    - **Type:** `field_input`
+    - **Default:** `Hello`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // String literal "Hello"
+    z" Hello"
+    ```
+  </TabItem>
+</Tabs>

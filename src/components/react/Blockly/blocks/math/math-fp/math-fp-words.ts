@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Floating Point Math
+ * @blockDescription Performs floating-point arithmetic operations (+, -, *, /) on values from the stack.
+ *
+ * @param {field_dropdown} fp_math_words - The arithmetic operation to perform
+ *   @options ["f+", "f-", "f*", "f/"]
+ *   @default "f+"
+ *
+ * @example
+ * // Add two floating point values
+ * f+
+ */
+
 export const blockType = 'fp_math_words';
 
 export const blockJsonDefinition = {

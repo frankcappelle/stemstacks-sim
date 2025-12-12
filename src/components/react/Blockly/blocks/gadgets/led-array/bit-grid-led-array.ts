@@ -5,6 +5,20 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Bit Grid LED Array
+ * @blockDescription Writes a bitmap pattern to an LED array connected to a port.
+ *
+ * @param {field_bitmap} FIELDNAME - Bitmap pattern
+ *   @default [0,0,0,0]
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Write pattern to LED array
+ * %0000 P1 writeLedArray
+ */
+
 export const blockType = 'bit_grid_led_array';
 
 const PORT_NAME = PORT_NAMES.LED_BANK;

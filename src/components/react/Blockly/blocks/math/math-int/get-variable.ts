@@ -3,7 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-export const blockType = 'get_variable';
+/**
+ * @blockName Get Variable Value (Math)
+ * @blockDescription Retrieves the value from a named variable and pushes it onto the stack.
+ *
+ * @param {field_input} var_name - Name of the variable to read
+ *   @default "new_variable"
+ *
+ * @example
+ * // Get value from variable "counter"
+ * counter
+ */
+
+export const blockType = 'math_int_get_variable';
 
 export const blockJsonDefinition = {
 	args0: [

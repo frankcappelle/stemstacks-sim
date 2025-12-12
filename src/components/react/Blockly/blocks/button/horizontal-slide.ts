@@ -5,67 +5,50 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
 import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils';
 
+/**
+ * @blockName Horizontal Slider
+ * @blockDescription Creates a horizontal slider widget on the TFT screen. The slider can be positioned anywhere on the screen with customizable name and label.
+ *
+ * @param {field_input} value - Internal name/identifier for the slider
+ *   @default "hs1"
+ *
+ * @param {field_input} HS_LABEL - Text label displayed below the slider
+ *   @default "HSlider"
+ *
+ * @param {field_slider} xpos - X position of the slider on the screen
+ *   @range 0-320
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_slider} ypos - Y position of the slider on the screen
+ *   @range 0-320
+ *   @step 1
+ *   @default 0
+ *
+ * @example
+ * // Create a horizontal slider at position (10, 50) with label "Speed"
+ * z" Speed" 0 10 50  s" buildHslide w_hs1" evaluate
+ */
+
 // Define meter block ID
-export const blockType = 'horizonat_slide';
-
-export const blockJsonDefinition = {
-	args0: [
-		{
-			name: 'SS_NAME',
-			text: 'hs1',
-			type: 'field_input',
-		},
-		{
-			name: 'HS_LABEL',
-			text: 'HSlider',
-			type: 'field_input',
-		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
-		{
-			max: 320,
-			min: 0,
-			name: 'xpos',
-			type: 'field_slider',
-			value: 0,
-		},
-		{
-			max: 320,
-			min: 0,
-			name: 'ypos',
-			type: 'field_slider',
-			value: 0,
-		},
-	],
-	colour: COLOR_MAP.BUTTON.block,
-	helpUrl: '',
-	inputsInline: false,
-	message0: 'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
-
-	nextStatement: [null],
-	previousStatement: [null],
-	tooltip: 'Add a slider with customizable properties',
-	type: blockType,
-};
+export const blockType = 'horizontal_slide';
 
 // Forth code generator
 forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) => {
 	generator.STATEMENT_PREFIX = '';
 
-	const ssName = `w_${block.getFieldValue('SS_NAME').replace(/ /g, '_')}`;
-	const ssLabel = block.getFieldValue('HS_LABEL');
+	const name = `w_${block.getFieldValue('value').replace(/ /g, '_')}`;
+	const label = block.getFieldValue('label');
 	const posX = block.getFieldValue('xpos');
 	const posY = block.getFieldValue('ypos');
 
-	const code = `z" ${ssLabel}" 0 ${posX} ${posY}  s" buildHslide ${ssName}" evaluate \r`;
+	const code = `z" ${label}" 0 ${posX} ${posY}  s" buildHslide ${name}" evaluate \r`;
 	return code;
 };
 
 // Canvas generator
 canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const ssLabel: string = block.getFieldValue('HS_LABEL');
+	const label: string = block.getFieldValue('label');
 	const posX = parseFloat(block.getFieldValue('xpos'));
 	const posY = parseFloat(block.getFieldValue('ypos'));
 
@@ -117,9 +100,66 @@ canvasGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) 
 	code += ',';
 
 	// Draw filled text
-	code += `{"command":"fillText","args":["${ssLabel}",${posX + 50},${posY + 45}]}`;
+	code += `{"command":"fillText","args":["${label}",${posX + 50},${posY + 45}]}`;
 
 	return code;
+};
+
+// Define the block
+Blocks[blockType] = {
+	init: function () {
+		this.jsonInit(blockJsonDefinition);
+		this.onChange = (changeEvent: Events.Abstract) => {
+			if (changeEvent.type === Events.BLOCK_CREATE || changeEvent.type === Events.BLOCK_CHANGE) {
+				handleDynamicDependencies(DYNAMIC_ACTIONS.WIDGET_CHANGE);
+			}
+		};
+		this.destroy = () => {
+			handleDynamicDependencies(DYNAMIC_ACTIONS.WIDGET_CHANGE);
+		};
+	},
+};
+export const blockJsonDefinition = {
+	args0: [
+		{
+			name: 'value',
+			text: 'hs1',
+			type: 'field_input',
+		},
+		{
+			name: 'HS_LABEL',
+			text: 'HSlider',
+			type: 'field_input',
+		},
+		{
+			name: 'NAME',
+			type: 'input_dummy',
+		},
+		{
+			max: 320,
+			min: 0,
+			name: 'xpos',
+			type: 'field_slider',
+			value: 0,
+		},
+		{
+			max: 320,
+			min: 0,
+			name: 'ypos',
+			type: 'field_slider',
+			value: 0,
+		},
+	],
+	colour: COLOR_MAP.BUTTON.block,
+	helpUrl: '	/help?search=horizontal_slide',
+	inputsInline: false,
+	message0: 'Horizontal Slider Name:  %1 Horizontal Slider Label:  %2 %3 Xpos:  %4 Ypos:  %5 ',
+
+	nextStatement: [null],
+	previousStatement: [null],
+	tooltip:
+		'	Create a horizontal slider widget on the screen with specified name, label, and position.',
+	type: blockType,
 };
 
 // Define the block

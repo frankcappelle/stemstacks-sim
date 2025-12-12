@@ -8,6 +8,17 @@ import { blockType as new_task_blockID } from '@forth-blockly/blocks/tasks/new-t
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName My Tasks
+ * @blockDescription Starts a previously defined task as a concurrent process. Tasks run in parallel with the main program.
+ *
+ * @param {field_dropdown} my_new_task - Dynamic dropdown of available tasks defined in the workspace
+ *
+ * @example
+ * // Start the task named "blink" as a concurrent process
+ * tasks ' _blink 100 100 task task_blink task_blink start-task
+ */
+
 export const blockType = 'my_tasks';
 
 export const blockJsonDefinition = {

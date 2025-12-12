@@ -9,6 +9,17 @@ import { blockType as new_string_variable_to_blockID } from '@forth-blockly/bloc
 
 import { $functionWorkspaceRef } from '@forth-state';
 
+/**
+ * @blockName Get String Variable
+ * @blockDescription Retrieves the value of a string variable and pushes it to the stack.
+ *
+ * @param {field_dropdown} my_new_string_variable - Dynamic dropdown of available string variables
+ *
+ * @example
+ * // Get string variable value
+ * $myString
+ */
+
 export const blockType = 'get_string_variable';
 
 export const blockJsonDefinition = {

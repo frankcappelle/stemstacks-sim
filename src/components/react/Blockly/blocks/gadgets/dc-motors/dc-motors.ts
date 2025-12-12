@@ -5,6 +5,29 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName DC Motor Control
+ * @blockDescription Sets the speed and direction of a DC motor connected to the specified port.
+ *
+ * @param {field_dropdown} motor - Motor selection
+ *   @options ["A", "B"]
+ *   @default "A"
+ *
+ * @param {field_dropdown} DIRECTION - Motor direction
+ *   @options ["STOP", "CW", "CCW"]
+ *   @default "STOP"
+ *
+ * @param {field_number} SPEED - Motor speed (0-100)
+ *   @range 0-100
+ *   @default 0
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set motor A to clockwise at 50% speed
+ * P1 0 + 0 + c@ 50 mcpwmSetDuty
+ */
+
 export const blockType = 'dc_motor_control';
 
 const PORT_NAME = PORT_NAMES.DC_MOTOR;
@@ -45,12 +68,12 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '/help?search=dc_motor_control',
 	inputsInline: false,
 	message0: 'Set DC Motor%1%2 Speed%3 At Port%4',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Set the speed of a DC motor connected to the specified port.',
 	type: blockType,
 };
 

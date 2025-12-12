@@ -1,0 +1,175 @@
+{
+	"exportDate": "2025-11-09T19:21:24.296Z",
+	"filename": "8-Light Sensor with servo sun tracker",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "LIGHT-LEVEL",
+						"port_2": "RC-SERVO",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"get_number": 2
+								},
+								"id": "k9}c-~,+~3rJv.iNw,I{",
+								"next": {
+									"block": {
+										"fields": {
+											"light_sensor_dd": "0",
+											"port_dropdown": "P1"
+										},
+										"id": "s;$gS]U{{TW6ecMrN(Cb",
+										"next": {
+											"block": {
+												"fields": {
+													"light_sensor_dd": "1",
+													"port_dropdown": "P1"
+												},
+												"id": "bZB$aZq?jB]NW(zlo;Ds",
+												"next": {
+													"block": {
+														"fields": {
+															"my_code": "deadzone"
+														},
+														"id": "T92[_OhMw6vq_NQ/web,",
+														"next": {
+															"block": {
+																"fields": {
+																	"mathwords": "- "
+																},
+																"id": "hfv4L]K/Ni#?)e~s5(wt",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"max": 160,
+																			"min": 20
+																		},
+																		"id": "*CEb}AW,]Iv~2S4OpaZ9",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"stack_ops": "DUP"
+																				},
+																				"id": "BW]ikX;Qwl|gmgy^djMv",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"port_dropdown": "P2",
+																							"rc_servo": "1"
+																						},
+																						"id": "e+pBT(skWql=.~_BKXA_",
+																						"next": {
+																							"block": {
+																								"fields": {
+																									"ms_delay": 25
+																								},
+																								"id": "uvJwo~iCaUSK0e9Ps!]=",
+																								"type": "ms_delay"
+																							}
+																						},
+																						"type": "rc_servo_stack"
+																					}
+																				},
+																				"type": "stack_ops"
+																			}
+																		},
+																		"type": "set_min_max"
+																	}
+																},
+																"type": "math_words"
+															}
+														},
+														"type": "manual_entry"
+													}
+												},
+												"type": "light_sensor_function"
+											}
+										},
+										"type": "light_sensor_function"
+									}
+								},
+								"type": "math_number"
+							}
+						},
+						"setup": {
+							"block": {
+								"fields": {
+									"get_number": 90
+								},
+								"id": "|*g5wy0o:Xk?!@k@!w+6",
+								"next": {
+									"block": {
+										"fields": {
+											"stack_ops": "DUP"
+										},
+										"id": "zo6qHmzNAw?oOhu$J-BW",
+										"next": {
+											"block": {
+												"fields": {
+													"port_dropdown": "P2",
+													"rc_servo": "1"
+												},
+												"id": "EFij25a:G)NiMZiy6?Rc",
+												"next": {
+													"block": {
+														"fields": {
+															"ms_delay": 300
+														},
+														"id": "}qjKs:%iz0h{w$5#f5m6",
+														"type": "ms_delay"
+													}
+												},
+												"type": "rc_servo_stack"
+											}
+										},
+										"type": "stack_ops"
+									}
+								},
+								"type": "math_number"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

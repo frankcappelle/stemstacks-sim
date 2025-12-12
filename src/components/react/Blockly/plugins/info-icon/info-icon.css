@@ -1,0 +1,16 @@
+/**
+ * Minimal styles for the generic info icon.
+ * The graphic itself is fully provided by configuration.
+ */
+
+.blockly-info-icon-root {
+	cursor: pointer;
+}
+
+.blockly-info-icon-image {
+	pointer-events: none;
+}
+
+.blockly-info-icon-root:focus {
+	outline: none;
+}

@@ -7,6 +7,34 @@ import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils
 
 import { PUSH_BUTTON_IMAGE } from './_images';
 
+/**
+ * @blockName Push Button
+ * @blockDescription Creates a push button widget on the TFT screen. The button can be positioned anywhere on the screen with customizable name, label, position, and color.
+ *
+ * @param {field_input} value - Internal name/identifier for the button
+ *   @default "push button 1"
+ *
+ * @param {field_input} label - Text label displayed on the button
+ *   @default "Push"
+ *
+ * @param {field_slider} x_pos - X position of the button on the screen
+ *   @range 0-260
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_slider} y_pos - Y position of the button on the screen
+ *   @range 0-260
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_colour} color - Color of the button (hex format)
+ *   @default #ff0000
+ *
+ * @example
+ * // Create a red push button at position (50, 100) with label "Push"
+ * z" Push" 50 100 $ff0000  s" buildPushButton  w_push_button_1" evaluate
+ */
+
 export const blockType = 'push_button';
 
 export const blockJsonDefinition = {

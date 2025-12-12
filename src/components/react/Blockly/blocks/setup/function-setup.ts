@@ -2,6 +2,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Function Setup
+ * @blockDescription The main program structure block containing Setup and Loop sections. Setup runs once at start, Loop runs continuously.
+ *
+ * @param {input_statement} setup - Blocks that run once when the program starts
+ *
+ * @param {input_statement} loop - Blocks that run repeatedly in an infinite loop
+ *
+ * @example
+ * // Main program with setup and loop
+ * : main setup_code begin loop_code KEY? if init_ports EXIT THEN again ;
+ */
+
 export const blockType = 'function_setup';
 
 export const blockJsonDefinition = {
@@ -36,7 +49,7 @@ export const blockJsonDefinition = {
 	colour: 225,
 	helpUrl: '',
 	inputsInline: false,
-	message0: ': Setup  %1 %2 ; %3 : Begin %4 %5 Again ; %6',
+	message0: 'Setup  %1 %2 %3 Loop %4 %5 %6',
 	tooltip: '',
 	type: blockType,
 };

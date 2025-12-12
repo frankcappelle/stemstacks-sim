@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Floating Point Compare
+ * @blockDescription Performs floating-point comparison operations on two values from the stack. Returns a boolean flag.
+ *
+ * @param {field_dropdown} fp_math_compare - The comparison operation to perform
+ *   @options ["f=", "f<>", "f>=", "f>", "f<=", "f<", "if", "then", "else"]
+ *   @default "f="
+ *
+ * @example
+ * // Compare if two floating point values are equal
+ * f=
+ */
+
 export const blockType = 'fp_math_comp';
 
 export const blockJsonDefinition = {

@@ -3,6 +3,23 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName If Else Then
+ * @blockDescription Creates a conditional branch with both true and false paths. Executes one set of statements if the condition is true, otherwise executes the alternative statements.
+ *
+ * @param {field_dropdown} true_false - Condition check mode
+ *   @options ["TRUE?", "FALSE?"]
+ *   @default "TRUE?"
+ *
+ * @param {input_statement} if_true - Statements to execute when condition is true
+ *
+ * @param {input_statement} if_false - Statements to execute when condition is false
+ *
+ * @example
+ * // If condition is true, do action1, else do action2
+ * IF action1 ELSE action2 THEN
+ */
+
 export const blockType = 'if_else_then';
 
 export const blockJsonDefinition = {
@@ -10,8 +27,8 @@ export const blockJsonDefinition = {
 		{
 			name: 'true_false',
 			options: [
-				['TRUE?', '0 <> '],
-				['FALSE?', '0 = '],
+				['TRUE?', ' '],
+				['FALSE?', 'invert '],
 			],
 			type: 'field_dropdown',
 		},

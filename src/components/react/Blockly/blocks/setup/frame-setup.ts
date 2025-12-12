@@ -21,6 +21,7 @@ import {
 	PUSH_BUTTON_PORT_IMAGE,
 	RADAR_PORT_IMAGE,
 	REMOTE_SOCKET_PORT_IMAGE,
+	RFID_READER_PORT_IMAGE,
 	ROTARY_ENCODER_PORT_IMAGE,
 	SERVO_PORT_IMAGE,
 	SLIDE_SWITCH_PORT_IMAGE,
@@ -185,7 +186,39 @@ const PORT_OPTIONS = [
 		},
 		MOISTURE_PORT_IMAGE.name,
 	],
+	[
+		{
+			alt: 'RFID Reader',
+			height: 90,
+			src: RFID_READER_PORT_IMAGE.base64,
+			width: 60,
+		},
+		RFID_READER_PORT_IMAGE.name,
+	],
 ];
+
+/**
+ * @blockName Frame Setup
+ * @blockDescription The main setup block for configuring the STEM Stacks hardware frame. Assigns gadgets to the 5 available ports and contains setup code for the TFT display widgets.
+ *
+ * @param {field_checkbox} preview - Whether to show gadgets on the cube display
+ *   @default TRUE
+ *
+ * @param {field_grid_dropdown_base64} port_1 - Gadget type for Port 1
+ *   @options [Temperature, Button, Slide Switch, Light Level, Brick Motor, DC Motor, etc.]
+ *   @default Blank
+ *
+ * @param {field_grid_dropdown_base64} port_2 - Gadget type for Port 2
+ * @param {field_grid_dropdown_base64} port_3 - Gadget type for Port 3
+ * @param {field_grid_dropdown_base64} port_4 - Gadget type for Port 4
+ * @param {field_grid_dropdown_base64} port_5 - Gadget type for Port 5
+ *
+ * @param {input_statement} setup_blocks - Setup blocks for TFT widgets and initialization
+ *
+ * @example
+ * // Initialize with temperature sensor on port 1 and DC motor on port 2
+ * : initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 TEMPERATURE-INIT P2 DCMOTOR-INIT ; initStemStacks
+ */
 
 export const blockType = 'frame_setup';
 

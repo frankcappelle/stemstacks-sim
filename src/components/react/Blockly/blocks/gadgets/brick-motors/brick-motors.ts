@@ -5,6 +5,29 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Brick Motor Control
+ * @blockDescription Sets the speed and direction of a BRICK motor connected to the specified port.
+ *
+ * @param {field_dropdown} MOTOR - Motor selection
+ *   @options ["A", "B"]
+ *   @default "A"
+ *
+ * @param {field_dropdown} DIRECTION - Motor direction
+ *   @options ["STOP", "CW", "CCW"]
+ *   @default "STOP"
+ *
+ * @param {field_number} SPEED - Motor speed (0-100)
+ *   @range 0-100
+ *   @default 0
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set BRICK motor A to clockwise at 50% speed
+ * P1 1 + 0 + c@ 50 mcpwmSetDuty
+ */
+
 export const blockType = 'brick_motor_control';
 
 const PORT_NAME = PORT_NAMES.BRICK_MOTOR;
@@ -14,6 +37,7 @@ export const dynamicFields = {
 };
 
 export const blockJsonDefinition = {
+	allowedSections: ['Dictionary', 'Setup', 'Loop'],
 	args0: [
 		{
 			name: 'MOTOR',
@@ -44,13 +68,15 @@ export const blockJsonDefinition = {
 			type: 'input_dummy',
 		},
 	],
+	category: 'Setup',
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=brick%20motor%20control',
+	imageUrl: 'https://stemstacks.org/help/images/brick-20motor.png',
 	inputsInline: false,
 	message0: 'Set BRICK Motor%1 %2 Speed%3 At Port%4',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: 'ToolTip Text.',
 	type: blockType,
 };
 

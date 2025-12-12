@@ -1,17 +1,42 @@
-import { type Block, Blocks, type CodeGenerator, Events } from 'blockly';
+import { type Block, Blocks, type CodeGenerator } from 'blockly';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
-import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
-
-export const blockType = 'oled_rect_function';
-
-const PORT_NAME = PORT_NAMES.OLED_DISPLAY;
-
 export const dynamicFields = {
 	port_dropdown: 'port_dropdown',
 };
+
+/**
+ * @blockName OLED Rectangle
+ * @blockDescription Draws a rectangle on the OLED display with specified coordinates and color.
+ *
+ * @param {field_number} X - Start X coordinate
+ *   @default 0
+ *
+ * @param {field_number} Y - Start Y coordinate
+ *   @default 0
+ *
+ * @param {field_number} X2 - Width/End X coordinate
+ *   @default 0
+ *
+ * @param {field_number} Y2 - Height/End Y coordinate
+ *   @default 0
+ *
+ * @param {field_dropdown} COLOR - Rectangle color
+ *   @options ["White", "Black"]
+ *   @default "White"
+ *
+ * @param {field_dropdown} FILLED - Whether to fill the rectangle
+ *   @options ["No", "Yes"]
+ *   @default "No"
+ *
+ * @example
+ * // Draw unfilled white rectangle from 10,10 to 50,50
+ * 10 10 50 50 1 oledRect oledDisplay
+ */
+
+export const blockType = 'oled_rect_function';
 
 export const blockJsonDefinition = {
 	args0: [
@@ -51,30 +76,27 @@ export const blockJsonDefinition = {
 			],
 			type: 'field_dropdown',
 		},
-		{
-			name: 'NAME',
-			type: 'input_dummy',
-		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '	/help?search=oled%20draw%20rectangle%20function',
 	inputsInline: false,
-	message0: 'OLED-Rect X1:%1 Y1:%2 X2:%3 Y2:%4 Color:%5 Filled: %6 Port:%7',
+	message0: 'OLED-Rect X1:%1 Y1:%2 X2:%3 Y2:%4 Color:%5 Filled: %6',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip:
+		'	Draw a rectangle on the OLED display with specified start and end positions, color, and fill option.',
 	type: blockType,
 };
 
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
-	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const number_x = block.getFieldValue('X');
 	const number_y = block.getFieldValue('Y');
 	const number_x2 = block.getFieldValue('X2');
 	const number_y2 = block.getFieldValue('Y2');
 	const colour_color = block.getFieldValue('COLOR');
 	const colour_filled = block.getFieldValue('FILLED');
-	const code = `${dropdown_ddgc} c@ 1- 4 / 1+ ${number_x} ${number_y} ${number_x2} ${number_y2} ${colour_color} ${colour_filled} ss_oledRectangle  `;
+	const selectedWord = colour_filled === '0' ? 'oledRect' : 'oledRectF';
+	const code = `${number_x} ${number_y} ${number_x2} ${number_y2} ${colour_color} ${selectedWord} oledDisplay `;
 	return code;
 };
 
@@ -82,18 +104,5 @@ forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) =
 Blocks[blockType] = {
 	init: function () {
 		this.jsonInit(blockJsonDefinition);
-		const portUtils = PortUtils.getInstance();
-
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
-
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
-				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
-			}
-		};
 	},
 };

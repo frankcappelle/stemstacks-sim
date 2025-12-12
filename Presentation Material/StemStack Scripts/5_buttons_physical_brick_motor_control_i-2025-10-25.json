@@ -1,0 +1,152 @@
+{
+	"exportDate": "2025-11-11T13:58:28.906Z",
+	"filename": "5-Buttons Physical Brick Motor Control I",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "PUSH-BUTTON",
+						"port_2": "DC-MOTOR",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"button_pressed": "3",
+									"port_dropdown": "P1"
+								},
+								"id": "kw!8b?Bo7c!4oe{*tLVF",
+								"next": {
+									"block": {
+										"fields": {
+											"true_false": ""
+										},
+										"id": "*`pyW01VQm1^z5o`[?sT",
+										"inputs": {
+											"if_true": {
+												"block": {
+													"fields": {
+														"DIRECTION": "0",
+														"motor": "0",
+														"port_dropdown": "P2",
+														"SPEED": 0
+													},
+													"id": "y$q_yBz4!{+.?mD{I_7T",
+													"type": "dc_motor_control"
+												}
+											}
+										},
+										"next": {
+											"block": {
+												"fields": {
+													"button_pressed": "1",
+													"port_dropdown": "P1"
+												},
+												"id": "r*d3s-,Oeqice_`M+cr`",
+												"next": {
+													"block": {
+														"fields": {
+															"true_false": ""
+														},
+														"id": "7~Xz8J0_jXiDxzAFIwcS",
+														"inputs": {
+															"if_true": {
+																"block": {
+																	"fields": {
+																		"DIRECTION": "0",
+																		"motor": "0",
+																		"port_dropdown": "P2",
+																		"SPEED": 50
+																	},
+																	"id": "vK,g$yUfqnE}~!_lTR9L",
+																	"type": "dc_motor_control"
+																}
+															}
+														},
+														"next": {
+															"block": {
+																"fields": {
+																	"button_pressed": "2",
+																	"port_dropdown": "P1"
+																},
+																"id": ".y)N3?yXxhxc4,uUZZ)F",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"true_false": ""
+																		},
+																		"id": "+;rk$=/OW9d}Q#6yoEhO",
+																		"inputs": {
+																			"if_true": {
+																				"block": {
+																					"fields": {
+																						"DIRECTION": "1",
+																						"motor": "0",
+																						"port_dropdown": "P2",
+																						"SPEED": 50
+																					},
+																					"id": "[apv[4|{3*9_w@fR+~+Z",
+																					"type": "dc_motor_control"
+																				}
+																			}
+																		},
+																		"type": "if_then"
+																	}
+																},
+																"type": "push_button_pushed"
+															}
+														},
+														"type": "if_then"
+													}
+												},
+												"type": "push_button_pushed"
+											}
+										},
+										"type": "if_then"
+									}
+								},
+								"type": "push_button_pushed"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

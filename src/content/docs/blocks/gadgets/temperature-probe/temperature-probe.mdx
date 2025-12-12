@@ -1,0 +1,41 @@
+---
+title: Temperature Probe
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./temperature_probe.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Reads temperature from the selected probe or on-board sensor connected to a port.
+
+## Preview
+
+<Image src={blockImage} alt="Temperature Probe block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="OPTION" icon="setting">
+    Temperature source selection
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Probe`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Read temperature from probe on selected port
+    0 P1 + @ Temperature
+    ```
+  </TabItem>
+</Tabs>

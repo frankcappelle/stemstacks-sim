@@ -5,7 +5,18 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 //import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
-export const blockType = 'bit_grid';
+/**
+ * @blockName Set Radar (Bit Grid)
+ * @blockDescription Sets bits for a 6x6 radar grid display.
+ *
+ * @param {field_bitmap} FIELDNAME - Bitmap pattern
+ *
+ * @example
+ * // Set radar bits
+ * %000000
+ */
+
+export const blockType = 'set_radar_bit_grid';
 
 export const blockJsonDefinition = {
 	args0: [

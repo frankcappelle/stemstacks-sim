@@ -5,6 +5,28 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Stepper Motor
+ * @blockDescription Controls a stepper motor by specifying steps, direction, and speed.
+ *
+ * @param {field_number} steps - Number of steps to move
+ *   @default 0
+ *
+ * @param {field_dropdown} direction - Motor direction
+ *   @options ["CW", "CCW"]
+ *   @default "CW"
+ *
+ * @param {field_dropdown} speed - Motor speed
+ *   @options ["Slow", "Med.", "Fast"]
+ *   @default "Slow"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Move stepper 100 steps clockwise at slow speed
+ * 100 -1 0 P1 g_stepMotor
+ */
+
 export const blockType = 'stepper';
 
 const PORT_NAME = PORT_NAMES.STEP_MOTOR;

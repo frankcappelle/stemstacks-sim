@@ -1,0 +1,325 @@
+{
+	"exportDate": "2025-10-25T13:40:08.746Z",
+	"filename": "11-RADAR with LED Array Multi Detect",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "RADAR",
+						"port_2": "LED-ARRAY",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": false
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"inputs": {
+						"setup_blocks": {
+							"block": {
+								"fields": {
+									"meter_size": "4.0",
+									"pos_x": 0,
+									"pos_y": 0,
+									"value": "RDR1"
+								},
+								"id": "P$CE*l-_apD+Y`SJQU}$",
+								"type": "radar_screen"
+							}
+						}
+					},
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"port_dropdown": "P1"
+								},
+								"id": "m../FapX!gF@qD|kUF}:",
+								"next": {
+									"block": {
+										"fields": {
+											"stack_ops": "DUP"
+										},
+										"id": "6R(5/Ogcg-Z2Kf^G1g$g",
+										"next": {
+											"block": {
+												"fields": {
+													"stack_ops": "ROT"
+												},
+												"id": "P?$061!Il?{?U}eK#Ld;",
+												"next": {
+													"block": {
+														"fields": {
+															"stack_ops": "ROT"
+														},
+														"id": "g22yCP2UY?;3h=.UyVyM",
+														"next": {
+															"block": {
+																"fields": {
+																	"set_widget_dropdown": "w_RDR1"
+																},
+																"id": "2Wa~99h=EqA.xX,S5b+`",
+																"next": {
+																	"block": {
+																		"fields": {
+																			"stack_ops": "DUP"
+																		},
+																		"id": "jWte#JBthnV|NK+3N~j2",
+																		"next": {
+																			"block": {
+																				"fields": {
+																					"get_number": 0
+																				},
+																				"id": "ql:N$BZyYpi8J,3Tr{1H",
+																				"next": {
+																					"block": {
+																						"fields": {
+																							"mathcompare": ">= "
+																						},
+																						"id": "f$:YoS0#0wBtXn]}KyT~",
+																						"next": {
+																							"block": {
+																								"fields": {
+																									"true_false": ""
+																								},
+																								"id": "xZ*)nn*G@GR$LvXi8-E}",
+																								"inputs": {
+																									"if_true": {
+																										"block": {
+																											"fields": {
+																												"FIELDNAME": [[1, 0, 0, 0]],
+																												"port_dropdown": "P2"
+																											},
+																											"id": "^*}~6RB!0mCIqC{RyxNf",
+																											"type": "bit_grid_led_array"
+																										}
+																									}
+																								},
+																								"next": {
+																									"block": {
+																										"fields": {
+																											"stack_ops": "DUP"
+																										},
+																										"id": "^`u@ohE~y/zN-0X8@Xl0",
+																										"next": {
+																											"block": {
+																												"fields": {
+																													"get_number": 1000
+																												},
+																												"id": "b0-`gxH8kl3RX6PRrC}*",
+																												"next": {
+																													"block": {
+																														"fields": {
+																															"mathcompare": ">= "
+																														},
+																														"id": "rT5*73/R+-R{e@3JzQpf",
+																														"next": {
+																															"block": {
+																																"fields": {
+																																	"true_false": ""
+																																},
+																																"id": "n|A1nHmqP4Qt%8SI0U|1",
+																																"inputs": {
+																																	"if_true": {
+																																		"block": {
+																																			"fields": {
+																																				"FIELDNAME": [[0, 1, 0, 0]],
+																																				"port_dropdown": "P2"
+																																			},
+																																			"id": "9J?9se^R]?[Y5=kxqJUK",
+																																			"type": "bit_grid_led_array"
+																																		}
+																																	}
+																																},
+																																"next": {
+																																	"block": {
+																																		"fields": {
+																																			"stack_ops": "DUP"
+																																		},
+																																		"id": "z`:l:bo[k@~[H%;fR{8w",
+																																		"next": {
+																																			"block": {
+																																				"fields": {
+																																					"get_number": 2000
+																																				},
+																																				"id": "P73Ng,(rm4q}}xAu+%5c",
+																																				"next": {
+																																					"block": {
+																																						"fields": {
+																																							"mathcompare": ">= "
+																																						},
+																																						"id": "5;,@:R-klGlg8qxO3weF",
+																																						"next": {
+																																							"block": {
+																																								"fields": {
+																																									"true_false": ""
+																																								},
+																																								"id": "tr4=Rz4;ZZujRhtc]Z+n",
+																																								"inputs": {
+																																									"if_true": {
+																																										"block": {
+																																											"fields": {
+																																												"FIELDNAME": [
+																																													[
+																																														0, 0, 1,
+																																														0
+																																													]
+																																												],
+																																												"port_dropdown": "P2"
+																																											},
+																																											"id": "g7cuIc[fDH@1:^0`iu]9",
+																																											"type": "bit_grid_led_array"
+																																										}
+																																									}
+																																								},
+																																								"next": {
+																																									"block": {
+																																										"fields": {
+																																											"stack_ops": "DUP"
+																																										},
+																																										"id": "]SO`[j0wAv)a?042~,Lm",
+																																										"next": {
+																																											"block": {
+																																												"fields": {
+																																													"get_number": 3000
+																																												},
+																																												"id": "NoY(Sa70MS8lCgC|R95=",
+																																												"next": {
+																																													"block": {
+																																														"fields": {
+																																															"mathcompare": ">= "
+																																														},
+																																														"id": "8kWFm5GGN94fpF4-1iv2",
+																																														"next": {
+																																															"block": {
+																																																"fields": {
+																																																	"true_false": ""
+																																																},
+																																																"id": "ElZD)PwnT|41~]~xPqbS",
+																																																"inputs": {
+																																																	"if_true": {
+																																																		"block": {
+																																																			"fields": {
+																																																				"FIELDNAME": [
+																																																					[
+																																																						0,
+																																																						0,
+																																																						0,
+																																																						1
+																																																					]
+																																																				],
+																																																				"port_dropdown": "P2"
+																																																			},
+																																																			"id": "U,ev;OPglvSKivA$qFiA",
+																																																			"type": "bit_grid_led_array"
+																																																		}
+																																																	}
+																																																},
+																																																"next": {
+																																																	"block": {
+																																																		"fields": {
+																																																			"stack_ops": "DROP"
+																																																		},
+																																																		"id": "eT**r6*8S@mruH[l1wuZ",
+																																																		"type": "stack_ops"
+																																																	}
+																																																},
+																																																"type": "if_then"
+																																															}
+																																														},
+																																														"type": "math_compare"
+																																													}
+																																												},
+																																												"type": "math_number"
+																																											}
+																																										},
+																																										"type": "stack_ops"
+																																									}
+																																								},
+																																								"type": "if_then"
+																																							}
+																																						},
+																																						"type": "math_compare"
+																																					}
+																																				},
+																																				"type": "math_number"
+																																			}
+																																		},
+																																		"type": "stack_ops"
+																																	}
+																																},
+																																"type": "if_then"
+																															}
+																														},
+																														"type": "math_compare"
+																													}
+																												},
+																												"type": "math_number"
+																											}
+																										},
+																										"type": "stack_ops"
+																									}
+																								},
+																								"type": "if_then"
+																							}
+																						},
+																						"type": "math_compare"
+																					}
+																				},
+																				"type": "math_number"
+																			}
+																		},
+																		"type": "stack_ops"
+																	}
+																},
+																"type": "set_widget_words_dropdown"
+															}
+														},
+														"type": "stack_ops"
+													}
+												},
+												"type": "stack_ops"
+											}
+										},
+										"type": "stack_ops"
+									}
+								},
+								"type": "get_radar_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

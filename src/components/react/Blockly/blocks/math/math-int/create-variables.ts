@@ -3,6 +3,21 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Create Variable (Math)
+ * @blockDescription Creates a new variable with a name and initial value for use in math operations.
+ *
+ * @param {field_input} var - Name of the variable
+ *   @default "new_variable"
+ *
+ * @param {field_number} var_value - Initial value for the variable
+ *   @default 0
+ *
+ * @example
+ * // Create variable "counter" with value 0
+ * 0 value counter
+ */
+
 export const blockType = 'create_variables';
 
 export const blockJsonDefinition = {

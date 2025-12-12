@@ -5,6 +5,23 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Rotary Encoder Min Max
+ * @blockDescription Sets the minimum and maximum values for the rotary encoder.
+ *
+ * @param {field_number} min - Minimum value
+ *   @default 0
+ *
+ * @param {field_number} max - Maximum value
+ *   @default 100
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set min to 0 and max to 100
+ * 0 100 setMinMax
+ */
+
 export const blockType = 're_min_max';
 
 const PORT_NAME = PORT_NAMES.ROTARY_ENCODER;

@@ -1,0 +1,91 @@
+{
+	"exportDate": "2025-11-06T22:15:58.758Z",
+	"filename": "socket-remote demo",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "",
+						"port_2": "",
+						"port_3": "REMOTE-SOCKET",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"ONOFF": "1",
+									"port_dropdown": "P3"
+								},
+								"id": "jf[i$|(=R(RbpPFghxVp",
+								"next": {
+									"block": {
+										"fields": {
+											"ms_delay": 3000
+										},
+										"id": "dPzGZCS6%[yX(=etas|9",
+										"next": {
+											"block": {
+												"fields": {
+													"ONOFF": "0",
+													"port_dropdown": "P3"
+												},
+												"id": "Qi(1E(^8$pI,dz}[uQ7K",
+												"next": {
+													"block": {
+														"fields": {
+															"ms_delay": 3000
+														},
+														"id": "{]UwG-``4zpjP.4_#J|{",
+														"type": "ms_delay"
+													}
+												},
+												"type": "remote_socket"
+											}
+										},
+										"type": "ms_delay"
+									}
+								},
+								"type": "remote_socket"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

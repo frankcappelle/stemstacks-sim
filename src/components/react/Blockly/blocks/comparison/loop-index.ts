@@ -3,6 +3,19 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Loop Index
+ * @blockDescription Gets the current loop index value. Use I for the innermost loop, J for the next outer loop, and K for the outermost loop in nested loops.
+ *
+ * @param {field_dropdown} index - The loop index to retrieve
+ *   @options ["I", "J", "K"]
+ *   @default "I"
+ *
+ * @example
+ * // Get the current index value of the innermost loop
+ * I
+ */
+
 export const blockType = 'loop_index';
 
 export const blockJsonDefinition = {

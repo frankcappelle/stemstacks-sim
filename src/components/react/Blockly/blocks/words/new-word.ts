@@ -3,6 +3,20 @@ import { type Block, Blocks, type CodeGenerator } from 'blockly';
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName New Word
+ * @blockDescription Defines a new custom word (function) that can be called from other parts of the program.
+ *
+ * @param {field_input} new_word_name - Name for the new word
+ *   @default "NewWord"
+ *
+ * @param {input_statement} CONTAINER - The statements that make up the word's body
+ *
+ * @example
+ * // Define a word named "add_five" that adds 5 to TOS
+ * : _add_five 5 + ;
+ */
+
 export const blockType = 'new_word';
 
 export const blockJsonDefinition = {

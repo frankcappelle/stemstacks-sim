@@ -5,7 +5,22 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
-export const blockType = 'wait_for_Low_function';
+/**
+ * @blockName Wait For Low
+ * @blockDescription Waits for a low pulse on the specified push button pin.
+ *
+ * @param {field_dropdown} button_pressed - Button pin to wait for
+ *   @options ["PB1", "PB2", "PB3", "PB4"]
+ *   @default "PB1"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Wait for low on PB1
+ * P1 1 waitForLowPulse
+ */
+
+export const blockType = 'wait_for_low_function';
 
 const PORT_NAME = PORT_NAMES.PUSH_BUTTON;
 
@@ -18,10 +33,10 @@ export const blockJsonDefinition = {
 		{
 			name: 'button_pressed',
 			options: [
-				['PB1', '0'],
-				['PB2', '1'],
-				['PB3', '2'],
-				['PB4', '3'],
+				['PB1', '1'],
+				['PB2', '2'],
+				['PB3', '3'],
+				['PB4', '4'],
 			],
 			type: 'field_dropdown',
 		},

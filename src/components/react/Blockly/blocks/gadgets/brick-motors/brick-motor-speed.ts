@@ -5,6 +5,25 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Brick Motor Speed
+ * @blockDescription Sets the speed and direction of a BRICK motor.
+ *
+ * @param {field_dropdown} motor - Motor selection
+ *   @options ["A", "B"]
+ *   @default "A"
+ *
+ * @param {field_dropdown} DIRECTION - Motor direction
+ *   @options ["CW", "CCW"]
+ *   @default "CW"
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Set BRICK motor A speed
+ * P1 0 1 + + 0 + c@ swap mcpwmSetDuty
+ */
+
 export const blockType = 'brick_motor_speed';
 
 const PORT_NAME = PORT_NAMES.BRICK_MOTOR;
@@ -37,12 +56,12 @@ export const blockJsonDefinition = {
 		},
 	],
 	colour: COLOR_MAP.GADGET.block,
-	helpUrl: '',
+	helpUrl: '/help?search=brick%20motor%20speed',
 	inputsInline: false,
 	message0: 'Speed for BRICK Motor%1 %2 At Port%3',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
-	tooltip: '',
+	tooltip: '	Set the speed of a BRICK motor connected to the specified port.',
 	type: blockType,
 };
 

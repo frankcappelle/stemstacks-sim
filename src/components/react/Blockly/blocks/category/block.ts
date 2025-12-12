@@ -4,6 +4,21 @@ import { type JavascriptGenerator, javascriptGenerator } from 'blockly/javascrip
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
+/**
+ * @blockName Block Template
+ * @blockDescription Template/example block showing normal and multiline input fields. Used as a reference for creating new blocks.
+ *
+ * @param {field_input} block_x - Example normal text input
+ *   @default "example_name"
+ *
+ * @param {field_multilinetext} block_y - Example multiline text input
+ *   @default "example_name"
+ *
+ * @example
+ * // Template block output
+ * x = example_name
+ */
+
 export const blockType = 'block';
 
 export const blockJsonDefinition = {

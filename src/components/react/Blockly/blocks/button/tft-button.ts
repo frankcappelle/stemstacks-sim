@@ -5,6 +5,35 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
 import { DYNAMIC_ACTIONS, handleDynamicDependencies } from '@forth-blockly/utils';
 
+/**
+ * @blockName TFT Button
+ * @blockDescription Block used to create a button on a TFT screen. The button can be positioned anywhere on the screen with customizable color and text.
+ *
+ * @param {field_slider} x - X position of the button on the screen
+ *   @range 0-260
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_slider} y - Y position of the button on the screen
+ *   @range 0-240
+ *   @step 1
+ *   @default 0
+ *
+ * @param {field_colour} button_color - Color of the button (hex format)
+ *   @default #ff0000
+ *
+ * @param {field_input} value - Text label displayed on the button
+ *   @default "B0"
+ *
+ * @example
+ * // Create a red button at position (100, 50) with text "Push"
+ * z" Push" 150 50 $ff0000  buildButton get_Push
+ *
+ * @example
+ * // Create a blue button at the top-left corner
+ * z" Start" 0 0 $0000ff  buildButton get_Start
+ */
+
 export const blockType = 'tft_button';
 
 export const blockJsonDefinition = {
@@ -46,7 +75,7 @@ export const blockJsonDefinition = {
 	],
 	colour: COLOR_MAP.BUTTON.block,
 	helpUrl: '',
-	message0: 'X:  %1 Y:  %2 %3 Button Color:  %4 Button Text:  %5 %6',
+	message0: 'TFT Button X:  %1 Y:  %2 %3 Button Color:  %4 Button Text:  %5 %6',
 	nextStatement: [null],
 	previousStatement: [null],
 	tooltip: '',

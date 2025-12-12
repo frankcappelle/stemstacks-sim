@@ -5,6 +5,17 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
+/**
+ * @blockName Rotary Encoder
+ * @blockDescription Gets the position count from a rotary encoder connected to the specified port.
+ *
+ * @param {field_dropdown} port_dropdown - Dynamic port selection
+ *
+ * @example
+ * // Get encoder count from port
+ * encoderCountP1
+ */
+
 export const blockType = 'rotary-encoder_function';
 
 const PORT_NAME = PORT_NAMES.ROTARY_ENCODER;
