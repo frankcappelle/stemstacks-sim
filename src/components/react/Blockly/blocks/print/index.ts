@@ -6,6 +6,7 @@ import {
 	blockType as print_text_blockID,
 	blockJsonDefinition as print_text_blockJsonDefinition,
 } from './print-text';
+import { blockType as text_box_blockID } from './text-box';
 
 // If want to define separately through defineBlocksJsonArray
 export const categoryBlocks = [print_text_blockJsonDefinition];
@@ -17,6 +18,10 @@ export const PRINT_FRAME_TOOLBOX: ForthBlockly.ToolboxCategory = {
 		{
 			kind: 'block',
 			type: print_text_blockID,
+		},
+		{
+			kind: 'block',
+			type: text_box_blockID,
 		},
 	],
 	icon: Monitor,
