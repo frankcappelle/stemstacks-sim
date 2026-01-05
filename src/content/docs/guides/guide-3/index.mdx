@@ -1,0 +1,428 @@
+---
+title: Structure Components
+description: Learn how to use Starlight's structure components - Steps and File Tree for organizing procedural content.
+---
+
+import { Steps, FileTree, Aside, Card, CardGrid, Badge } from '@astrojs/starlight/components';
+
+This guide covers Starlight's structure components that help organize procedural and hierarchical content.
+
+## Steps
+
+The Steps component creates beautifully styled numbered lists for step-by-step instructions.
+
+### Basic Steps
+
+<Steps>
+
+1. **Install the package**
+
+   Run the installation command in your terminal:
+
+   ```bash
+   npm install @astrojs/starlight
+   ```
+
+2. **Configure your project**
+
+   Add Starlight to your Astro configuration:
+
+   ```js
+   import starlight from '@astrojs/starlight';
+
+   export default defineConfig({
+     integrations: [starlight({ title: 'My Docs' })],
+   });
+   ```
+
+3. **Create your first page**
+
+   Add a new MDX file to `src/content/docs/`:
+
+   ```mdx
+   ---
+   title: Welcome
+   ---
+
+   Welcome to my documentation!
+   ```
+
+4. **Start the development server**
+
+   Preview your site locally:
+
+   ```bash
+   npm run dev
+   ```
+
+</Steps>
+
+```mdx
+<Steps>
+
+1. **Install the package**
+
+   Run the installation command...
+
+2. **Configure your project**
+
+   Add Starlight to your config...
+
+3. **Create your first page**
+
+   Add a new MDX file...
+
+4. **Start the development server**
+
+   Preview your site...
+
+</Steps>
+```
+
+### Steps with Rich Content
+
+<Steps>
+
+1. **Choose your framework**
+
+   <CardGrid>
+     <Card title="React" icon="seti:react">
+       For React-based projects
+     </Card>
+     <Card title="Vue" icon="seti:vue">
+       For Vue.js applications
+     </Card>
+   </CardGrid>
+
+2. **Review the requirements**
+
+   <Aside type="caution">
+   Make sure you have Node.js 18+ installed before proceeding.
+   </Aside>
+
+   Check your Node version:
+
+   ```bash
+   node --version
+   ```
+
+3. **Complete the setup** <Badge text="Required" variant="danger" />
+
+   Follow the framework-specific setup instructions in the documentation.
+
+</Steps>
+
+### Multi-Level Steps
+
+<Steps>
+
+1. **Set up your development environment**
+
+   Before starting, ensure you have:
+   - Node.js 18 or later
+   - A code editor (VS Code recommended)
+   - Git installed
+
+2. **Clone and initialize the project**
+
+   ```bash
+   git clone https://github.com/your-repo/my-project
+   cd my-project
+   npm install
+   ```
+
+3. **Configure essential files**
+
+   Update these configuration files:
+
+   - `astro.config.mjs` - Main configuration
+   - `package.json` - Dependencies and scripts
+   - `tsconfig.json` - TypeScript settings
+
+4. **Test your setup**
+
+   Run the test suite to verify everything works:
+
+   ```bash
+   npm test
+   npm run build
+   ```
+
+</Steps>
+
+---
+
+## File Tree
+
+The FileTree component displays directory structures with proper icons and collapsible folders.
+
+### Basic File Tree
+
+<FileTree>
+
+- astro.config.mjs
+- package.json
+- tsconfig.json
+- src/
+  - content/
+    - docs/
+      - index.mdx
+      - getting-started.mdx
+  - components/
+    - Header.astro
+    - Footer.astro
+
+</FileTree>
+
+```mdx
+<FileTree>
+
+- astro.config.mjs
+- package.json
+- tsconfig.json
+- src/
+  - content/
+    - docs/
+      - index.mdx
+      - getting-started.mdx
+  - components/
+    - Header.astro
+    - Footer.astro
+
+</FileTree>
+```
+
+### Highlighted Entries
+
+Highlight important files by wrapping them in bold:
+
+<FileTree>
+
+- src/
+  - content/
+    - config.ts
+    - docs/
+      - **index.mdx** important entry point
+      - guides/
+        - **getting-started.mdx** start here
+        - components.mdx
+  - **astro.config.mjs** main config file
+
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src/
+  - content/
+    - docs/
+      - **index.mdx** important entry point
+
+</FileTree>
+```
+
+### File Tree with Comments
+
+Add comments to explain file purposes:
+
+<FileTree>
+
+- public/
+  - favicon.ico site favicon
+  - robots.txt SEO configuration
+  - og-image.png social sharing image
+- src/
+  - content/
+    - config.ts content collection config
+    - docs/
+      - index.mdx homepage content
+      - guides/ tutorial content
+  - styles/
+    - global.css global styles
+- astro.config.mjs Astro configuration
+- package.json project dependencies
+
+</FileTree>
+
+```mdx
+<FileTree>
+
+- public/
+  - favicon.ico site favicon
+  - robots.txt SEO configuration
+- src/
+  - content/
+    - config.ts content collection config
+
+</FileTree>
+```
+
+### Placeholder Directories
+
+Use `...` to indicate additional content:
+
+<FileTree>
+
+- src/
+  - components/
+    - ui/
+      - Button.astro
+      - Card.astro
+      - ...
+    - layout/
+      - Header.astro
+      - Footer.astro
+      - ...
+  - pages/
+    - index.astro
+    - ...
+
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src/
+  - components/
+    - ui/
+      - Button.astro
+      - ...
+    - layout/
+      - ...
+
+</FileTree>
+```
+
+### Complete Project Structure
+
+Here's an example of a complete Starlight project structure:
+
+<FileTree>
+
+- .github/
+  - workflows/
+    - deploy.yml
+- public/
+  - favicon.svg
+  - social-card.png
+- src/
+  - assets/
+    - logo.svg
+    - hero-image.png
+  - components/
+    - CustomCard.astro
+    - Feature.astro
+  - content/
+    - config.ts
+    - docs/
+      - index.mdx
+      - getting-started/
+        - index.mdx
+        - installation.mdx
+        - configuration.mdx
+      - guides/
+        - index.mdx
+        - components.mdx
+        - styling.mdx
+      - reference/
+        - api.mdx
+        - configuration.mdx
+  - styles/
+    - custom.css
+- .gitignore
+- astro.config.mjs
+- package.json
+- tsconfig.json
+
+</FileTree>
+
+---
+
+## Combining Components
+
+You can combine Steps and FileTree for powerful tutorials:
+
+<Steps>
+
+1. **Create the project structure**
+
+   Your project should look like this:
+
+   <FileTree>
+
+   - src/
+     - content/
+       - docs/
+         - **index.mdx**
+     - components/
+
+   </FileTree>
+
+2. **Add your first component**
+
+   Create a new file at `src/components/MyComponent.astro`:
+
+   ```astro
+   ---
+   export interface Props {
+     title: string;
+   }
+   const { title } = Astro.props;
+   ---
+
+   <div class="my-component">
+     <h2>{title}</h2>
+     <slot />
+   </div>
+   ```
+
+3. **Use the component in your docs**
+
+   Import and use the component in any MDX file:
+
+   ```mdx
+   import MyComponent from '../../components/MyComponent.astro';
+
+   <MyComponent title="Hello World">
+     This is my custom component content!
+   </MyComponent>
+   ```
+
+4. **Verify the final structure**
+
+   <FileTree>
+
+   - src/
+     - content/
+       - docs/
+         - **index.mdx** uses the component
+     - components/
+       - **MyComponent.astro** new component
+
+   </FileTree>
+
+</Steps>
+
+---
+
+## Summary
+
+These structure components help you:
+
+- **Steps**: Create clear, numbered step-by-step instructions
+- **FileTree**: Display directory and file hierarchies visually
+
+<CardGrid>
+  <Card title="Display Components" icon="star">
+    Learn about Asides, Cards, Badges, and Icons in Guide 1.
+  </Card>
+  <Card title="Navigation Components" icon="rocket">
+    Explore Link Buttons, Link Cards, Tabs, and Code in Guide 2.
+  </Card>
+</CardGrid>
+
+<Aside type="tip" title="Best Practices">
+- Use **Steps** for sequential instructions that must be followed in order
+- Use **FileTree** to show project structures and file locations
+- Combine both for comprehensive tutorials
+</Aside>

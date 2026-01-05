@@ -1,0 +1,357 @@
+---
+title: Navigation & Code Components
+description: Learn how to use Starlight's navigation and code components - Link Buttons, Link Cards, Tabs, and Code.
+---
+
+import { LinkButton, LinkCard, CardGrid, Tabs, TabItem, Code, Aside } from '@astrojs/starlight/components';
+
+This guide covers Starlight's navigation and code display components.
+
+## Link Buttons
+
+Link buttons create visually distinct call-to-action links.
+
+### Basic Link Buttons
+
+<LinkButton href="/guides/">View Guides</LinkButton>
+
+```mdx
+<LinkButton href="/guides/">View Guides</LinkButton>
+```
+
+### Button Variants
+
+Three variants are available for different emphasis levels:
+
+<LinkButton href="/guides/" variant="primary">Primary Action</LinkButton>
+<LinkButton href="/guides/" variant="secondary">Secondary Action</LinkButton>
+<LinkButton href="/guides/" variant="minimal">Minimal Link</LinkButton>
+
+```mdx
+<LinkButton href="/guides/" variant="primary">Primary</LinkButton>
+<LinkButton href="/guides/" variant="secondary">Secondary</LinkButton>
+<LinkButton href="/guides/" variant="minimal">Minimal</LinkButton>
+```
+
+### Buttons with Icons
+
+Add icons to enhance visual appeal:
+
+<LinkButton href="/guides/" icon="rocket">
+  Get Started
+</LinkButton>
+
+<LinkButton href="/guides/" icon="document" variant="secondary">
+  Read Docs
+</LinkButton>
+
+<LinkButton href="/guides/" icon="external" iconPlacement="end">
+  External Link
+</LinkButton>
+
+```mdx
+<LinkButton href="/guides/" icon="rocket">
+  Get Started
+</LinkButton>
+
+<LinkButton href="/guides/" icon="external" iconPlacement="end">
+  External Link
+</LinkButton>
+```
+
+### Button Sizes
+
+<LinkButton href="/guides/" size="small">Small</LinkButton>
+<LinkButton href="/guides/" size="medium">Medium</LinkButton>
+<LinkButton href="/guides/" size="large">Large</LinkButton>
+
+```mdx
+<LinkButton href="/guides/" size="small">Small</LinkButton>
+<LinkButton href="/guides/" size="medium">Medium</LinkButton>
+<LinkButton href="/guides/" size="large">Large</LinkButton>
+```
+
+---
+
+## Link Cards
+
+Link cards display links prominently as clickable cards.
+
+### Basic Link Card
+
+<LinkCard
+  title="Getting Started Guide"
+  href="/guides/"
+/>
+
+```mdx
+<LinkCard
+  title="Getting Started Guide"
+  href="/guides/"
+/>
+```
+
+### Link Card with Description
+
+<LinkCard
+  title="Component Reference"
+  description="Explore all available Starlight components and learn how to use them effectively."
+  href="/guides/"
+/>
+
+```mdx
+<LinkCard
+  title="Component Reference"
+  description="Explore all available Starlight components."
+  href="/guides/"
+/>
+```
+
+### Grouped Link Cards
+
+Use CardGrid to display multiple link cards:
+
+<CardGrid>
+  <LinkCard
+    title="Installation"
+    description="Set up your Starlight project"
+    href="/guides/"
+  />
+  <LinkCard
+    title="Configuration"
+    description="Customize your site settings"
+    href="/guides/"
+  />
+  <LinkCard
+    title="Deployment"
+    description="Deploy to production"
+    href="/guides/"
+  />
+  <LinkCard
+    title="Troubleshooting"
+    description="Common issues and solutions"
+    href="/guides/"
+  />
+</CardGrid>
+
+```mdx
+<CardGrid>
+  <LinkCard title="Installation" href="/guides/" />
+  <LinkCard title="Configuration" href="/guides/" />
+  <LinkCard title="Deployment" href="/guides/" />
+  <LinkCard title="Troubleshooting" href="/guides/" />
+</CardGrid>
+```
+
+---
+
+## Tabs
+
+Create tabbed interfaces to organize related content.
+
+### Basic Tabs
+
+<Tabs>
+  <TabItem label="npm">
+    ```bash
+    npm install @astrojs/starlight
+    ```
+  </TabItem>
+  <TabItem label="pnpm">
+    ```bash
+    pnpm add @astrojs/starlight
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```bash
+    yarn add @astrojs/starlight
+    ```
+  </TabItem>
+</Tabs>
+
+```mdx
+<Tabs>
+  <TabItem label="npm">
+    npm install @astrojs/starlight
+  </TabItem>
+  <TabItem label="pnpm">
+    pnpm add @astrojs/starlight
+  </TabItem>
+  <TabItem label="yarn">
+    yarn add @astrojs/starlight
+  </TabItem>
+</Tabs>
+```
+
+### Tabs with Icons
+
+<Tabs>
+  <TabItem label="Code" icon="document">
+    View and edit the source code.
+  </TabItem>
+  <TabItem label="Preview" icon="laptop">
+    See the live preview of your changes.
+  </TabItem>
+  <TabItem label="Settings" icon="setting">
+    Configure build and deployment options.
+  </TabItem>
+</Tabs>
+
+```mdx
+<Tabs>
+  <TabItem label="Code" icon="document">...</TabItem>
+  <TabItem label="Preview" icon="laptop">...</TabItem>
+  <TabItem label="Settings" icon="setting">...</TabItem>
+</Tabs>
+```
+
+### Synchronized Tabs
+
+Use `syncKey` to sync tab selection across multiple tab groups:
+
+<Tabs syncKey="language">
+  <TabItem label="JavaScript">
+    ```js
+    console.log('Hello, World!');
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    print('Hello, World!')
+    ```
+  </TabItem>
+  <TabItem label="Rust">
+    ```rust
+    fn main() {
+        println!("Hello, World!");
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+Here's another example with the same `syncKey`:
+
+<Tabs syncKey="language">
+  <TabItem label="JavaScript">
+    ```js
+    const sum = (a, b) => a + b;
+    ```
+  </TabItem>
+  <TabItem label="Python">
+    ```python
+    def sum(a, b):
+        return a + b
+    ```
+  </TabItem>
+  <TabItem label="Rust">
+    ```rust
+    fn sum(a: i32, b: i32) -> i32 {
+        a + b
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+```mdx
+<Tabs syncKey="language">
+  <TabItem label="JavaScript">...</TabItem>
+  <TabItem label="Python">...</TabItem>
+  <TabItem label="Rust">...</TabItem>
+</Tabs>
+```
+
+---
+
+## Code Component
+
+The Code component displays syntax-highlighted code with dynamic content.
+
+### Basic Code
+
+export const jsCode = `function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+
+console.log(greet('World'));`;
+
+<Code code={jsCode} lang="js" title="greeting.js" />
+
+```mdx
+export const jsCode = `function greet(name) {
+  return \`Hello, \${name}!\`;
+}`;
+
+<Code code={jsCode} lang="js" title="greeting.js" />
+```
+
+### Code with Line Highlighting
+
+export const highlightCode = `const config = {
+  title: 'My Site',
+  description: 'A great documentation site',
+  theme: 'dark',
+  sidebar: ['getting-started', 'components', 'api'],
+};
+
+export default config;`;
+
+<Code 
+  code={highlightCode} 
+  lang="js" 
+  title="config.js"
+  mark={['title', 'description']}
+/>
+
+```mdx
+<Code 
+  code={highlightCode} 
+  lang="js" 
+  title="config.js"
+  mark={['title', 'description']}
+/>
+```
+
+### Code with Frame
+
+export const terminalCode = `npm install @astrojs/starlight
+npm run dev`;
+
+<Code code={terminalCode} lang="bash" frame="terminal" />
+
+```mdx
+<Code code={terminalCode} lang="bash" frame="terminal" />
+```
+
+### Code with Line Numbers
+
+export const numberedCode = `import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'My Docs',
+    }),
+  ],
+});`;
+
+<Code 
+  code={numberedCode} 
+  lang="js" 
+  title="astro.config.mjs" 
+/>
+
+---
+
+## Summary
+
+These navigation and code components help you:
+
+- **Link Buttons**: Create prominent call-to-action buttons
+- **Link Cards**: Display navigational links as cards
+- **Tabs**: Organize content into switchable panels
+- **Code**: Display dynamic, highlighted code snippets
+
+<Aside type="tip" title="Next Steps">
+Continue to the next guide to learn about structure components like Steps and File Tree!
+</Aside>

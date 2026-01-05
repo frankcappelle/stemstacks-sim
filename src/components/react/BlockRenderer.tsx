@@ -45,12 +45,13 @@ export function BlockRenderer() {
 			return;
 		}
 
-		if (!containerRef.current) return;
+		const container = containerRef.current;
+		if (!container) return;
 
 		const initWorkspace = async () => {
 			try {
 				// Create minimal workspace
-				const workspace = Blockly.inject(containerRef.current!, {
+				const workspace = Blockly.inject(container, {
 					move: { drag: false, scrollbars: false, wheel: false },
 					readOnly: false,
 					renderer: 'geras',

@@ -6,6 +6,8 @@ import { forthGenerator } from '@forth-blockly/code-generator';
 /**
  * @blockName Bit Grid
  * @blockDescription Block used to set the bits in a 4x1 LED array. Each bit can be set to on (filled) or off (empty) to create patterns.
+ * This is a second line to demonstrate multiline description support.
+ * This is a third line to demonstrate multiline description support.
  *
  * @param {field_bitmap} fieldname - Bitmap field representing the 4x1 LED grid
  *   @default [[0, 0, 0, 0]]

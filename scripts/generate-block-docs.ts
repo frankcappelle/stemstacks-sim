@@ -135,8 +135,10 @@ function extractJSDocComments(content: string): JSDocDocumentation | null {
 
 	let currentParam: ParamDoc | null = null;
 	let currentExample: string[] = [];
+	let currentDescription: string[] = [];
 	let inExample = false;
 	let inParam = false;
+	let inDescription = false;
 
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
@@ -147,10 +149,39 @@ function extractJSDocComments(content: string): JSDocDocumentation | null {
 			continue;
 		}
 
-		// Parse @blockDescription
+		// Parse @blockDescription (multiline support)
 		if (line.startsWith('@blockDescription')) {
-			result.description = line.substring('@blockDescription'.length).trim();
+			// Save any previous description if exists
+			if (inDescription && currentDescription.length > 0) {
+				result.description = currentDescription.join('  \n');
+				currentDescription = [];
+			}
+			inDescription = true;
+			// Get the inline description text if present
+			const descText = line.substring('@blockDescription'.length).trim();
+			if (descText) {
+				currentDescription.push(descText);
+			}
 			continue;
+		}
+
+		// Collect description lines (continue until we hit another tag)
+		if (inDescription) {
+			if (line.startsWith('@')) {
+				// End of description, start of new tag
+				if (currentDescription.length > 0) {
+					result.description = currentDescription.join('  \n');
+					currentDescription = [];
+				}
+				inDescription = false;
+				// Don't continue - let the line be processed by other handlers
+			} else if (line !== '' || currentDescription.length > 0) {
+				// Include non-empty lines or empty lines if we already have content
+				currentDescription.push(line);
+				continue;
+			} else {
+				continue;
+			}
 		}
 
 		// Parse @param
@@ -302,6 +333,11 @@ function extractJSDocComments(content: string): JSDocDocumentation | null {
 	// Save last example if exists
 	if (inExample && currentExample.length > 0) {
 		result.examples!.push(currentExample.join('\n'));
+	}
+
+	// Save last description if exists
+	if (inDescription && currentDescription.length > 0) {
+		result.description = currentDescription.join('  \n');
 	}
 
 	// Return null if no documentation found (require at least blockName or description)
