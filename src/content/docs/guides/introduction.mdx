@@ -1,0 +1,22 @@
+---
+title: StemStacks Overview
+description: Background and procedures for the StemStacks learning system.
+sidebar:
+  order: 0
+---
+
+StemStacks is a physical computing learning system designed for middle and high school students. It consists of two main elements: the StemStacks software (a web-based programming interface) and the StemCubes hardware controller.
+
+The software uses a Blockly-based interface where students drag and drop "puzzle pieces" to generate Forth code. This code is then interpreted and executed by the StemCubes controller.
+
+How it Works:
+
+Design: In the "Design" tab, users configure the system by selecting Widgets and Gadgets.
+
+Widgets are virtual interface elements on the screen, such as meters, buttons, sliders, and indicators. Each widget is customizable; for example, a meter can be labeled and assigned minimum and maximum values.
+
+Gadgets are physical hardware devices plugged into the controller's four RJ-45 ports. Input gadgets include sensors (temperature, humidity, barometric, radar, TOF, buttons, and switches). Output gadgets include DC motor controllers, LED arrays, RC servo motors, and sound emitters.
+
+Build: Once configured, these components become available in the "Build" tab. Here, students drag blocks into "Setup" or "Loop" sections to create logic. For example, a script could read a temperature probe, compare it to a preset value, and activate a cooling fan if necessary.
+
+Run: The visual blocks are translated into Forth code and downloaded to the StemCube. The program is stored in flash memory and runs on startup, allowing the StemCube to operate independently until a new program is uploaded.
