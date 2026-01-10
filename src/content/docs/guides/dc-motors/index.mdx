@@ -1,0 +1,91 @@
+---
+title: DC Motors
+description: Learn how to control DC motors with StemStacks to build moving projects.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import blockImage from '../../blocks/gadgets/dc-motors/dc_motor_control.png';
+import delayImage from '../../blocks/timers/ms_delay.png';
+import setupImage from '../../assets/block-function_setup-dc_motor.webp';
+
+**DC Motors** are the muscles of your robot! They turn electrical energy into rotary motion, allowing you to build fans, cars, cranes, and anything else that spins or moves.
+
+## What is a DC Motor?
+
+Think of a DC motor like a merry-go-round. When you push a merry-go-round, it spins. In a motor, electricity does the pushing! The more electricity you give it (speed), the faster it spins. You can also push it the other way to make it spin backwards (direction).
+
+<Aside type="note" title="Did you know?">
+  DC stands for **Direct Current**. This means the electricity flows in one direction, like water in a river.
+</Aside>
+
+## Hardware Setup
+
+Connecting a DC Motor to your StemStacks board is easy.
+
+1.  **Locate Ports**: Find the **Ports 1-4** on your StemStacks controller. These are essentially the same ports used for sensors.
+2.  **Connect**: Plug the **RJ-45 connector** of your motor driver or motor into one of these ports.
+3.  **Secure**: The tab on the connector should click when fully inserted.
+
+<Aside type="caution">
+  Do not force the connector. It's designed to fit only one way!
+</Aside>
+
+## Controlling the Motor
+
+To control the motor, we use the **DC Motor Control** block found in the **Gadgets > DC Motors** category.
+
+<Image src={blockImage} alt="DC Motor Control Block" />
+
+### The Block Parameters
+
+<CardGrid>
+  <Card title="Motor Port" icon="setting">
+    Selects which port the motor is connected to (**Port 1**, **Port 2**, **Port 3**, or **Port 4**).
+  </Card>
+  <Card title="Direction" icon="rocket">
+    **Clockwise (CW)**, **Counter-Clockwise (CCW)**, or **Stop**.
+  </Card>
+  <Card title="Speed" icon="laptop">
+    How fast the motor spins, from **0** (off) to **100** (max speed).
+  </Card>
+</CardGrid>
+
+### Example Activity: The Fan
+
+Let's make a simple fan that turns on for 3 seconds and then stops.
+
+```js
+// 1. Turn Motor on Port 1 Clockwise at Speed 100
+Motor: 1, Direction: CW, Speed: 100
+
+// 2. Wait for 3000 ms (3 seconds)
+Wait: 3000 ms
+
+// 3. Stop the motor
+Motor: 1, Direction: STOP, Speed: 0
+
+// 4. Wait for 1000 ms (1 second) before restarting
+Wait: 1000 ms
+```
+
+1.  Drag out a **DC Motor Control** block. Select Port **1**, set Direction to **CW**, Speed **100**.
+    <Image src={blockImage} alt="Motor CW Block" />
+
+2.  Add a **Millisecond Delay** block (from Timers). Set it to **3000** (3 seconds).
+    <Image src={delayImage} alt="Delay Block" />
+
+3.  Add another **DC Motor Control** block. Select Port **1**, set Direction to **STOP**.
+    <Image src={blockImage} alt="Motor Stop Block" />
+
+4.  Add another **Millisecond Delay** block. Set it to **1000** (1 second).
+    <Image src={delayImage} alt="Delay Block" />
+
+5.  **Final Step**: Ensure all these blocks are placed inside your main **Setup/Loop** block.
+    <Image src={setupImage} alt="Complete Fan Program" />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+Can you make the motor spin one way for 2 seconds, stop for 1 second, and then spin the *other* way for 2 seconds?
+</Aside>
