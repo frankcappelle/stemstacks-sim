@@ -1,0 +1,139 @@
+{
+	"exportDate": "2026-01-11T21:03:25.465Z",
+	"filename": "Untitled Project",
+	"frameWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"fields": {
+						"port_1": "SPEAKER",
+						"port_2": "",
+						"port_3": "",
+						"port_4": "",
+						"port_5": "",
+						"preview": true
+					},
+					"id": "uMKqh`jr)@iw6C9VLU}{",
+					"movable": false,
+					"type": "frame_setup",
+					"x": 163,
+					"y": 163
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"functionWorkspace": {
+		"blocks": {
+			"blocks": [
+				{
+					"deletable": false,
+					"id": "uMKqh`jr)@iw6C9VLU",
+					"inputs": {
+						"newwords": {
+							"block": {
+								"fields": {
+									"new_song_name": "My Song",
+									"port_dropdown": ""
+								},
+								"id": "-/Ux7pi*Cw[5E!:m$T).",
+								"inputs": {
+									"notes": {
+										"block": {
+											"fields": {
+												"note": ".|"
+											},
+											"id": "#yLn#G~HHMDuLu(m{h@{",
+											"next": {
+												"block": {
+													"fields": {
+														"note": "OCT3 "
+													},
+													"id": "()-*{c[)xCEk6U60:!J6",
+													"next": {
+														"block": {
+															"fields": {
+																"note": "C"
+															},
+															"id": ":Nc[wosooZvp0D]bnmz0",
+															"next": {
+																"block": {
+																	"fields": {
+																		"note": "D"
+																	},
+																	"id": "d6@tDJ,z.*@+MEI+?NxE",
+																	"next": {
+																		"block": {
+																			"fields": {
+																				"note": "E"
+																			},
+																			"id": "AjutYL?hA%{ICz|%]AXl",
+																			"next": {
+																				"block": {
+																					"fields": {
+																						"note": "F"
+																					},
+																					"id": "P[FZzin|C0IlzLD)UD+b",
+																					"type": "note_function"
+																				}
+																			},
+																			"type": "note_function"
+																		}
+																	},
+																	"type": "note_function"
+																}
+															},
+															"type": "note_function"
+														}
+													},
+													"type": "note_function"
+												}
+											},
+											"type": "note_function"
+										}
+									}
+								},
+								"type": "song_function"
+							}
+						}
+					},
+					"movable": false,
+					"type": "new_words_function_setup",
+					"x": 100,
+					"y": 150
+				},
+				{
+					"deletable": false,
+					"id": "F+67UanLGDo5my:%8+ll",
+					"inputs": {
+						"loop": {
+							"block": {
+								"fields": {
+									"my_new_song": "g_My_Song"
+								},
+								"id": "S$hGlq]SFU*7_oor)ogB",
+								"next": {
+									"block": {
+										"fields": {
+											"ms_delay": 1000
+										},
+										"id": ";s3Y6tKn__2_nS0;m2//",
+										"type": "ms_delay"
+									}
+								},
+								"type": "my_songs"
+							}
+						}
+					},
+					"movable": false,
+					"type": "function_setup",
+					"x": 700,
+					"y": 150
+				}
+			],
+			"languageVersion": 0
+		}
+	},
+	"version": "1.0"
+}

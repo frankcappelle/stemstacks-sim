@@ -1,0 +1,60 @@
+src\components\react\workspace\CodeDisplay.tsx:78:3 lint/a11y/noStaticElementInteractions ━━━━━━━━━━
+
+  × Static Elements should not be interactive.
+  
+    77 │ 	return (
+  > 78 │ 		<div
+       │ 		^^^^
+  > 79 │ 			className="border bg-card shadow-sm h-full flex flex-col transition-all duration-300 hover:shadow-md relative"
+  > 80 │ 			onContextMenu={handleContextMenu}
+  > 81 │ 		>
+       │ 		^
+    82 │ 			<ScrollArea className="h-full w-full overflow-auto rounded-lg bg-muted/30 p-3 text-sm font-mono whitespace-break-spaces">
+    83 │ 				<div className="absolute bottom-0 right-0 p-3 z-10">
+  
+  i To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
+  
+
+src\components\react\workspace\CodeDisplay.tsx:111:6 lint/a11y/noStaticElementInteractions ━━━━━━━━━━
+
+  × Static Elements should not be interactive.
+  
+    109 │ 					style={{ left: contextMenu.x, top: contextMenu.y }}
+    110 │ 				>
+  > 111 │ 					<div
+        │ 					^^^^
+  > 112 │ 						className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
+  > 113 │ 						onClick={handleSaveToFile}
+  > 114 │ 					>
+        │ 					^
+    115 │ 						<Download className="mr-2 h-4 w-4" />
+    116 │ 						<span>Save to Forth File</span>
+  
+  i To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
+  
+
+src\components\react\workspace\CodeDisplay.tsx:111:6 lint/a11y/useKeyWithClickEvents ━━━━━━━━━━━━━━━
+
+  × Enforce to have the onClick mouse event with the onKeyUp, the onKeyDown, or the onKeyPress keyboard event.
+  
+    109 │ 					style={{ left: contextMenu.x, top: contextMenu.y }}
+    110 │ 				>
+  > 111 │ 					<div
+        │ 					^^^^
+  > 112 │ 						className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
+  > 113 │ 						onClick={handleSaveToFile}
+  > 114 │ 					>
+        │ 					^
+    115 │ 						<Download className="mr-2 h-4 w-4" />
+    116 │ 						<span>Save to Forth File</span>
+  
+  i Actions triggered using mouse events should have corresponding keyboard events to account for keyboard-only navigation.
+  
+
+Checked 1 file in 12ms. No fixes applied.
+Found 3 errors.
+check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Some errors were emitted while running checks.
+  
+

@@ -1,0 +1,91 @@
+---
+title: Using Brick Motors
+description: Learn how to control Brick Motors (compatible with Brick Building kits) using StemStacks.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import blockImage from '../../blocks/gadgets/brick-motors/brick_motor_control.png';
+import delayImage from '../../blocks/timers/ms_delay.png';
+
+**Brick Motors** behave exactly like standard DC motors but feature a special connector designed to work seamlessly with **Brick Building kits**. They allow you to add movement to your brick creations using the StemStacks system.
+
+## What is a Brick Motor?
+
+A Brick Motor is a DC motor that has been adapted to fit into your brick-based projects. It uses electricity to spin, just like a standard motor, but its specialized connector makes it easy to snap into place.
+
+<Aside type="note" title="Did you know?">
+  Even though the connector looks different, the programming logic is identical to a standard DC Motor!
+</Aside>
+
+## Hardware Setup
+
+Connecting a Brick Motor is straightforward thanks to its specialized connector.
+
+1.  **Locate Ports**: Find the **Ports 1-4** on your StemStacks controller.
+2.  **Connect**: Plug the Brick Motor's connector into one of these ports.
+3.  **Secure**: The connector should click when fully inserted.
+
+<Aside type="caution">
+  Ensure you are using the correct port suitable for driving motors (Ports 1-4).
+</Aside>
+
+## Controlling the Motor
+
+To control the Brick Motor, we use the **Brick Motor Control** block found in the **Gadgets > Brick Motors** toolbox.
+
+<Image src={blockImage} alt="Brick Motor Control Block" />
+
+### The Block Parameters
+
+<CardGrid>
+  <Card title="Motor Port" icon="setting">
+    Selects which port the motor is connected to (**Port 1**, **Port 2**, **Port 3**, or **Port 4**).
+  </Card>
+  <Card title="Direction" icon="rocket">
+    **Clockwise (CW)**, **Counter-Clockwise (CCW)**, or **Stop**.
+  </Card>
+  <Card title="Speed" icon="laptop">
+    How fast the motor spins, from **0** (off) to **100** (max speed).
+  </Card>
+</CardGrid>
+
+### Example Activity: Motor Test
+
+Let's make a simple program to spin the motor for 3 seconds and then stop.
+
+### Scenario
+We will turn the motor connected to Port 1 clockwise for 3 seconds, then stop it for 1 second.
+
+### Step-by-Step Implementation
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="dc-motors" />
+
+### Code / Logic
+
+```forth
+: main
+  begin
+    // 1. Turn Motor on Port 1 Clockwise at Speed 100
+    P1 0 + 0 + c@ 100 mcpwmSetDuty
+    
+    // 2. Wait for 3000 ms (3 seconds)
+    3000 ms
+    
+    // 3. Stop the motor
+    P1 0 + c@ 0 mcpwmSetDuty
+    
+    // 4. Wait for 1000 ms (1 second) before restarting
+    1000 ms
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you build a simple car using two Brick Motors and make it drive in a square pattern?
+</Aside>

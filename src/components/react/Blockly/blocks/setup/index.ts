@@ -2,7 +2,7 @@ import { Container } from 'lucide-react';
 
 import { COLOR_MAP } from '@forth-blockly/themes/colors';
 
-import { blockType as frameSetupBlockID } from './frame-setup';
+import { blockType as frameSetupBlockID } from './design-setup';
 
 export const CONTEXT_TOOLBOX: ForthBlockly.ToolboxCategory = {
 	categoryColor: COLOR_MAP.SETUP.category,
@@ -31,6 +31,6 @@ export const CONTEXT_TOOLBOX: ForthBlockly.ToolboxCategory = {
 export { frameSetupBlockID as FRAME_BLOCK_ID };
 
 export { PORT_NAMES } from './_images';
-export { ALL_PORTS, blockType as FRAME_SETUP_TYPE } from './frame-setup';
-export { blockType as FUNCTION_SETUP_TYPE } from './function-setup';
+export { blockType as FUNCTION_SETUP_TYPE } from './build-setup';
+export { ALL_PORTS, blockType as FRAME_SETUP_TYPE } from './design-setup';
 export { blockType as NEW_WORDS_FUNCTION_SETUP_TYPE } from './new-words-function-setup';

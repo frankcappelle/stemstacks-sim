@@ -1,0 +1,72 @@
+---
+title: Using the Moisture Sensor
+description: Learn how to measure soil moisture levels with the Moisture Sensor gadget.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import moistureBlockImage from '../../blocks/gadgets/moisture-sensor/moisture_sensor_function.png';
+
+The **Moisture Sensor** allows your StemStacks projects to detect the moisture content of soil. This is perfect for building automated watering systems, plant monitors, or science experiments.
+
+<Aside type="note" title="Did you know?">
+  Moisture sensors work by measuring conductivity. Wet soil conducts electricity better than dry soil!
+</Aside>
+
+## Hardware Setup
+
+Connecting the Moisture Sensor is simple, but be sure to protect the electronics from water.
+
+1.  **Locate Ports**: Find the **Ports 1-4** on your StemStacks controller.
+2.  **Connect**: Plug the sensor into one of the ports (e.g., **Port 1**).
+3.  **Secure**: Ensure the connector clicks into place.
+
+<Aside type="caution">
+  Only insert the prongs into the soil. Keep the electronic connector part dry!
+</Aside>
+
+## Controlling the Sensor
+
+To read data, we use the **Read Moisture Sensor** block found in the **Gadgets > Moisture Sensor** category.
+
+### The Block
+
+<Image src={moistureBlockImage} alt="Read Moisture Sensor Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="Port" icon="setting">
+    Selects which port the sensor is connected to (**Port 1** through **Port 4**).
+  </Card>
+</CardGrid>
+
+## Example Activity: Plant Monitor
+
+Let's build a monitor that continuously checks how thirsty your plant is.
+
+### Scenario
+We will read the sensor value repeatedly and display it on a **Meter Widget** to see the percentage visually.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="moisture-sensor" />
+
+### Code / Logic
+
+```forth
+: main
+  begin
+    P1 getMoistureSensor ( read moisture from sensor on Port 1 )
+    w_MoistureMeter ( update the meter )
+    500 ms ( wait 500ms )
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you add an **If/Else** block to turn on an LED (or show a sad face) when the moisture level drops below 500?
+</Aside>

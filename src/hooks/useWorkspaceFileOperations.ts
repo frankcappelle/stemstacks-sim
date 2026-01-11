@@ -4,9 +4,9 @@ import { Events, serialization, svgResize, type WorkspaceSvg } from 'blockly';
 
 import { useStore } from '@nanostores/react';
 
-import { forthGenerator } from '@forth-blockly/code-generator';
+import { updateGadgetsFromFrameWorkspace } from '@/components/react/Blockly/blocks/setup/design-setup';
 
-import { updateGadgetsFromFrameWorkspace } from '@forth-blockly/blocks/setup/frame-setup';
+import { forthGenerator } from '@forth-blockly/code-generator';
 
 import { $currentFilename, updateCurrentFilename } from '@forth-state';
 

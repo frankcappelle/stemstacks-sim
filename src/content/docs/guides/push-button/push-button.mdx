@@ -1,0 +1,92 @@
+---
+title: Using the Pushbutton
+description: Learn how to use Pushbuttons to control your StemStacks projects.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import readButtonImage from '../../blocks/gadgets/push-button/push_button_pushed.png';
+import waitForLowImage from '../../blocks/gadgets/push-button/wait_for_low_function.png';
+import waitForHighImage from '../../blocks/gadgets/push-button/push_button_function.png';
+import ledArrayImage from '../../blocks/gadgets/led-array/led_array.png';
+
+**Pushbuttons** are simple switches that allow you to interact with your StemStacks projects. You can use them to start a program, change modes, or trigger events.
+
+## Hardware Setup
+
+The PushButton Module has 4 Pushbuttons, labeled **PB1**, **PB2**, **PB3**, and **PB4**.
+
+1.  **Locate Ports**: Find the ports labeled **Port-1**, **Port-2**, **Port-3**, and **Port-4** on your StemCube Controller.
+2.  **Connect**: Plug your PushButton Module into one of these ports.
+3.  **Secure**: Ensure the connector clicks into place.
+
+<Aside type="note">
+  Pushbuttons are digital inputs. They are either **pressed** (Low / 0) or **released** (High / 1).
+</Aside>
+
+## Controlling Pushbuttons
+
+There are several blocks available to work with pushbuttons, found in the **Gadgets > Push Button** toolbox.
+
+### Read Push Button
+
+The **Read Push Button** block checks if a specific button is currently pressed.
+
+<Image src={readButtonImage} alt="Read Push Button Block" />
+
+<CardGrid>
+  <Card title="Button" icon="setting">
+    Select which button to read - labeled: **PB1**, **PB2**, **PB3**, or **PB4**.
+  </Card>
+  <Card title="Port" icon="seti:config">
+    Selects the port connection (**Port 1** through **Port 4**).
+  </Card>
+</CardGrid>
+
+### Wait For Low / High
+
+These blocks pause your program until a button is pressed (Low) or released (High).
+
+<CardGrid>
+  <Card title="Wait For Low" icon="down-caret">
+    <Image src={waitForLowImage} alt="Wait For Low Block" />
+    Waits until the button is **pressed**.
+  </Card>
+  <Card title="Wait For High" icon="up-caret">
+    <Image src={waitForHighImage} alt="Wait For High Block" />
+    Waits until the button is **released**.
+  </Card>
+</CardGrid>
+
+## Example Activity: Push to Light
+
+Let's create a program that reads the button state and sends it directly to an LED Array.
+
+### Scenario
+We want to continuously read the state of **PB1** (on Port 1) and update an **LED Array** (on Port 2) to match. When the button is pressed, the LED Array change (depending on value); when released, it will revert.
+
+### Step-by-Step Implementation
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="push-button" />
+
+### Code / Logic
+
+```forth
+: main
+  begin
+    P1 1 readButton
+    P2 writeLedArray
+    100 ms
+    KEY? if init_ports EXIT THEN
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you make a "Toggle Switch"? Pressing the button once turns the LED on, and pressing it again turns it off!
+</Aside>

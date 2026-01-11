@@ -1,0 +1,44 @@
+---
+title: Creating Songs
+description: Learn how to compose melodies using the Song block.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import BlockExample from '../../../../components/BlockExample.astro';
+
+The **Song** block allows you to compose custom melodies that can be played by the Speaker. This happens in the **MyDictionary** tab, where you define your song as a new "word" that can be used later.
+
+## Defining a Song
+
+1. Go to the **MyDictionary** tab.
+2. Drag out the **Song** block.
+3. Give your song a name (e.g., `My_Song`).
+4. Add notes to create your melody.
+
+## Playing Your Song
+
+Once defined, your song becomes a block that you can use in the **Build** tab.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="speaker" />
+
+### Code / Logic
+
+```forth
+: g_My_Song forth also music also P1 c@ initTones   .|  OCT3   C  D  E  F  MUSICCHANNEL ledcDetachPin ;
+
+: main
+  begin
+    g_My_Song ( play the song defined above )
+    1000 ms   ( wait 1 second )
+    KEY? if init_ports EXIT THEN
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Maestro!">
+   Try changing the octaves or adding rests to make your song more interesting!
+</Aside>

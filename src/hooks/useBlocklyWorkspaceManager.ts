@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Events, serialization, svgResize, type WorkspaceSvg } from 'blockly';
 
-import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
+import { updateGadgetsFromFrameWorkspace } from '@/components/react/Blockly/blocks/setup/design-setup';
 
-import { updateGadgetsFromFrameWorkspace } from '@forth-blockly/blocks/setup/frame-setup';
+import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
 
 import { resetZoom, useBlocklyWorkspace } from '@forth-blockly/main';
 

@@ -131,7 +131,7 @@ export function ForthWorkspace() {
 			$frameWorkspaceInitialized.set(true);
 
 			// Register the plugins here
-			registerPluginSaveToImage(workspace);
+			registerPluginSaveToImage(workspace, 4, 'block-design-');
 			installInfoIconPlugin(workspace);
 		},
 		onWorkspaceJsonChange: (json) => {
@@ -165,7 +165,7 @@ export function ForthWorkspace() {
 		},
 		onInitComplete: (workspace) => {
 			// Register the plugins here
-			registerPluginSaveToImage(workspace);
+			registerPluginSaveToImage(workspace, 4, 'block-build-');
 			installInfoIconPlugin(workspace);
 		},
 		onWorkspaceJsonChange: (json) => {
@@ -406,7 +406,7 @@ export function ForthWorkspace() {
 							{/* Flexible Terminal/Code Section */}
 							<div className="flex-1 min-h-0 p-1">
 								<ContentViewer
-									codeContent={<CodeDisplay code={forthCode} />}
+									codeContent={<CodeDisplay code={forthCode} title={currentFilename} />}
 									onValueChange={setSelectedBottomView}
 									selectedValue={selectedBottomView}
 									terminalContent={<XtermTerminal code={forthCode} ref={terminalRef} />}

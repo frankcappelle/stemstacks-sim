@@ -23,16 +23,24 @@ export class SaveToImagePlugin {
 	protected pngResolution: number;
 	/** Whether to export connected blocks or just the single clicked block. */
 	protected exportConnectedBlocks: boolean;
+	/** Prefix for the exported filename (e.g. 'block-build', 'block-design'). Default: 'block' */
+	protected filenamePrefix: string;
 
 	/**
 	 * Constructor for SaveToImagePlugin.
 	 *
 	 * @param workspace The workspace that the plugin will be added to.
 	 * @param pngResolution The resolution multiplier for PNG exports (default: 4).
+	 * @param filenamePrefix The prefix for exported filenames (default: 'block').
 	 */
-	constructor(workspace: Blockly.WorkspaceSvg, pngResolution: number = 4) {
+	constructor(
+		workspace: Blockly.WorkspaceSvg,
+		pngResolution: number = 4,
+		filenamePrefix: string = 'block',
+	) {
 		this.workspace = workspace;
 		this.pngResolution = pngResolution;
+		this.filenamePrefix = filenamePrefix;
 		this.exportConnectedBlocks = false; // Default to single block only
 	}
 
@@ -1034,8 +1042,10 @@ export class SaveToImagePlugin {
 			// Convert SVG to PNG with high resolution
 			this.svgToPng(data, width, height, (dataUri: string) => {
 				if (dataUri) {
-					//const filename = `block-${blockType}-${Date.now()}.png`;
-					const filename = `block-${blockType}.png`;
+					const defaultName = this.filenamePrefix;
+					const name = prompt('File name:', defaultName);
+					if (name === null) return;
+					const filename = `${name}.png`;
 
 					const link = document.createElement('a');
 					link.download = filename;
@@ -1078,7 +1088,10 @@ export class SaveToImagePlugin {
 			// Convert SVG to JPG with high resolution
 			this.svgToJpg(data, width, height, (dataUri: string) => {
 				if (dataUri) {
-					const filename = `block-${blockType}-${Date.now()}.jpg`;
+					const defaultName = this.filenamePrefix;
+					const name = prompt('File name:', defaultName);
+					if (name === null) return;
+					const filename = `${name}.jpg`;
 
 					const link = document.createElement('a');
 					link.download = filename;
@@ -1121,7 +1134,10 @@ export class SaveToImagePlugin {
 			// Convert SVG to WebP with high resolution
 			this.svgToWebp(data, width, height, (dataUri: string) => {
 				if (dataUri) {
-					const filename = `block-${blockType}-${Date.now()}.webp`;
+					const defaultName = this.filenamePrefix;
+					const name = prompt('File name:', defaultName);
+					if (name === null) return;
+					const filename = `${name}.webp`;
 
 					const link = document.createElement('a');
 					link.download = filename;
@@ -1329,8 +1345,11 @@ export class SaveToImagePlugin {
 			// Create data URI from SVG
 			const data = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
 
-			// Generate filename with timestamp
-			const filename = `block-${blockType}-${Date.now()}.svg`;
+			// Generate filename
+			const defaultName = this.filenamePrefix;
+			const name = prompt('File name:', defaultName);
+			if (name === null) return;
+			const filename = `${name}.svg`;
 
 			// Create and trigger download
 			const link = document.createElement('a');
@@ -1382,6 +1401,7 @@ export class Plugin extends SaveToImagePlugin {}
 export function registerPluginSaveToImage(
 	workspace?: Blockly.WorkspaceSvg,
 	pngResolution?: number,
+	filenamePrefix?: string,
 ): SaveToImagePlugin {
 	const targetWorkspace = workspace || (Blockly.getMainWorkspace() as Blockly.WorkspaceSvg);
 
@@ -1391,7 +1411,7 @@ export function registerPluginSaveToImage(
 		);
 	}
 
-	const plugin = new SaveToImagePlugin(targetWorkspace, pngResolution);
+	const plugin = new SaveToImagePlugin(targetWorkspace, pngResolution, filenamePrefix);
 	plugin.init();
 
 	return plugin;

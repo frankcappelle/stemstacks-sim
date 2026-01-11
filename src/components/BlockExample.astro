@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  gadget: string;
+}
+
+const { gadget } = Astro.props;
+
+// Load all matching images for the gadget
+// We need to match:
+// 1. Design: block-design-*.webp
+// 2. Build: block-build-*.webp (excluding dictionary)
+// 3. Dictionary: block-build-dictionary-*.webp
+
+// Note: glob import must be a literal string, so we glob everything in assets and filter
+const allImages = import.meta.glob<{ default: ImageMetadata }>('/src/content/docs/assets/**/*.webp', { eager: true });
+
+// Filter functions
+const getDesignImage = () => {
+    const pattern = new RegExp(`/${gadget}/block-design-[^/]+\\.webp$`);
+    const paths = Object.keys(allImages).filter(path => pattern.test(path));
+    // Prefer path containing gadget name, else first match
+    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+};
+
+const getBuildImage = () => {
+    // Matches block-build- but NOT block-build-dictionary-
+    const pattern = new RegExp(`/${gadget}/block-build-(?!dictionary)[^/]+\\.webp$`);
+    const paths = Object.keys(allImages).filter(path => pattern.test(path));
+    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+};
+
+const getDictionaryImage = () => {
+    const pattern = new RegExp(`/${gadget}/block-build-dictionary-[^/]+\\.webp$`);
+    const paths = Object.keys(allImages).filter(path => pattern.test(path));
+    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+};
+
+// Load JSON files for the gadget (as URL strings)
+const allJsons = import.meta.glob('/src/content/docs/assets/**/*.json', { query: '?url', eager: true });
+
+const getJsonUrl = () => {
+    // Match any json in the gadget folder
+    const pattern = new RegExp(`/${gadget}/[^/]+\\.json$`);
+    const paths = Object.keys(allJsons).filter(path => pattern.test(path));
+    // Prefer path containing gadget name, else first match
+    const match = paths.find(p => p.includes(gadget)) || paths[0];
+    return match ? (allJsons[match] as any).default : null;
+};
+
+const jsonUrl = getJsonUrl();
+
+const designImage = getDesignImage();
+const buildImage = getBuildImage();
+const dictionaryImage = getDictionaryImage();
+
+---
+
+{designImage && (
+  <div class="mb-4">
+    <strong>1. Design Tab</strong>: Add widgets to your screen.
+    <Image src={designImage} alt={`Design for ${gadget}`} class="rounded-lg shadow-sm border mt-2" />
+  </div>
+)}
+
+{dictionaryImage && (
+  <div class="mb-4">
+    <strong>2. MyDictionary Tab</strong>: build custom Forth words.
+    <Image src={dictionaryImage} alt={`Dictionary for ${gadget}`} class="rounded-lg shadow-sm border mt-2" />
+  </div>
+)}
+
+{buildImage && (
+  <div class="mb-4">
+    <strong>{dictionaryImage ? '3' : '2'}. Build Tab</strong>: Add logic to your program.
+    <Image src={buildImage} alt={`Build for ${gadget}`} class="rounded-lg shadow-sm border mt-2" />
+  </div>
+)}
+
+{jsonUrl && (
+  <div class="mb-6 p-4 bg-muted/20 rounded-lg border flex items-center justify-between">
+    <div>
+        <h3 class="text-lg font-semibold mt-0 mb-1">Download Workspace</h3>
+        <p class="text-sm text-muted-foreground mb-0">Get the complete workspace configuration for this guide.</p>
+    </div>
+    <a 
+        href={jsonUrl} 
+        download
+        class="no-underline inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
+    >
+      Download .json
+    </a>
+  </div>
+)}
+
+{(!designImage && !buildImage && !dictionaryImage) && (
+    <div class="p-4 border border-red-200 bg-red-50 text-red-700 rounded">
+        Error: No block examples found for gadget "{gadget}". Please check assets folder.
+    </div>
+)}

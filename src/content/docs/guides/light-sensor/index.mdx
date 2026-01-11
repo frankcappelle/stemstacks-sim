@@ -1,0 +1,76 @@
+---
+title: Using the Light Sensor
+description: Learn how to measure ambient light levels with the Light Sensor gadget.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import blockImage from '../../blocks/gadgets/light-sensor/light_sensor_function.png';
+
+The **Light Sensor** enables your StemStacks projects to detect the brightness of the surrounding environment. It features **two independent detectors (LS1 and LS2)**, allowing you to compare light levels from different directions or sources.
+
+## Hardware Setup
+
+The Light Sensor module connects to any of the gadget ports (**Ports 1 through 4**) on the StemCube.
+
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Light Sensor into the port.
+3.  **Secure**: Ensure the connector clicks into place.
+
+## Controlling the Sensor
+
+To read the light level, we use the **Get Light Sensor** block found in the **Gadgets > Light Sensor** toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Get Light Sensor Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="Sensor" icon="list-format">
+    Select which detector to read: **LS1** or **LS2**.
+  </Card>
+  <Card title="Port" icon="setting">
+    Selects which port the sensor is connected to (**Port 1** through **Port 4**).
+  </Card>
+</CardGrid>
+
+## Example Activity: Light Meter
+
+Let's build a light meter that displays the current brightness level on a Meter widget.
+
+### Scenario
+We will read the value from **LS1** on **Port 1**, which returns a value between 0 (dark) and 100 (bright), and update a **Meter** widget.
+
+### Step-by-Step Implementation
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="light-sensor" />
+
+### Code / Logic
+
+```forth
+: main
+  begin
+    // 1. Read Light Sensor (LS1 = 0) on Port 1
+    0 P1 getLightSensor
+    
+    // 2. Update Meter Widget
+    w_LightSensor
+    
+    // 3. Wait 100ms
+    100 ms
+    
+    KEY? if init_ports EXIT THEN
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you make an automatic night light? Use an **If/Else** block to turn on an LED Array if the light level drops below 20!
+</Aside>

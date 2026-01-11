@@ -1,4 +1,4 @@
-import { Blocks, Calendar, Code, Github, Info, Mail, Menu } from 'lucide-react';
+import { Blocks, BookOpen, Calendar, Code, Github, Info, Mail, Menu } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 //import { STEM_LOGO_DARK_THEME} from "@forth-blockly/blocks/setup/_images";
@@ -29,6 +29,18 @@ export function PublicNavbar() {
 					<img alt="Logo" className="h-9 w-9" src={STEM_LOGO} />
 					<span className="sr-only">{SITE_NAME}</span>
 					<p>{SITE_NAME}</p>
+				</a>
+				<a href="/blocks">
+					<Button className="flex items-center gap-2" variant="ghost">
+						<Blocks className="h-4 w-4" />
+						Blocks Help
+					</Button>
+				</a>
+				<a href="/guides">
+					<Button className="flex items-center gap-2" variant="ghost">
+						<BookOpen className="h-4 w-4" />
+						Help Guides
+					</Button>
 				</a>
 				<Dialog>
 					<DialogTrigger asChild>
@@ -177,6 +189,18 @@ export function PublicNavbar() {
 							<Blocks className="h-6 w-6" />
 							<span className="sr-only">{SITE_NAME}</span>
 							<p className="text-lg font-semibold">{SITE_SHORT_NAME}</p>
+						</a>
+						<a href="/blocks">
+							<Button className="flex items-center gap-2 justify-start" variant="ghost">
+								<Blocks className="h-5 w-5" />
+								Blocks Help
+							</Button>
+						</a>
+						<a href="/guides">
+							<Button className="flex items-center gap-2 justify-start" variant="ghost">
+								<BookOpen className="h-5 w-5" />
+								Help Guides
+							</Button>
 						</a>
 						<Dialog>
 							<DialogTrigger asChild>

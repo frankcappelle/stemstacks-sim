@@ -1,0 +1,78 @@
+---
+title: Using the Temperature Probe
+description: Learn how to measure temperature with the Temperature Probe gadget.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import tempBlockImage from '../../blocks/gadgets/temperature-probe/temperature_probe.png';
+
+The **Temperature Probe** allows your StemStacks projects to measure the ambient temperature or the temperature of a specific object.
+
+<Aside type="note" title="Did you know?">
+  The StemCube also has an **On Board** temperature sensor built right in! You can use this block to read it too.
+</Aside>
+
+## Hardware Setup
+
+The Temperature Probe connects to any of the gadget ports (**Ports 1 through 4**) on the StemCube.
+
+1.  **Locate Port**: Choose a free Port (e.g., **Port 1**).
+2.  **Connect**: Plug the probe into the port.
+3.  **Secure**: Ensure the connector clicks into place.
+
+## Controlling the Probe
+
+To read the temperature, we use the **Temperature Probe** block.
+
+### Temperature Probe Block
+
+<Image src={tempBlockImage} alt="Temperature Probe Block" />
+
+#### Block Parameters
+
+<CardGrid>
+  <Card title="Source" icon="magnifier">
+    Select **Probe** for the external sensor or **On Board** for the internal sensor.
+  </Card>
+  <Card title="Port" icon="setting">
+    Selects which port the probe is connected to (**Port 1** through **Port 4**). Ignored if "On Board" is selected.
+  </Card>
+</CardGrid>
+
+## Example Activity: Digital Thermometer
+
+Let's build a simple digital thermometer that updates every second.
+
+### Scenario
+We will read the temperature from the external probe on Port 1 and display it on a Meter widget.
+
+### Step-by-Step Implementation
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="temperature-probe" />
+
+### Code / Logic
+
+```forth
+: main
+  begin
+    // 1. Read Probe (0) on Port 1
+    0 P1 + @ Temperature
+    
+    // 2. Update Meter Widget
+    w_TempMeter
+    
+    // 3. Wait 1 second
+    1000 ms
+  again
+;
+```
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you make a "Smart Fan"? Connect a motor to Port 2 and use an **If/Else** block to turn the fan ON if the temperature gets too hot (e.g., above 30 degrees)!
+</Aside>
