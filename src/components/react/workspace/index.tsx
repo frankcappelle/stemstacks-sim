@@ -455,6 +455,6 @@ export function ForthWorkspace() {
 					/>
 				</DialogContent>
 			</Dialog>
-		</div >
+		</div>
 	);
 }
