@@ -6,10 +6,12 @@ description: Learn how to use Pushbuttons to control your StemStacks projects.
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../components/BlockExample.astro';
-import readButtonImage from '../../blocks/gadgets/push-button/push_button_pushed.png';
-import waitForLowImage from '../../blocks/gadgets/push-button/wait_for_low_function.png';
-import waitForHighImage from '../../blocks/gadgets/push-button/push_button_function.png';
+import readButtonImage from '../../assets/push-button/push_button_pushed.png';
+import waitForLowImage from '../../assets/push-button/wait_for_low_function.png';
+import waitForHighImage from '../../assets/push-button/push_button_function.png';
 import ledArrayImage from '../../blocks/gadgets/led-array/led_array.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/push-button/block-forth-push-button.md?raw';
 
 **Pushbuttons** are simple switches that allow you to interact with your StemStacks projects. You can use them to start a program, change modes, or trigger events.
 
@@ -68,22 +70,11 @@ We want to continuously read the state of **PB1** (on Port 1) and update an **LE
 
 ### Step-by-Step Implementation
 
-### Step-by-Step Implementation
-
 <BlockExample gadget="push-button" />
 
 ### Code / Logic
 
-```forth
-: main
-  begin
-    P1 1 readButton
-    P2 writeLedArray
-    100 ms
-    KEY? if init_ports EXIT THEN
-  again
-;
-```
+<BlockCode code={forthCode} />
 
 ## Challenge
 

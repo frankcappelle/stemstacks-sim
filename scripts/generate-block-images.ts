@@ -157,7 +157,10 @@ function stopDevServer(): void {
 /**
  * Main function to generate block images
  */
-export async function generateBlockImages(): Promise<Map<string, string>> {
+export async function generateBlockImages(
+	targetDir: string = BLOCKS_DIR,
+	baseDir: string = BLOCKS_DIR,
+): Promise<Map<string, string>> {
 	console.log('Starting block image generation...');
 
 	// Create docs directory if needed (images saved alongside MDX files)
@@ -166,7 +169,7 @@ export async function generateBlockImages(): Promise<Map<string, string>> {
 	}
 
 	// Find all block files
-	const blockFiles = await findBlockFiles(BLOCKS_DIR);
+	const blockFiles = await findBlockFiles(targetDir, baseDir);
 	console.log(`Found ${blockFiles.length} block files`);
 
 	// Parse block files to get definitions

@@ -4,7 +4,7 @@ import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import { forthGenerator } from '@forth-blockly/code-generator';
 
 /**
- * @blockName Bit Grid
+ * @blockName Bit Grid (Test)
  * @blockDescription Block used to set the bits in a 4x1 LED array. Each bit can be set to on (filled) or off (empty) to create patterns.
  * This is a second line to demonstrate multiline description support.
  * This is a third line to demonstrate multiline description support.
@@ -20,7 +20,7 @@ import { forthGenerator } from '@forth-blockly/code-generator';
  * // Create a pattern with first and last LEDs on
  * Set Bits: [[1, 0, 0, 1]]
  */
-export const blockType = 'bit_grid';
+export const blockType = 'bit_grid_test';
 
 export const blockJsonDefinition = {
 	args0: [

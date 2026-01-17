@@ -1031,7 +1031,7 @@ export class SaveToImagePlugin {
 	 */
 	private svgToPngAndDownload(
 		svgString: string,
-		blockType: string,
+		_blockType: string,
 		width: number,
 		height: number,
 	): void {
@@ -1077,7 +1077,7 @@ export class SaveToImagePlugin {
 	 */
 	private svgToJpgAndDownload(
 		svgString: string,
-		blockType: string,
+		_blockType: string,
 		width: number,
 		height: number,
 	): void {
@@ -1123,7 +1123,7 @@ export class SaveToImagePlugin {
 	 */
 	private svgToWebpAndDownload(
 		svgString: string,
-		blockType: string,
+		_blockType: string,
 		width: number,
 		height: number,
 	): void {
@@ -1340,7 +1340,7 @@ export class SaveToImagePlugin {
 	 * @param svgString The SVG content to download.
 	 * @param blockType The type of block for filename generation.
 	 */
-	private downloadSvg(svgString: string, blockType: string): void {
+	private downloadSvg(svgString: string, _blockType: string): void {
 		try {
 			// Create data URI from SVG
 			const data = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;

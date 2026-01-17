@@ -1,0 +1,61 @@
+---
+title: Drawing a immediate text string
+description: Learn how to draw a immediate text string on the OLED Display.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import oledBlockImage from '../../blocks/gadgets/oled-display/oled_string_input.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/oled-display/oled-string-input/block-forth-oled-string-input.md?raw';
+
+The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED String Input** block allows you to input text directly.
+
+## Hardware Setup
+
+The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
+
+## Controlling the Display
+To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
+
+### The Block
+
+<Image src={oledBlockImage} alt="OLED String Input Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="TEXT" icon="setting">
+    The text to input.
+  </Card>
+</CardGrid>
+
+## Example Activity: Custom Text
+
+Let's use this block to display a custom message.
+
+### Scenario
+We will use this block within a print command to show "Custom!" on the screen.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled-string-input" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you make a "Personalized Greet"? Use this block with another print block to say "Hello" followed by your name on the display!
+</Aside>

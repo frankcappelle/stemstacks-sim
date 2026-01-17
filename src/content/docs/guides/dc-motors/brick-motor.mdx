@@ -7,6 +7,8 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../components/BlockExample.astro';
 import blockImage from '../../blocks/gadgets/brick-motors/brick_motor_control.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/brick-motor/block-forth-brick-motor.md?raw';
 import delayImage from '../../blocks/timers/ms_delay.png';
 
 **Brick Motors** behave exactly like standard DC motors but feature a special connector designed to work seamlessly with **Brick Building kits**. They allow you to add movement to your brick creations using the StemStacks system.
@@ -23,9 +25,9 @@ A Brick Motor is a DC motor that has been adapted to fit into your brick-based p
 
 Connecting a Brick Motor is straightforward thanks to its specialized connector.
 
-1.  **Locate Ports**: Find the **Ports 1-4** on your StemStacks controller.
-2.  **Connect**: Plug the Brick Motor's connector into one of these ports.
-3.  **Secure**: The connector should click when fully inserted.
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Brick Motor into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
 <Aside type="caution">
   Ensure you are using the correct port suitable for driving motors (Ports 1-4).
@@ -53,36 +55,26 @@ To control the Brick Motor, we use the **Brick Motor Control** block found in th
 
 ### Example Activity: Motor Test
 
-Let's make a simple program to spin the motor for 3 seconds and then stop.
+Let's make a simple program to spin the motor for 0.5 seconds and then stop.
 
 ### Scenario
-We will turn the motor connected to Port 1 clockwise for 3 seconds, then stop it for 1 second.
+We will turn the motor connected to Port 1 clockwise for 0.5 seconds, then stop it for 0.5 seconds.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-### Step-by-Step Implementation
-
-<BlockExample gadget="dc-motors" />
+<BlockExample gadget="brick-motor" />
 
 ### Code / Logic
 
-```forth
-: main
-  begin
-    // 1. Turn Motor on Port 1 Clockwise at Speed 100
-    P1 0 + 0 + c@ 100 mcpwmSetDuty
-    
-    // 2. Wait for 3000 ms (3 seconds)
-    3000 ms
-    
-    // 3. Stop the motor
-    P1 0 + c@ 0 mcpwmSetDuty
-    
-    // 4. Wait for 1000 ms (1 second) before restarting
-    1000 ms
-  again
-;
-```
+<BlockCode code={forthCode} />
 
 ## Challenge
 

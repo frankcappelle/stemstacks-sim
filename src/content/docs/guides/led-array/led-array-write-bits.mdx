@@ -1,0 +1,44 @@
+---
+title: Using the LED Array Write-Bits
+description: Learn how to display numbers and use binary logic with the LED Array.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/led-array/led-array-write-bits/block-forth-led-array-write-bits.md?raw';
+
+The **LED Array** gadget allows you to visualize data in binary format. It's a great tool for understanding how computers store numbers and for creating simple visual indicators.
+
+## Hardware Setup
+
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the LED Array into the port.
+3.  **Secure**: Ensure the connector clicks into place.
+
+## Displaying Binary Numbers
+
+The "Write LED Array" block takes a numeric value and displays it as a 4-bit binary pattern on the LED Array.
+
+### MyDictionary Tab
+
+For this example, we don't need any special helper functions in **MyDictionary**. We will write directly to the LED Array in the main loop.
+
+### Build Tab
+
+The **Build** tab contains the main logic. We will create a loop that counts up and displays the binary representation of the counter on the LED Array.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="led-array-write-bits" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+   Can you modify the counter loop to count down instead of up? Or perhaps count by 2s?
+</Aside>

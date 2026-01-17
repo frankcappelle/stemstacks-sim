@@ -136,7 +136,7 @@ export class GridDropdown extends FieldDropdown {
 		const options = this.getOptions(false);
 		for (let i = 0; i < options.length; i++) {
 			if (options[i][1] === this.value_) {
-				const option = options[i][0];
+				const option = options[i][0] as any;
 				if (typeof option === 'object' && option.src) {
 					// Get the text element
 					const textElement = this.textElement_;
@@ -181,8 +181,7 @@ export class GridDropdown extends FieldDropdown {
 
 			for (let i = 0; i < menuItems.length; i++) {
 				const menuItem = menuItems[i] as HTMLElement;
-				const option = options[i]?.[0];
-
+				const option = options[i]?.[0] as any;
 				// Check if this option is an image
 				if (typeof option === 'object' && option.src) {
 					// Clear existing content

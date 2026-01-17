@@ -1,0 +1,51 @@
+---
+title: Using the Servo Motor
+description: Learn how to control the position of an RC Servo motor.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BlockExample from '../../../../components/BlockExample.astro';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/servo/block-forth-move-rc-servo.md?raw';
+
+**Servo Motors** are precise motors that can rotate to a specific angle (usually between 0 and 180 degrees). They are perfect for robot arms, steering mechanisms, and animated characters.
+
+## Hardware Setup
+
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Servo into the port.
+3.  **Secure**: Ensure the connector clicks into place. Check that wire polarity matches the connector.
+
+<Aside type="note">
+  The example code below initializes the Servo on **Port 1**.
+</Aside>
+
+## Controlling the Servo
+
+To control a servo, you specify the target angle (0 to 180 degrees) you want it to move to.
+
+### Example Activity: Sweeping
+
+Let's make the servo sweep back and forth automatically.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="servo" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+   Can you control the servo position using a **Potentiometer** or **Light Sensor**?
+</Aside>

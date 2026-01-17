@@ -15,14 +15,57 @@ export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
 	const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
 
 	// Close context menu on any click
+	// Close context menu on any click
 	useEffect(() => {
 		const handleClick = () => setContextMenu(null);
 		document.addEventListener('click', handleClick);
 		return () => document.removeEventListener('click', handleClick);
 	}, []);
 
+	// Simple Forth formatter
+	const formatForth = (inputCode: string) => {
+		if (!inputCode) return '';
+
+		// 1. Collapse all whitespace to single spaces to start fresh
+		let formatted = inputCode.replace(/\s+/g, ' ').trim();
+
+		// 2. Handle main definitions borders
+		formatted = formatted
+			// Add double newline before colon definitions (start of new word)
+			.replace(/: /g, '\n: ')
+			// Add newline before semicolon (end of word)
+			.replace(/ ;/g, '\n;')
+			// Add double newline after semicolon to separate definitions
+			.replace(/; /g, ';\n\n');
+
+		// 3. Handle Control Structures (indentation)
+		formatted = formatted
+			// Loops: begin ... again/until/repeat
+			.replace(/ begin /g, '\n  begin\n    ')
+			.replace(/ again /g, '\n  again')
+			.replace(/ until /g, '\n  until')
+			.replace(/ repeat /g, '\n  repeat')
+			.replace(/ while /g, '\n    while') // 'while' often stays with the loop body
+
+			// Conditionals: key? if ... then
+			// We try to keep simple ifs on one line, but maybe break 'if' if it's long?
+			// For now let's just break BEFORE 'KEY?' common pattern
+			.replace(/ KEY\? /g, '\n    KEY? ')
+
+			// Delays: usually nice to break line after a delay
+			.replace(/ ms /g, ' ms\n    ');
+
+		// 4. Cleanup
+		// Fix potential double newlines or weird spacing introduced
+		formatted = formatted.replace(/\n\s+\n/g, '\n');
+
+		return formatted.trim();
+	};
+
+	const formattedCode = formatForth(code);
+
 	const handleCopy = async () => {
-		await navigator.clipboard.writeText(code);
+		await navigator.clipboard.writeText(formattedCode);
 		setIsCopied(true);
 		setTimeout(() => setIsCopied(false), 2000);
 	};
@@ -102,7 +145,7 @@ export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
 						)}
 					</Button>
 				</div>
-				{code}
+				{formattedCode}
 			</ScrollArea>
 
 			{contextMenu && (

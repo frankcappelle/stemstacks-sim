@@ -25,7 +25,14 @@ const getDesignImage = () => {
 };
 
 const getBuildImage = () => {
-    // Matches block-build- but NOT block-build-dictionary-
+    // Priority 1: block-build-setup-
+    const setupPattern = new RegExp(`/${gadget}/block-build-setup-[^/]+\\.webp$`);
+    const setupPaths = Object.keys(allImages).filter(path => setupPattern.test(path));
+    if (setupPaths.length > 0) {
+        return (setupPaths.find(p => p.includes(gadget)) || setupPaths[0]) ? allImages[setupPaths.find(p => p.includes(gadget)) || setupPaths[0]].default : null;
+    }
+
+    // Priority 2: Standard block-build- (excluding dictionary)
     const pattern = new RegExp(`/${gadget}/block-build-(?!dictionary)[^/]+\\.webp$`);
     const paths = Object.keys(allImages).filter(path => pattern.test(path));
     return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;

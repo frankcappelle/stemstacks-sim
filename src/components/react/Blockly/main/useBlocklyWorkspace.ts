@@ -139,7 +139,16 @@ const useBlocklyWorkspace = ({
 		//   }
 		// });
 
+		// Resize handling
+		const resizeObserver = new ResizeObserver(() => {
+			svgResize(newWorkspace);
+		});
+		if (ref.current) {
+			resizeObserver.observe(ref.current);
+		}
+
 		return () => {
+			resizeObserver.disconnect();
 			newWorkspace.dispose();
 			workspaceRef.current = null;
 			if (onDisposeRef.current) {

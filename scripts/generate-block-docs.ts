@@ -1065,7 +1065,7 @@ async function main() {
 
 	// Find all block files
 	console.log('Scanning for block files...');
-	const blockFiles = await findBlockFiles(BLOCKS_DIR, BLOCKS_DIR);
+	const blockFiles = await findBlockFiles(BLOCKS_DIR + '/gadgets/led-array', BLOCKS_DIR);
 	console.log(`Found ${blockFiles.length} block files`);
 
 	// Parse each block file
@@ -1087,7 +1087,7 @@ async function main() {
 	console.log('\\nGenerating block images...');
 	let imagePathMap = new Map<string, string>();
 	try {
-		imagePathMap = await generateBlockImages();
+		imagePathMap = await generateBlockImages(BLOCKS_DIR + '/gadgets/led-array', BLOCKS_DIR);
 		// Assign image paths to blocks
 		for (const block of blocks) {
 			const imagePath = imagePathMap.get(block.blockType);

@@ -1,0 +1,77 @@
+---
+title: Drawing a Rectangle
+description: Learn how to draw a rectangle on the OLED Display. 
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import oledBlockImage from '../../blocks/gadgets/oled-display/oled_rect_function.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/oled-display/oled-rect/block-forth-oled-rect.md?raw';
+
+The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED Rectangle** block draws a rectangle on the screen.
+
+## Hardware Setup
+
+The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
+
+## Controlling the Display
+
+To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
+
+### The Block
+
+<Image src={oledBlockImage} alt="OLED Rectangle Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X" icon="setting">
+    X coordinate of the top-left corner (0-128).
+  </Card>
+  <Card title="Y" icon="setting">
+    Y coordinate of the top-left corner (0-64).
+  </Card>
+  <Card title="WIDTH" icon="setting">
+    Width of the rectangle.
+  </Card>
+  <Card title="HEIGHT" icon="setting">
+    Height of the rectangle.
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Line color (White or Black).
+  </Card>
+  <Card title="FILLED" icon="setting">
+    Whether to fill the rectangle (TRUE or FALSE).
+  </Card>
+</CardGrid>
+
+## Example Activity: Drawing Boxes
+
+Let's create a program that draws a filled box and an empty box side-by-side.
+
+### Scenario
+We will draw a filled 20x20 box at (10, 10) and an outline 20x20 box at (40, 10).
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled-rect" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you create a "Progress Bar"? Start with a small filled rectangle and gradually increase its width variable in a loop!
+</Aside>

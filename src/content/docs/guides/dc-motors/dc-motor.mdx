@@ -7,6 +7,8 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../components/BlockExample.astro';
 import blockImage from '../../blocks/gadgets/dc-motors/dc_motor_control.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/dc-motors/block-forth-dc-motor.md?raw';
 import delayImage from '../../blocks/timers/ms_delay.png';
 
 **DC Motors** are the muscles of your robot! They turn electrical energy into rotary motion, allowing you to build fans, cars, cranes, and anything else that spins or moves.
@@ -53,9 +55,15 @@ To control the motor, we use the **DC Motor Control** block found in the **Gadge
 
 ### Example Activity: The Fan
 
-Let's make a simple fan that turns on for 3 seconds and then stops.
+Let's make a simple fan that turns on for 0.5 seconds and then stops.
 
-### Step-by-Step Implementation
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
@@ -63,23 +71,7 @@ Let's make a simple fan that turns on for 3 seconds and then stops.
 
 ### Code / Logic
 
-```forth
-: main
-  begin
-    // 1. Turn Motor on Port 1 Clockwise at Speed 100
-    P1 0 + 0 + c@ 100 mcpwmSetDuty
-    
-    // 2. Wait for 3000 ms (3 seconds)
-    3000 ms
-    
-    // 3. Stop the motor
-    P1 0 + c@ 0 mcpwmSetDuty
-    
-    // 4. Wait for 1000 ms (1 second) before restarting
-    1000 ms
-  again
-;
-```
+<BlockCode code={forthCode} />
 
 ## Challenge
 

@@ -459,7 +459,7 @@ export const XtermTerminal = React.forwardRef<XtermTerminalRef, XtermTerminalPro
 
 				const textDecoder = new TextDecoderStream();
 				if (serialPort.readable) {
-					serialPort.readable.pipeTo(textDecoder.writable);
+					serialPort.readable.pipeTo(textDecoder.writable as any);
 				} else {
 					console.error('Serial port readable is not available');
 				}

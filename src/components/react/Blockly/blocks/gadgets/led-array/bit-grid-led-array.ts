@@ -7,7 +7,7 @@ import { PORT_NAMES, PortUtils } from '@forth-blockly/utils';
 
 /**
  * @blockName Bit Grid LED Array
- * @blockDescription Writes a bitmap pattern to an LED array connected to a port.
+ * @blockDescription Writes a bitmap pattern to an LED array connected to a port. Includes an inline real-time decimal value display.
  *
  * @param {field_bitmap} FIELDNAME - Bitmap pattern
  *   @default [0,0,0,0]
@@ -48,7 +48,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.GADGET.block,
 	helpUrl: '',
 	inputsInline: false,
-	message0: 'Write LED Bits%1At Port',
+	message0: 'Write LED Bits %1',
 	nextStatement: ['any'],
 	previousStatement: ['any'],
 	tooltip: '',
@@ -58,8 +58,8 @@ export const blockJsonDefinition = {
 forthGenerator.forBlock[blockType] = (block: Block, _generator: CodeGenerator) => {
 	const dropdown_ddgc = block.getFieldValue(dynamicFields.port_dropdown);
 	const grid_value = block.getFieldValue('FIELDNAME');
-	const code = ` %${grid_value} ${dropdown_ddgc} writeLedArray `;
-	return code.replace(/,/g, '');
+	const code = ` %${grid_value.join('').replace(/,/g, '')} ${dropdown_ddgc} writeLedArray `;
+	return code;
 };
 
 // Define the block
@@ -68,15 +68,26 @@ Blocks[blockType] = {
 		this.jsonInit(blockJsonDefinition);
 		const portUtils = PortUtils.getInstance();
 
-		//this.appendDummyInput()
-		this.appendEndRowInput().appendField(
-			portUtils.createPortDropdown(PORT_NAME),
-			dynamicFields.port_dropdown,
-		);
+		this.inputList[0]
+			.appendField(' Dec Value:')
+			.appendField('0', 'DEC_VALUE')
+			.appendField(' At Port')
+			.appendField(portUtils.createPortDropdown(PORT_NAME), dynamicFields.port_dropdown);
 
-		this.onchange = ({ type }: Events.Abstract) => {
-			if (type === Events.BLOCK_CREATE) {
+		this.onchange = (event: Events.Abstract) => {
+			if (event.type === Events.BLOCK_CREATE) {
 				portUtils.populateBlockPort(this, PORT_NAME, dynamicFields.port_dropdown);
+			}
+
+			if (!this.workspace || this.workspace.isDragging() || event.type === Events.BLOCK_MOVE) {
+				return;
+			}
+
+			const gridValue = this.getFieldValue('FIELDNAME');
+			if (gridValue && Array.isArray(gridValue) && gridValue[0]) {
+				const bits = gridValue[0];
+				const decValue = parseInt(bits.join(''), 2);
+				this.setFieldValue(decValue.toString(), 'DEC_VALUE');
 			}
 		};
 	},

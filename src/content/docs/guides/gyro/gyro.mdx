@@ -1,0 +1,53 @@
+---
+title: Using the Gyroscope
+description: Learn how to measure orientation and rotation using the Gyroscope gadget.
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+import BlockExample from '../../../../components/BlockExample.astro';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/gyro/block-forth-gyro.md?raw';
+
+The **Gyroscope** gadget allows your StemStacks projects to sense motion, specifically rotation. It can detect if your project is turning left, right, up, or down.
+
+## Hardware Setup
+
+The Gyroscope connects to any of the gadget ports on the StemCube.
+
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Gyroscope into the port.
+3.  **Secure**: Ensure the connector clicks into place.
+
+<Aside type="note">
+  The example code below initializes the Gyroscope on **Port 1**. Make sure your hardware matches or update the port selection in your code.
+</Aside>
+
+## Controlling the Gyroscope
+
+To use the gyroscope, you use the **Get Gyroscope** block. This block returns the X and Y rotation values.
+
+### Example Activity: Graphing Rotation
+
+Let's read the gyroscope values and display them on a graph to visualize the movement.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="gyro" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+   Can you use the Gyroscope to control a **Servo**? Make the servo move when you tilt the board!
+</Aside>

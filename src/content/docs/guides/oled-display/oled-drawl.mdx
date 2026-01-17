@@ -1,0 +1,74 @@
+---
+title: Drawing a Line
+description: Learn how to draw a line on the OLED Display.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import oledBlockImage from '../../blocks/gadgets/oled-display/oled_drawl_function.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/oled-display/oled-drawl/block-forth-oled-drawl.md?raw';
+
+The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED Draw Line** block draws a line between two points on the screen.
+
+## Hardware Setup
+
+The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
+
+## Controlling the Display
+
+To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
+
+### The Block
+
+<Image src={oledBlockImage} alt="OLED Draw Line Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X1" icon="setting">
+    X coordinate of the starting point (0-128).
+  </Card>
+  <Card title="Y1" icon="setting">
+    Y coordinate of the starting point (0-64).
+  </Card>
+  <Card title="X2" icon="setting">
+    X coordinate of the ending point (0-128).
+  </Card>
+  <Card title="Y2" icon="setting">
+    Y coordinate of the ending point (0-64).
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Line color (White or Black).
+  </Card>
+</CardGrid>
+
+## Example Activity: Drawing an X
+
+Let's create a program that draws a large "X" on the screen.
+
+### Scenario
+We will draw two diagonal lines crossing the screen.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we define a helper function `buildRadarScreen` (referenced as `w_RDR1` in the code) to configure the widget. This ensures the correct screen setup is loaded.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled-drawl" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you draw a "Lightning Bolt"? Use multiple draw line blocks in sequence with different coordinates to create a zigzag pattern!
+</Aside>

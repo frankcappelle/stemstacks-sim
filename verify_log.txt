@@ -1,0 +1,197 @@
+﻿npx : src\components\react\Bl
+ockly\plugins\save-to-image\i
+ndex.ts:1034:3 lint/correctne
+ss/noUnusedFunctionParameters
+  FIXABLE  ΓöüΓöüΓöüΓöüΓöüΓöü
+ΓöüΓöüΓöüΓöü
+At line:1 char:1
++ npx @biomejs/biome check 
+--write 
+--no-errors-on-unmatched 
+--files-ign ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (src\com  
+  ponents\...ΓöüΓöüΓöüΓöüΓ   
+ öü:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+
+  ! This parameter is unused.
+  
+    1032 Γöé 	private 
+svgToPngAndDownload(
+    1033 Γöé 		svgString: 
+string,
+  > 1034 Γöé 		blockType: 
+string,
+         Γöé 		^^^^^^^^^
+    1035 Γöé 		width: number,
+    1036 Γöé 		height: 
+number,
+  
+  i Unused parameters might 
+be the result of an 
+incomplete refactoring.
+  
+  i Unsafe fix: If this is 
+intentional, prepend 
+blockType with an underscore.
+  
+    1032 1032 Γöé   	private 
+svgToPngAndDownload(
+    1033 1033 Γöé   		
+svgString: string,
+    1034      Γöé - ΓåÆ ΓåÆ 
+blockType:┬╖string,
+         1034 Γöé + ΓåÆ ΓåÆ 
+_blockType:┬╖string,
+    1035 1035 Γöé   		width: 
+number,
+    1036 1036 Γöé   		
+height: number,
+  
+
+src\components\react\Blockly\
+plugins\save-to-image\index.t
+s:1080:3 lint/correctness/noU
+nusedFunctionParameters  
+FIXABLE  ΓöüΓöüΓöüΓöüΓöüΓöüΓö
+üΓöüΓöüΓöü
+
+  ! This parameter is unused.
+  
+    1078 Γöé 	private 
+svgToJpgAndDownload(
+    1079 Γöé 		svgString: 
+string,
+  > 1080 Γöé 		blockType: 
+string,
+         Γöé 		^^^^^^^^^
+    1081 Γöé 		width: number,
+    1082 Γöé 		height: 
+number,
+  
+  i Unused parameters might 
+be the result of an 
+incomplete refactoring.
+  
+  i Unsafe fix: If this is 
+intentional, prepend 
+blockType with an underscore.
+  
+    1078 1078 Γöé   	private 
+svgToJpgAndDownload(
+    1079 1079 Γöé   		
+svgString: string,
+    1080      Γöé - ΓåÆ ΓåÆ 
+blockType:┬╖string,
+         1080 Γöé + ΓåÆ ΓåÆ 
+_blockType:┬╖string,
+    1081 1081 Γöé   		width: 
+number,
+    1082 1082 Γöé   		
+height: number,
+  
+
+src\components\react\Blockly\
+plugins\save-to-image\index.t
+s:1126:3 lint/correctness/noU
+nusedFunctionParameters  
+FIXABLE  ΓöüΓöüΓöüΓöüΓöüΓöüΓö
+üΓöüΓöüΓöü
+
+  ! This parameter is unused.
+  
+    1124 Γöé 	private 
+svgToWebpAndDownload(
+    1125 Γöé 		svgString: 
+string,
+  > 1126 Γöé 		blockType: 
+string,
+         Γöé 		^^^^^^^^^
+    1127 Γöé 		width: number,
+    1128 Γöé 		height: 
+number,
+  
+  i Unused parameters might 
+be the result of an 
+incomplete refactoring.
+  
+  i Unsafe fix: If this is 
+intentional, prepend 
+blockType with an underscore.
+  
+    1124 1124 Γöé   	private 
+svgToWebpAndDownload(
+    1125 1125 Γöé   		
+svgString: string,
+    1126      Γöé - ΓåÆ ΓåÆ 
+blockType:┬╖string,
+         1126 Γöé + ΓåÆ ΓåÆ 
+_blockType:┬╖string,
+    1127 1127 Γöé   		width: 
+number,
+    1128 1128 Γöé   		
+height: number,
+  
+
+src\components\react\Blockly\
+plugins\save-to-image\index.t
+s:1343:41 lint/correctness/no
+UnusedFunctionParameters  
+FIXABLE  ΓöüΓöüΓöüΓöüΓöüΓöüΓö
+üΓöüΓöüΓöü
+
+  ! This parameter is unused.
+  
+    1341 Γöé 	 * @param 
+blockType The type of block 
+for filename generation.
+    1342 Γöé 	 */
+  > 1343 Γöé 	private 
+downloadSvg(svgString: 
+string, blockType: string): 
+void {
+         Γöé 	               
+                        
+^^^^^^^^^
+    1344 Γöé 		try {
+    1345 Γöé 			// Create 
+data URI from SVG
+  
+  i Unused parameters might 
+be the result of an 
+incomplete refactoring.
+  
+  i Unsafe fix: If this is 
+intentional, prepend 
+blockType with an underscore.
+  
+    1341 1341 Γöé   	 * 
+@param blockType The type of 
+block for filename 
+generation.
+    1342 1342 Γöé   	 */
+    1343      Γöé - ΓåÆ priva
+te┬╖downloadSvg(svgString:┬╖s
+tring,┬╖blockType:┬╖string):┬
+╖void┬╖{
+         1343 Γöé + ΓåÆ priva
+te┬╖downloadSvg(svgString:┬╖s
+tring,┬╖_blockType:┬╖string):
+┬╖void┬╖{
+    1344 1344 Γöé   		try {
+    1345 1345 Γöé   			// 
+Create data URI from SVG
+  
+
+Skipped 4 suggested fixes.
+If you wish to apply the suggested (unsafe) fixes, use the command biome check --write --unsafe
+
+Checked 258 files in 367ms. Fixed 1 file.
+Found 4 warnings.

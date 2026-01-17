@@ -1,19 +1,19 @@
-import cloudflare from '@astrojs/cloudflare';
+import fs from 'node:fs';
+
 import markdoc from '@astrojs/markdoc';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 
-import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
 
+// Load custom grammar
+const forthGrammar = JSON.parse(fs.readFileSync('./src/languages/forth.tmLanguage.json', 'utf-8'));
+
 // https://astro.build/config
 export default defineConfig({
-	adapter: cloudflare({
-		imageService: 'cloudflare',
-	}),
 	base: '/',
 
 	integrations: [
@@ -21,6 +21,9 @@ export default defineConfig({
 		starlight({
 			customCss: ['./src/styles/starlight.css'],
 			description: 'StemStacks',
+			expressiveCode: {
+				langs: [forthGrammar],
+			},
 			plugins: [
 				starlightSidebarTopics([
 					{
@@ -33,18 +36,22 @@ export default defineConfig({
 						icon: 'open-book',
 						items: [{ autogenerate: { directory: 'guides' }, label: 'Guides' }],
 						label: 'Guides',
-						link: '/guides/',
+						link: '/guides/introduction/',
+					},
+					{
+						items: [{ autogenerate: { directory: 'assets' }, label: 'Assets' }],
+						label: 'Assets',
+						link: '/assets/',
 					},
 				]),
 			],
 			title: 'StemStacks',
 		}),
 		markdoc(),
-		keystatic({
-			configPath: './keystatic.config.ts',
-		}),
+
 		mdx(),
 	],
+	output: 'static',
 
 	vite: {
 		plugins: [tailwindcss()],

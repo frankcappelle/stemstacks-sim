@@ -5,6 +5,8 @@ description: Learn how to compose melodies using the Song block.
 
 import { Aside } from '@astrojs/starlight/components';
 import BlockExample from '../../../../components/BlockExample.astro';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/speaker/block-forth-speaker-song.md?raw';
 
 The **Song** block allows you to compose custom melodies that can be played by the Speaker. This happens in the **MyDictionary** tab, where you define your song as a new "word" that can be used later.
 
@@ -19,23 +21,17 @@ The **Song** block allows you to compose custom melodies that can be played by t
 
 Once defined, your song becomes a block that you can use in the **Build** tab.
 
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
 ### Step-by-Step Implementation
 
 <BlockExample gadget="speaker" />
 
 ### Code / Logic
 
-```forth
-: g_My_Song forth also music also P1 c@ initTones   .|  OCT3   C  D  E  F  MUSICCHANNEL ledcDetachPin ;
-
-: main
-  begin
-    g_My_Song ( play the song defined above )
-    1000 ms   ( wait 1 second )
-    KEY? if init_ports EXIT THEN
-  again
-;
-```
+<BlockCode code={forthCode} />
 
 ## Challenge
 

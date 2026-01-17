@@ -1,0 +1,65 @@
+---
+title: Setting the Cursor Position
+description: Learn how to set the cursor position on the OLED Display.  
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import oledBlockImage from '../../blocks/gadgets/oled-display/oled_setcursor_function.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/oled-display/oled-setcursor/block-forth-oled-setcursor.md?raw';
+
+The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED Set Cursor** block sets the cursor position for subsequent text operations.
+
+## Hardware Setup
+
+The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
+
+## Controlling the Display
+
+To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
+
+### The Block
+
+<Image src={oledBlockImage} alt="OLED Set Cursor Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X" icon="setting">
+    X coordinate (0-128).
+  </Card>
+  <Card title="Y" icon="setting">
+    Y coordinate (0-64).
+  </Card>
+</CardGrid>
+
+## Example Activity: Positioning Text
+
+Let's create a program that places text at specific locations.
+
+### Scenario
+We will print "Top-Left" at (0,0) and "Bottom-Right" at (60, 50).
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we can define helper functions to clean up our main code.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled-setcursor" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you make a "Diagonal Label"? Print the same word multiple times, but change the cursor position each time to create a staircase effect!
+</Aside>

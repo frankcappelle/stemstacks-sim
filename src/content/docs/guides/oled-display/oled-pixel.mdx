@@ -1,0 +1,68 @@
+---
+title: Drawing a Single Pixel
+description: Learn how to draw a pixel on the OLED Display.
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../components/BlockExample.astro';
+import oledBlockImage from '../../blocks/gadgets/oled-display/oled_OledPixel_function.png';
+import BlockCode from '../../../../components/BlockCode.astro';
+import forthCode from '../../assets/oled-display/oled-pixel/block-forth-oled-pixel.md?raw';
+
+The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED Set Pixel** block is used to turn on a single pixel at a specific coordinate.
+
+## Hardware Setup
+
+The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
+
+## Controlling the Display
+
+To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
+
+### The Block
+
+<Image src={oledBlockImage} alt="OLED Set Pixel Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X" icon="setting">
+    X coordinate of the pixel (0-128).
+  </Card>
+  <Card title="Y" icon="setting">
+    Y coordinate of the pixel (0-64).
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Pixel color (White or Black).
+  </Card>
+</CardGrid>
+
+## Example Activity: Blinking Pixel
+
+Let's create a program that blinks a single pixel at coordinates (10, 10).
+
+### Scenario
+We will turn the pixel on, wait, turn it off, and wait again.
+
+### MyDictionary Tab
+
+In the **MyDictionary** tab, we define a helper function `buildRadarScreen` (referenced as `w_RDR1` in the code) to configure the widget. This ensures the correct screen setup is loaded.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled-pixel" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you draw a line of pixels? Try using a variable for the X coordinate and increment it in a loop to draw a horizontal line!
+</Aside>

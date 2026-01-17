@@ -1,0 +1,57 @@
+{
+	"patterns": [
+		{
+			"comment": "Comments: ( ... ) and \\ ...",
+			"patterns": [
+				{
+					"begin": "\\(",
+					"end": "\\)",
+					"name": "comment.block.forth"
+				},
+				{
+					"match": "\\\\.*$",
+					"name": "comment.line.backslash.forth"
+				}
+			]
+		},
+		{
+			"begin": "\\.\\\" ",
+			"comment": "Strings: .\" ... \"",
+			"end": "\\\"",
+			"name": "string.quoted.double.forth"
+		},
+		{
+			"comment": "Numbers: decimal, hex, binary",
+			"match": "\\b-?[0-9]+\\b|\\b-?\\$[0-9A-Fa-f]+\\b|\\b%[01]+\\b",
+			"name": "constant.numeric.forth"
+		},
+		{
+			"captures": {
+				"1": {
+					"name": "keyword.control.forth"
+				},
+				"2": {
+					"name": "entity.name.function.forth"
+				}
+			},
+			"comment": "Definition: : name ... ;",
+			"match": "(:)\\s+(\\S+)"
+		},
+		{
+			"comment": "Keywords",
+			"match": "\\b(?i)(;|begin|again|if|else|then|do|loop|exit|dup|drop|swap|over|rot|and|or|xor|not|true|false|ms|main)\\b",
+			"name": "keyword.control.forth"
+		},
+		{
+			"comment": "Operators",
+			"match": "\\s(\\+|\\-|\\*|\\/|@|!|\\.|c@|c!)\\s",
+			"name": "keyword.operator.forth"
+		},
+		{
+			"comment": "Pin/Port variables (P1..P4, PB1..PB4)",
+			"match": "\\b(P[1-4]|PB[1-4])\\b",
+			"name": "variable.language.forth"
+		}
+	],
+	"scopeName": "source.forth"
+}

@@ -7,9 +7,9 @@
  * Usage: /block-renderer?type=block_type_name
  */
 import BlocklyLayout from "@/layouts/Blockly.astro";
-import { BlockRenderer } from "@/components/react/BlockRenderer";
+import { BlockRenderer as Renderer } from "@/components/react/BlockRenderer";
 ---
 
 <BlocklyLayout title="Block Renderer" description="Block Renderer for Documentation">
-	<BlockRenderer client:only="react" />
+	<Renderer client:only="react" />
 </BlocklyLayout>

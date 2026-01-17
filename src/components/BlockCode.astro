@@ -1,0 +1,14 @@
+---
+import { Code } from '@astrojs/starlight/components';
+
+interface Props {
+  code: string;
+}
+
+const { code } = Astro.props;
+
+// Strip frontmatter
+const cleanCode = code.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+---
+
+<Code code={cleanCode} lang="forth" />
