@@ -15,6 +15,7 @@ import { XtermTerminal, type XtermTerminalRef } from '@/components/react/xterm';
 
 // Import our custom hooks
 import { useBlocklyWorkspaceManager } from '@/hooks/useBlocklyWorkspaceManager';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { useWorkspaceFileOperations } from '@/hooks/useWorkspaceFileOperations';
 
 import { debounce } from '@forth-blockly/main/debounce';
@@ -56,6 +57,7 @@ import { configureInfoIcon, installInfoIconPlugin } from '@forth-blockly/plugins
 import { registerPluginSaveToImage } from '@forth-blockly/plugins/save-to-image';
 
 export function ForthWorkspace() {
+	const isMobile = useMediaQuery('(max-width: 768px)');
 	const [selectedValue, setSelectedValue] = useState<ForthBlockly.WorkspaceType>('frame');
 	const [selectedBottomView, setSelectedBottomView] = useState('code');
 	const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
@@ -282,11 +284,16 @@ export function ForthWorkspace() {
 	}, [selectedValue, handleManualSave, handleFrameSaved, handleFunctionSaved]);
 
 	return (
-		<div className="flex h-screen w-full flex-col">
+		<div className="flex h-screen w-full flex-col overflow-x-hidden">
 			<PublicNavbar />
-			<div className="relative flex h-full w-full flex-col md:flex-row">
-				<ResizablePanelGroup direction="horizontal">
-					<ResizablePanel defaultSize={70} maxSize={80} minSize={70} onResize={handleResize}>
+			<div className="relative flex h-full w-full flex-col md:flex-row overflow-hidden">
+				<ResizablePanelGroup direction={isMobile ? 'vertical' : 'horizontal'}>
+					<ResizablePanel
+						defaultSize={isMobile ? 50 : 70}
+						maxSize={80}
+						minSize={isMobile ? 30 : 70}
+						onResize={handleResize}
+					>
 						<div className="max-[60%] h-full w-full">
 							<div className="relative flex-1 h-full w-full">
 								{/* Workspace toggle */}
@@ -384,7 +391,12 @@ export function ForthWorkspace() {
 						</div>
 					</ResizablePanel>
 					<ResizableHandle withHandle />
-					<ResizablePanel defaultSize={30} maxSize={30} minSize={20} onResize={handleResize}>
+					<ResizablePanel
+						defaultSize={isMobile ? 50 : 30}
+						maxSize={isMobile ? 70 : 30}
+						minSize={isMobile ? 20 : 20}
+						onResize={handleResize}
+					>
 						<div className="h-full w-full flex flex-col bg-gradient-to-b from-background/80 to-background">
 							{/* Fixed-size Canvas Section */}
 							<div className="flex-shrink-0 p-1">
@@ -443,6 +455,6 @@ export function ForthWorkspace() {
 					/>
 				</DialogContent>
 			</Dialog>
-		</div>
+		</div >
 	);
 }

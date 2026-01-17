@@ -14,7 +14,7 @@ interface WorkspaceToggleProps {
 
 export const WorkspaceToggle = ({ selectedValue, onValueChange }: WorkspaceToggleProps) => {
 	return (
-		<div className="absolute top-6 left-1/2 -translate-x-1/2 z-50">
+		<div className="workspace-toggle-controls absolute top-6 left-1/2 -translate-x-1/2 z-[60] md:top-6 md:left-1/2 md:-translate-x-1/2 max-md:top-4 max-md:scale-95">
 			<div className="relative group">
 				{/* Animated background gradient */}
 				<div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 blur-2xl rounded-full animate-gradient group-hover:from-purple-500/30 group-hover:via-blue-500/30 group-hover:to-purple-500/30 transition-colors duration-500"></div>
@@ -32,8 +32,8 @@ export const WorkspaceToggle = ({ selectedValue, onValueChange }: WorkspaceToggl
 						<ToggleGroupItem
 							aria-label="Toggle frame"
 							className={cn(
-								'relative px-10 py-2.5 rounded-full transition-all duration-500',
-								'text-base font-semibold tracking-wide',
+								'relative px-6 sm:px-10 py-2.5 rounded-full transition-all duration-500',
+								'text-sm sm:text-base font-semibold tracking-wide',
 								'text-zinc-700 dark:text-zinc-200',
 								'data-[state=on]:bg-gradient-to-r data-[state=on]:from-purple-500 data-[state=on]:via-blue-500 data-[state=on]:to-purple-500',
 								'data-[state=on]:text-white data-[state=on]:shadow-lg',
@@ -52,8 +52,8 @@ export const WorkspaceToggle = ({ selectedValue, onValueChange }: WorkspaceToggl
 						<ToggleGroupItem
 							aria-label="Toggle function"
 							className={cn(
-								'relative px-10 py-2.5 rounded-full transition-all duration-500',
-								'text-base font-semibold tracking-wide',
+								'relative px-6 sm:px-10 py-2.5 rounded-full transition-all duration-500',
+								'text-sm sm:text-base font-semibold tracking-wide',
 								'text-zinc-700 dark:text-zinc-200',
 								'data-[state=on]:bg-gradient-to-r data-[state=on]:from-purple-500 data-[state=on]:via-blue-500 data-[state=on]:to-purple-500',
 								'data-[state=on]:text-white data-[state=on]:shadow-lg',
@@ -94,7 +94,7 @@ export const FileActionButtons = ({
 	lastSaveTime,
 }: FileActionButtonsProps) => {
 	return (
-		<div className="absolute top-6 right-6 z-50">
+		<div className="file-action-controls absolute top-6 right-6 z-[60] md:top-6 md:right-6 max-md:top-4 max-md:right-2 max-md:scale-95">
 			<div className="relative group">
 				{/* Animated background gradient */}
 				<div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 blur-2xl rounded-full animate-gradient group-hover:from-purple-500/30 group-hover:via-blue-500/30 group-hover:to-purple-500/30 transition-colors duration-500"></div>
@@ -176,7 +176,7 @@ export const SaveResetButtons = ({
 	lastSaveTime,
 }: SaveResetButtonsProps) => {
 	return (
-		<div className="absolute top-20 right-6 z-50">
+		<div className="absolute top-20 right-6 z-50 md:top-20 md:right-6 max-md:top-20 max-md:right-2 max-md:scale-90">
 			<div className="relative group">
 				{/* Animated background gradient */}
 				<div className="absolute inset-0 bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20 blur-2xl rounded-full animate-gradient group-hover:from-purple-500/30 group-hover:via-blue-500/30 group-hover:to-purple-500/30 transition-colors duration-500"></div>

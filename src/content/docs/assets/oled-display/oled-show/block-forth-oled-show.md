@@ -1,3 +1,8 @@
+﻿---
+title: Forth Code Snippet
+draft: true
+---
+
 : initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 OLED-DISPLAY-INIT
 ;
 
@@ -8,3 +13,4 @@ initStemStacks
     oledDisplay 1000 ms
     KEY? if init_ports EXIT THEN again
 ;
+

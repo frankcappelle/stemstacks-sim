@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./blockly.css";
 @import "./starlight.css";
+@import "./responsive.css";
 
 @plugin 'tailwindcss-animate';
 

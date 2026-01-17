@@ -1,3 +1,8 @@
+﻿---
+title: Forth Code Snippet
+draft: true
+---
+
 : initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 STEP-MOTOR-INIT
 ;
 
@@ -8,3 +13,4 @@ initStemStacks
     200 1 0 P1 g_stepMotor 1000 ms
     KEY? if init_ports EXIT THEN again
 ;
+

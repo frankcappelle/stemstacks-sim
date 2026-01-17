@@ -287,23 +287,23 @@ export const CanvasDisplay = ({
 	};
 
 	return (
-		<div className={`relative w-[320px] h-[320px] shadow-lg rounded overflow-hidden ${className}`}>
+		<div
+			className={`relative w-full max-w-[320px] aspect-square shadow-lg rounded overflow-hidden ${className}`}
+		>
 			<canvas
-				className="absolute inset-0 rounded"
+				className="absolute inset-0 rounded w-full h-full"
 				height={CANVAS_HEIGHT}
 				ref={bgCanvasRef}
 				style={{ zIndex: 0 }}
 				width={CANVAS_WIDTH}
 			/>
 			<canvas
-				className="absolute rounded"
+				className="absolute rounded w-full h-full"
 				height={CANVAS_HEIGHT}
 				ref={fgCanvasRef}
 				style={{
-					height: '320px',
 					left: '0px',
 					top: '0px',
-					width: '320px',
 					zIndex: 1,
 				}}
 				width={CANVAS_WIDTH}
