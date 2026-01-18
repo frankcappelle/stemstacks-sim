@@ -1,0 +1,69 @@
+---
+title: To LCD
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./to_lcd.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Configures text display settings for LCD output including position, alignment, font style, and colors.  
+
+
+## Preview
+
+<Image src={blockImage} alt="To LCD block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="xpos" icon="setting">
+    X position for the text
+
+    - **Type:** `field_number`
+    - **Range:** 0 - 300
+    - **Default:** `20`
+  </Card>
+  <Card title="ypos" icon="setting">
+    Y position for the text
+
+    - **Type:** `field_number`
+    - **Range:** 0 - 300
+    - **Default:** `20`
+  </Card>
+  <Card title="align" icon="setting">
+    Text alignment relative to position
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Bottom Left`
+  </Card>
+  <Card title="fstyle" icon="setting">
+    Font size/style
+
+    - **Type:** `field_dropdown`
+    - **Default:** `6`
+  </Card>
+  <Card title="fontcolour" icon="setting">
+    Color of the text (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#ff0000`
+  </Card>
+  <Card title="bgcolour" icon="setting">
+    Background color (hex format)
+
+    - **Type:** `field_colour`
+    - **Default:** `#000000`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Display text at position (20, 20) with roboto6 font
+    roboto6 20 20 $ff0000 $000000 BL_DATUM displayText
+    ```
+  </TabItem>
+</Tabs>

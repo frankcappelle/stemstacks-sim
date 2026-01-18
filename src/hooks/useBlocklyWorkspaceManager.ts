@@ -172,6 +172,30 @@ export function useBlocklyWorkspaceManager({
 				} catch (error) {
 					console.error(`[${workspaceType}] Error loading saved workspace:`, error);
 				}
+			} else {
+				// No saved state, load from initialJson
+				try {
+					// Disable events during load
+					Events.disable();
+					try {
+						serialization.workspaces.load(initialJson, workspace);
+					} finally {
+						Events.enable();
+					}
+					svgResize(workspace);
+
+					if (workspaceType === 'function') {
+						updateGadgetsFromFrameWorkspace();
+					}
+					hasLoadedFromStorage.current = true;
+
+					// Signal initialization complete
+					if (onInitComplete) {
+						onInitComplete(workspace);
+					}
+				} catch (error) {
+					console.error(`[${workspaceType}] Error loading initial workspace:`, error);
+				}
 			}
 		}
 	}, [shouldSkipInit, initialJson, workspaceType, workspace, onInitComplete]);
@@ -186,7 +210,7 @@ export function useBlocklyWorkspaceManager({
 				const toolbox = workspace.getToolbox();
 				if (toolbox) {
 					// @ts-ignore
-					const items = [toolbox.getToolboxItems(), Trashcan.getInstance()];
+					const items = toolbox.getToolboxItems();
 					// @ts-ignore - cache the content map for direct access to items by ID
 					const contentMap = toolbox.contentMap_;
 
@@ -213,7 +237,7 @@ export function useBlocklyWorkspaceManager({
 						if (itemId) {
 							// Use cached content map if available, otherwise get from toolbox
 							// @ts-ignore - getToolboxItemById() is available but not in the type definition
-							const item = toolboxCache?.contentMap[itemId] || toolbox.getToolboxItemById(itemId);
+							const item = toolboxCache?.contentMap?.[itemId] || toolbox.getToolboxItemById(itemId);
 
 							if (item) {
 								// Make sure all parent categories are expanded

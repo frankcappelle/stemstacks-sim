@@ -1,0 +1,47 @@
+---
+title: New Task
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./new_task.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a looping task that runs repeatedly at a specified interval. Useful for background operations.  
+
+
+## Preview
+
+<Image src={blockImage} alt="New Task block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="new_task_name" icon="setting">
+    Name for the new task
+
+    - **Type:** `field_input`
+    - **Default:** `NewTask`
+  </Card>
+  <Card title="task" icon="setting">
+    The statements to execute in each iteration
+
+    - **Type:** `input_statement`
+  </Card>
+  <Card title="INTERVAL" icon="setting">
+    Time in milliseconds between each iteration
+
+    - **Type:** `field_number`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a task that loops every 1000ms
+    : _NewTask Begin do_something 1000 ms Again ;
+    ```
+  </TabItem>
+</Tabs>

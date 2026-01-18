@@ -1,0 +1,43 @@
+---
+title: Set Min Max
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./set_min_max.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Sets minimum and maximum boundary values for constraining input ranges.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Set Min Max block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="min" icon="setting">
+    The minimum value
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="max" icon="setting">
+    The maximum value
+
+    - **Type:** `field_number`
+    - **Default:** `100`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set range from 0 to 100
+    0 100 setMinMax
+    ```
+  </TabItem>
+</Tabs>

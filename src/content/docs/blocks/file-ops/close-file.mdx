@@ -1,0 +1,26 @@
+---
+title: Close File
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./close_file.png";
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Closes the currently open file on the SD card. Should be called after file operations are complete.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Close File block" />
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Close the current file
+    _current-file close-file drop
+    ```
+  </TabItem>
+</Tabs>

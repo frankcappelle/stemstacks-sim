@@ -8,8 +8,9 @@
 
 	/* Layout adjustments */
 	.h-screen {
-		height: auto;
-		min-height: 100vh;
+		height: 100vh !important;
+		height: 100dvh !important;
+		min-height: -webkit-fill-available;
 	}
 
 	/* Specific Control Adjustments to prevent overlaps */

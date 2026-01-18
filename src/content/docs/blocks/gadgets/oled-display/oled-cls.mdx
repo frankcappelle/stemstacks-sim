@@ -1,0 +1,26 @@
+---
+title: OLED Clear Screen
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_cls_function.png";
+
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+
+Clears the OLED display screen.  
+
+
+## Preview
+
+<Image src={blockImage} alt="OLED Clear Screen block" />
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Clear the OLED display
+    oledCls oledDisplay
+    ```
+  </TabItem>
+</Tabs>

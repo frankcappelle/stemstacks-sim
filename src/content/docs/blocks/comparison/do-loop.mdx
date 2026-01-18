@@ -1,0 +1,54 @@
+---
+title: Do Loop
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./do_loop.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a counted loop that executes the enclosed statements a specific number of times. The loop iterates from start value to limit with a specified increment.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Do Loop block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="LIMIT" icon="setting">
+    The upper limit value for the loop counter
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="START" icon="setting">
+    The starting value for the loop counter
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="INCREMENT" icon="setting">
+    The step value to add to the counter each iteration
+
+    - **Type:** `field_number`
+    - **Default:** `1`
+  </Card>
+  <Card title="WORDS" icon="setting">
+    The statements to execute in each loop iteration
+
+    - **Type:** `input_statement`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Loop from 0 to 10, incrementing by 1 each time
+    10 0 do I . 1 +loop
+    ```
+  </TabItem>
+</Tabs>

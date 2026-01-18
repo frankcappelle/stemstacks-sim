@@ -294,7 +294,7 @@ export function ForthWorkspace() {
 						minSize={isMobile ? 30 : 70}
 						onResize={handleResize}
 					>
-						<div className="max-[60%] h-full w-full">
+						<div className="h-full w-full">
 							<div className="relative flex-1 h-full w-full">
 								{/* Workspace toggle */}
 								<WorkspaceToggle onValueChange={setSelectedValue} selectedValue={selectedValue} />

@@ -280,46 +280,22 @@ export function useWorkspaceFileOperations({
 			// Reset filename to default
 			updateCurrentFilename('Untitled Project');
 
-			// Clear and reinitialize the actual workspaces
-			if (frameWorkspace) {
-				frameWorkspace.clear();
-				// Disable events during reset to prevent any unintended side effects
-				Events.disable();
-				try {
-					serialization.workspaces.load(defaultFrameWorkspaceJson, frameWorkspace);
-				} finally {
-					Events.enable();
-				}
-				svgResize(frameWorkspace);
+			// Reset code to empty
+			updateFrameCode('');
+			updateFunctionCode('');
 
-				// Regenerate code for frame workspace
-				const frameGeneratedCode = forthGenerator.workspaceToCode(frameWorkspace);
-				updateFrameCode(frameGeneratedCode);
+			// Explicitly clear local storage to force a fresh start from defaults on reload
+			localStorage.removeItem('frameWorkspaceJson');
+			localStorage.removeItem('functionWorkspaceJson');
+			localStorage.removeItem('frameCode');
+			localStorage.removeItem('functionCode');
+			localStorage.removeItem('currentFilename');
+			// Clear legacy or duplicate keys if they exist
+			localStorage.removeItem('frameWorkspaceState');
+			localStorage.removeItem('functionWorkspaceState');
 
-				// Update gadgets in function workspace based on frame workspace
-				updateGadgetsFromFrameWorkspace();
-			}
-
-			if (functionWorkspace) {
-				functionWorkspace.clear();
-				// Disable events during reset to prevent any unintended side effects
-				Events.disable();
-				try {
-					serialization.workspaces.load(defaultFunctionWorkspaceJson, functionWorkspace);
-				} finally {
-					Events.enable();
-				}
-				svgResize(functionWorkspace);
-
-				// Regenerate code for function workspace
-				const functionGeneratedCode = forthGenerator.workspaceToCode(functionWorkspace);
-				updateFunctionCode(functionGeneratedCode);
-			}
-
-			// Update last save time
-			const now = new Date();
-			const timeString = now.toLocaleTimeString();
-			setLastSaveTime(`Reset: ${timeString}`);
+			// Reload the page to ensure a fresh state
+			window.location.reload();
 		}
 	}, [
 		frameWorkspace,

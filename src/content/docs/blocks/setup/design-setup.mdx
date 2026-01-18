@@ -1,0 +1,68 @@
+---
+title: Frame Setup
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./frame_setup.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+The main setup block for configuring the STEM Stacks hardware frame. Assigns gadgets to the 5 available ports and contains setup code for the TFT display widgets.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Frame Setup block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="preview" icon="setting">
+    Whether to show gadgets on the cube display
+
+    - **Type:** `field_checkbox`
+    - **Default:** `TRUE`
+  </Card>
+  <Card title="port_1" icon="setting">
+    Gadget type for Port 1
+
+    - **Type:** `field_grid_dropdown_base64`
+    - **Default:** `Blank`
+  </Card>
+  <Card title="port_2" icon="setting">
+    Gadget type for Port 2
+
+    - **Type:** `field_grid_dropdown_base64`
+  </Card>
+  <Card title="port_3" icon="setting">
+    Gadget type for Port 3
+
+    - **Type:** `field_grid_dropdown_base64`
+  </Card>
+  <Card title="port_4" icon="setting">
+    Gadget type for Port 4
+
+    - **Type:** `field_grid_dropdown_base64`
+  </Card>
+  <Card title="port_5" icon="setting">
+    Gadget type for Port 5
+
+    - **Type:** `field_grid_dropdown_base64`
+  </Card>
+  <Card title="setup_blocks" icon="setting">
+    Setup blocks for TFT widgets and initialization
+
+    - **Type:** `input_statement`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Initialize with temperature sensor on port 1 and DC motor on port 2
+    : initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 TEMPERATURE-INIT P2 DCMOTOR-INIT ; initStemStacks
+    ```
+  </TabItem>
+</Tabs>

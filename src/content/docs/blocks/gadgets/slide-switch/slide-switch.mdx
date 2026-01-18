@@ -1,0 +1,42 @@
+---
+title: Read Slide Switch
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./slide_switch_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Reads the state of a slide switch connected to the specified port.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Read Slide Switch block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="slide_switch" icon="setting">
+    Switch number to read
+
+    - **Type:** `field_dropdown`
+    - **Default:** `SS1`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Read slide switch 1 from selected port
+    1 P1 readSlideSwitch
+    ```
+  </TabItem>
+</Tabs>

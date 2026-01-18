@@ -1,0 +1,48 @@
+---
+title: Brick Motor Speed
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./brick_motor_speed.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Sets the speed and direction of a BRICK motor.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Brick Motor Speed block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="motor" icon="setting">
+    Motor selection
+
+    - **Type:** `field_dropdown`
+    - **Default:** `A`
+  </Card>
+  <Card title="DIRECTION" icon="setting">
+    Motor direction
+
+    - **Type:** `field_dropdown`
+    - **Default:** `CW`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set BRICK motor A speed
+    P1 0 1 + + 0 + c@ swap mcpwmSetDuty
+    ```
+  </TabItem>
+</Tabs>

@@ -41,11 +41,11 @@ export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
 		// 3. Handle Control Structures (indentation)
 		formatted = formatted
 			// Loops: begin ... again/until/repeat
-			.replace(/ begin /g, '\n  begin\n    ')
-			.replace(/ again /g, '\n  again')
-			.replace(/ until /g, '\n  until')
-			.replace(/ repeat /g, '\n  repeat')
-			.replace(/ while /g, '\n    while') // 'while' often stays with the loop body
+			.replace(/ begin /gi, '\n  begin\n    ')
+			.replace(/ again /gi, '\n  again')
+			.replace(/ until /gi, '\n  until')
+			.replace(/ repeat /gi, '\n  repeat')
+			.replace(/ while /gi, '\n    while') // 'while' often stays with the loop body
 
 			// Conditionals: key? if ... then
 			// We try to keep simple ifs on one line, but maybe break 'if' if it's long?

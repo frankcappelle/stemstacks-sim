@@ -1,0 +1,37 @@
+---
+title: Stack Operators
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./stack_ops.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Provides stack manipulation operations for working with values on the Forth data stack.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Stack Operators block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="stack_ops" icon="setting">
+    The stack operation to perform
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Dup`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Duplicate the top stack value
+    DUP
+    ```
+  </TabItem>
+</Tabs>

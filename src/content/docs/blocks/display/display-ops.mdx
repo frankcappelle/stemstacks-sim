@@ -1,0 +1,43 @@
+---
+title: Display Operations
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./display_ops.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Provides display configuration operations such as setting text padding for the TFT display.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Display Operations block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="display_ops" icon="setting">
+    The display operation to perform
+
+    - **Type:** `field_dropdown`
+    - **Default:** `Set Text Padding`
+  </Card>
+  <Card title="padding" icon="setting">
+    The padding value to set
+
+    - **Type:** `field_input`
+    - **Default:** `20`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set text padding to 20 pixels
+    20 setTextPadding
+    ```
+  </TabItem>
+</Tabs>

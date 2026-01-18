@@ -1,0 +1,37 @@
+---
+title: Manual Code Entry
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./manual_entry.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Allows entering raw Forth code directly. Use for advanced operations not covered by standard blocks.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Manual Code Entry block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="my_code" icon="setting">
+    The raw Forth code to execute
+
+    - **Type:** `field_multilinetext`
+    - **Default:** `nop`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Enter raw Forth code
+    nop
+    ```
+  </TabItem>
+</Tabs>

@@ -72,8 +72,9 @@
 	"scripts": {
 		"astro": "astro",
 		"astro check": "astro check",
-		"build": "astro build",
-		"dev": "astro dev",
+		"build": "npm run clean:vite && astro build",
+		"clean:vite": "node scripts/clean-vite.js",
+		"dev": "npm run clean:vite && astro dev",
 		"docs:generate": "tsx scripts/generate-block-docs.ts",
 		"docs:images": "tsx scripts/generate-block-images.ts",
 		"format.check": "npx biome check --write src",

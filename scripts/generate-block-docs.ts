@@ -859,10 +859,18 @@ async function deleteFilesRecursive(dir: string, extension: string) {
 			// Remove empty directories
 			const remaining = await readdir(fullPath);
 			if (remaining.length === 0) {
-				await rm(fullPath, { recursive: true });
+				try {
+					await rm(fullPath, { recursive: true });
+				} catch (e) {
+					console.warn(`Could not remove empty directory ${fullPath}: ${e}`);
+				}
 			}
 		} else if (entry.isFile() && entry.name.endsWith(extension)) {
-			await rm(fullPath);
+			try {
+				await rm(fullPath);
+			} catch (e) {
+				console.warn(`Could not remove file ${fullPath}: ${e}`);
+			}
 		}
 	}
 }
@@ -1052,6 +1060,87 @@ function generateMainIndexMarkdown(blocks: BlockInfo[]): string {
 }
 
 /**
+ * Update block help definitions CSV with new image URLs
+ */
+async function updateHelpDefinitions(blocks: BlockInfo[]) {
+	const HELP_CSV_PATH = 'Help Page/block_help_populated.csv';
+	const HELP_IMAGE_BASE_URL = 'https://stemstacks.org/help/images/';
+
+	if (!existsSync(HELP_CSV_PATH)) {
+		console.warn(`Help CSV not found at ${HELP_CSV_PATH}`);
+		return;
+	}
+
+	console.log('\nUpdating help definitions CSV...');
+
+	try {
+		const csvContent = await readFile(HELP_CSV_PATH, 'utf-8');
+		const lines = csvContent.split('\n');
+		if (lines.length < 1) return;
+
+		const header = lines[0];
+		// Simple CSV parse that handles optional quotes
+		const columns = header.split(',').map(c => c.replace(/^["']|["']$/g, '').trim());
+		const blockNameIdx = columns.indexOf('block_name');
+		const blockImageUrlIdx = columns.indexOf('block_image_url');
+		const descriptionIdx = columns.indexOf('description');
+
+		if (blockNameIdx === -1 || blockImageUrlIdx === -1) {
+			console.error(`CSV header is missing required columns. Found: ${columns.join(', ')}`);
+			return;
+		}
+
+		let updatedCount = 0;
+		const updatedLines = lines.map((line, idx) => {
+			if (idx === 0 || !line.trim()) return line;
+
+			const fields = line.split(',');
+			const blockName = fields[blockNameIdx]?.replace(/^["']|["']$/g, '').trim();
+
+			if (!blockName) return line;
+
+			// Find matching block
+			const block = blocks.find((b) => b.blockType === blockName);
+			if (block) {
+				// We found a match for this block name
+				let changed = false;
+
+				if (block.imagePath) {
+					// Update image URL if we have a generated image
+					fields[blockImageUrlIdx] = `${HELP_IMAGE_BASE_URL}${block.blockType}.png`;
+					changed = true;
+				}
+
+				if (block.jsdoc?.description && descriptionIdx !== -1) {
+					// Only update if current description is empty to avoid overwriting manual edits
+					const currentDesc = fields[descriptionIdx]?.trim();
+					if (!currentDesc || currentDesc === '""' || currentDesc === "''") {
+						// Clean up description for CSV (no newlines, escape quotes)
+						const cleanDesc = block.jsdoc.description
+							.replace(/\n/g, ' ')
+							.replace(/"/g, '""');
+						fields[descriptionIdx] = `"${cleanDesc}"`;
+						changed = true;
+					}
+				}
+
+				if (changed) {
+					updatedCount++;
+					return fields.join(',');
+				}
+			}
+
+			return line;
+		});
+
+		await writeFile(HELP_CSV_PATH, updatedLines.join('\n'), 'utf-8');
+		console.log(`Updated ${updatedCount} entries in help definitions CSV.`);
+	} catch (error) {
+		console.error('Error updating help definitions CSV:', error);
+	}
+}
+
+/**
  * Main function
  */
 async function main() {
@@ -1065,7 +1154,7 @@ async function main() {
 
 	// Find all block files
 	console.log('Scanning for block files...');
-	const blockFiles = await findBlockFiles(BLOCKS_DIR + '/gadgets/led-array', BLOCKS_DIR);
+	const blockFiles = await findBlockFiles(BLOCKS_DIR, BLOCKS_DIR);
 	console.log(`Found ${blockFiles.length} block files`);
 
 	// Parse each block file
@@ -1087,7 +1176,7 @@ async function main() {
 	console.log('\\nGenerating block images...');
 	let imagePathMap = new Map<string, string>();
 	try {
-		imagePathMap = await generateBlockImages(BLOCKS_DIR + '/gadgets/led-array', BLOCKS_DIR);
+		imagePathMap = await generateBlockImages(BLOCKS_DIR, BLOCKS_DIR);
 		// Assign image paths to blocks
 		for (const block of blocks) {
 			const imagePath = imagePathMap.get(block.blockType);
@@ -1235,6 +1324,9 @@ async function main() {
 	} catch (error) {
 		console.error('Error generating main index:', error);
 	}
+
+	// Update help definitions CSV
+	await updateHelpDefinitions(blocks);
 
 	console.log(
 		`\nDocumentation generation complete! Generated ${docsGenerated} documentation files (of ${blocks.length} total blocks) and ${blocksByCategory.size + 1} index files.`,

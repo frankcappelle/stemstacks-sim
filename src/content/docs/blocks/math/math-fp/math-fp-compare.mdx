@@ -1,0 +1,37 @@
+---
+title: Floating Point Compare
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./fp_math_comp.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Performs floating-point comparison operations on two values from the stack. Returns a boolean flag.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Floating Point Compare block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="fp_math_compare" icon="setting">
+    The comparison operation to perform
+
+    - **Type:** `field_dropdown`
+    - **Default:** `f=`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Compare if two floating point values are equal
+    f=
+    ```
+  </TabItem>
+</Tabs>

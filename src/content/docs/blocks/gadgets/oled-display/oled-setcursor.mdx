@@ -1,0 +1,43 @@
+---
+title: OLED Set Cursor
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_setcursor_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Sets the text cursor position on the OLED display.  
+
+
+## Preview
+
+<Image src={blockImage} alt="OLED Set Cursor block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="X" icon="setting">
+    X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="Y" icon="setting">
+    Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set cursor to 0, 0
+    0 0 oledSetCursor
+    ```
+  </TabItem>
+</Tabs>

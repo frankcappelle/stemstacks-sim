@@ -1,0 +1,59 @@
+---
+title: Vertical Slider
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./vertical_slide.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Creates a vertical slider widget on the TFT screen. The slider can be positioned anywhere on the screen with customizable name and label.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Vertical Slider block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="value" icon="setting">
+    Internal name/identifier for the slider
+
+    - **Type:** `field_input`
+    - **Default:** `vs1`
+  </Card>
+  <Card title="label" icon="setting">
+    Text label displayed below the slider
+
+    - **Type:** `field_input`
+    - **Default:** `VSlider`
+  </Card>
+  <Card title="xpos" icon="setting">
+    X position of the slider on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 320
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+  <Card title="ypos" icon="setting">
+    Y position of the slider on the screen
+
+    - **Type:** `field_slider`
+    - **Range:** 0 - 320
+    - **Step:** 1
+    - **Default:** `0`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Create a vertical slider at position (200, 30) with label "Volume"
+    z" Volume" 0 200 30  s" buildVSlide w_vs1" evaluate
+    ```
+  </TabItem>
+</Tabs>

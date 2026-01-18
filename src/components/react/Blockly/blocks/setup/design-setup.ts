@@ -30,7 +30,7 @@ import {
 	TEMPERATURE_PORT_IMAGE,
 } from './_images';
 
-export const ALL_PORTS = ['port_1', 'port_2', 'port_3', 'port_4', 'port_5'];
+export const ALL_PORTS = ['port_1', 'port_2', 'port_3', 'port_4'];
 
 const PORT_OPTIONS = [
 	[
@@ -38,7 +38,7 @@ const PORT_OPTIONS = [
 			alt: 'Blank',
 			height: 90,
 			src: BLANK_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		BLANK_PORT_IMAGE.name,
 	],
@@ -47,7 +47,7 @@ const PORT_OPTIONS = [
 			alt: 'Temperature',
 			height: 90,
 			src: TEMPERATURE_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		TEMPERATURE_PORT_IMAGE.name,
 	],
@@ -56,7 +56,7 @@ const PORT_OPTIONS = [
 			alt: 'Button',
 			height: 90,
 			src: PUSH_BUTTON_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		PUSH_BUTTON_PORT_IMAGE.name,
 	],
@@ -65,7 +65,7 @@ const PORT_OPTIONS = [
 			alt: 'Slide Switch',
 			height: 90,
 			src: SLIDE_SWITCH_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		SLIDE_SWITCH_PORT_IMAGE.name,
 	],
@@ -74,7 +74,7 @@ const PORT_OPTIONS = [
 			alt: 'Light Level',
 			height: 90,
 			src: LIGHT_LEVEL_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		LIGHT_LEVEL_PORT_IMAGE.name,
 	],
@@ -83,7 +83,7 @@ const PORT_OPTIONS = [
 			alt: 'Brick Motor',
 			height: 90,
 			src: BRICK_MOTOR_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		BRICK_MOTOR_PORT_IMAGE.name,
 	],
@@ -92,7 +92,7 @@ const PORT_OPTIONS = [
 			alt: 'DC Motor',
 			height: 90,
 			src: DC_MOTOR_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		DC_MOTOR_PORT_IMAGE.name,
 	],
@@ -101,7 +101,7 @@ const PORT_OPTIONS = [
 			alt: 'Remote Socket',
 			height: 90,
 			src: REMOTE_SOCKET_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		REMOTE_SOCKET_PORT_IMAGE.name,
 	],
@@ -110,7 +110,7 @@ const PORT_OPTIONS = [
 			alt: 'Gyroscope',
 			height: 90,
 			src: GYROSCOPE_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		GYROSCOPE_PORT_IMAGE.name,
 	],
@@ -119,7 +119,7 @@ const PORT_OPTIONS = [
 			alt: 'Led-Bank',
 			height: 90,
 			src: LED_BANK_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		LED_BANK_PORT_IMAGE.name,
 	],
@@ -128,7 +128,7 @@ const PORT_OPTIONS = [
 			alt: 'Servo',
 			height: 90,
 			src: SERVO_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		SERVO_PORT_IMAGE.name,
 	],
@@ -137,7 +137,7 @@ const PORT_OPTIONS = [
 			alt: 'Rotary-Encoder',
 			height: 90,
 			src: ROTARY_ENCODER_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		ROTARY_ENCODER_PORT_IMAGE.name,
 	],
@@ -146,7 +146,7 @@ const PORT_OPTIONS = [
 			alt: 'OLED-Display',
 			height: 90,
 			src: OLED_DISPLAY_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		OLED_DISPLAY_PORT_IMAGE.name,
 	],
@@ -155,7 +155,7 @@ const PORT_OPTIONS = [
 			alt: 'Speaker',
 			height: 90,
 			src: SPEAKER_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		SPEAKER_PORT_IMAGE.name,
 	],
@@ -164,7 +164,7 @@ const PORT_OPTIONS = [
 			alt: 'Step-Motor',
 			height: 90,
 			src: STEP_MOTOR_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		STEP_MOTOR_PORT_IMAGE.name,
 	],
@@ -173,7 +173,7 @@ const PORT_OPTIONS = [
 			alt: 'Radar',
 			height: 90,
 			src: RADAR_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		RADAR_PORT_IMAGE.name,
 	],
@@ -182,7 +182,7 @@ const PORT_OPTIONS = [
 			alt: 'Moisture',
 			height: 90,
 			src: MOISTURE_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		MOISTURE_PORT_IMAGE.name,
 	],
@@ -191,7 +191,7 @@ const PORT_OPTIONS = [
 			alt: 'RFID Reader',
 			height: 90,
 			src: RFID_READER_PORT_IMAGE.base64,
-			width: 60,
+			width: 90,
 		},
 		RFID_READER_PORT_IMAGE.name,
 	],
@@ -222,9 +222,13 @@ const PORT_OPTIONS = [
 
 export const blockType = 'frame_setup';
 
+const TRANSPARENT_PIXEL =
+	'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+
 export const blockJsonDefinition = {
 	args0: [
 		{
+			checked: true,
 			name: 'preview',
 			type: 'field_checkbox',
 		},
@@ -232,10 +236,41 @@ export const blockJsonDefinition = {
 			name: '',
 			type: 'input_dummy',
 		},
+		// Row 2: Labels with spacers
+		{
+			alt: 'spacer',
+			height: 1,
+			src: TRANSPARENT_PIXEL,
+			type: 'field_image',
+			width: 14,
+		},
+		{
+			alt: 'spacer',
+			height: 1,
+			src: TRANSPARENT_PIXEL,
+			type: 'field_image',
+			width: 55,
+		},
+		{
+			alt: 'spacer',
+			height: 1,
+			src: TRANSPARENT_PIXEL,
+			type: 'field_image',
+			width: 55,
+		},
+		{
+			alt: 'spacer',
+			height: 1,
+			src: TRANSPARENT_PIXEL,
+			type: 'field_image',
+			width: 55,
+		},
+
 		{
 			name: '',
 			type: 'input_dummy',
 		},
+		// Row 3: Dropdowns
 		{
 			columns: '6',
 			name: 'port_1',
@@ -260,12 +295,7 @@ export const blockJsonDefinition = {
 			options: PORT_OPTIONS,
 			type: 'field_grid_dropdown_base64',
 		},
-		{
-			columns: '6',
-			name: 'port_5',
-			options: PORT_OPTIONS,
-			type: 'field_grid_dropdown_base64',
-		},
+
 		{
 			name: '',
 			type: 'input_dummy',
@@ -294,7 +324,7 @@ export const blockJsonDefinition = {
 	colour: COLOR_MAP.SETUP.block,
 	helpUrl: '',
 	message0:
-		' Show Gadgets on Cube:%1 %2 PORT - 1          PORT - 2        PORT - 3         PORT - 4         PORT - 5  %3 %4 %5 %6 %7 %8  %9 Pick-a-Gadget %10 %11  %12 %13  ',
+		' Show Gadgets on Cube:%1 %2 %3 PORT-1 %4  PORT-2 %5 PORT-3 %6 PORT-4 %7 %8 %9 %10 %11 %12 ↑ Pick-a-Gadget ↑ %13 ↓ Place-a-Widget ↓ %14 %15 %16  ',
 	tooltip: '',
 	type: blockType,
 };
@@ -317,13 +347,9 @@ forthGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =>
 	if (dropdown_port_4 !== '') {
 		dropdown_port_4 = `P4 ${dropdown_port_4}-INIT `;
 	}
-	let dropdown_port_5 = block.getFieldValue('port_5');
-	if (dropdown_port_5 !== '') {
-		dropdown_port_5 = `P5 ${dropdown_port_5}-INIT `;
-	}
-
+	/* Removed port 5 logic */
 	const statement_setup_blocks = generator.statementToCode(block, 'setup_blocks');
-	const code = `: initStemStacks init_ports cls  ${preview} setPreviewGadgets drawrj45   ${dropdown_port_1}${dropdown_port_2}${dropdown_port_3}${dropdown_port_4}${dropdown_port_5}${statement_setup_blocks} ; \ninitStemStacks \n`;
+	const code = `: initStemStacks init_ports cls  ${preview} setPreviewGadgets drawrj45   ${dropdown_port_1}${dropdown_port_2}${dropdown_port_3}${dropdown_port_4}${statement_setup_blocks} ; \ninitStemStacks \n`;
 
 	return code;
 };
@@ -334,11 +360,10 @@ canvasGenerator.forBlock[blockType] = (block: Block, generator: CodeGenerator) =
 	const dropdown_port_2 = block.getFieldValue('port_2');
 	const dropdown_port_3 = block.getFieldValue('port_3');
 	const dropdown_port_4 = block.getFieldValue('port_4');
-	const dropdown_port_5 = block.getFieldValue('port_5');
-
+	/* Removed port 5 logic */
 	const statement_setup_blocks = generator.statementToCode(block, 'setup_blocks');
 	// No whitespace or newlines to ensure valid JSON
-	const code = `{"command":"configPorts","args":["${preview}","${dropdown_port_1}","${dropdown_port_2}","${dropdown_port_3}","${dropdown_port_4}","${dropdown_port_5}"]}${statement_setup_blocks ? `,${statement_setup_blocks}` : ''}`;
+	const code = `{"command":"configPorts","args":["${preview}","${dropdown_port_1}","${dropdown_port_2}","${dropdown_port_3}","${dropdown_port_4}"]}${statement_setup_blocks ? `,${statement_setup_blocks}` : ''}`;
 
 	return code;
 };

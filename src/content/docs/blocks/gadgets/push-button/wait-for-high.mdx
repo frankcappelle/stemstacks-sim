@@ -1,0 +1,42 @@
+---
+title: Wait For High
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./push_button_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Waits for a high pulse on the specified push button pin.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Wait For High block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="button_pressed" icon="setting">
+    Button pin to wait for
+
+    - **Type:** `field_dropdown`
+    - **Default:** `PB1`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Wait for high on PB1
+    P1 1 waitForHighPulse
+    ```
+  </TabItem>
+</Tabs>

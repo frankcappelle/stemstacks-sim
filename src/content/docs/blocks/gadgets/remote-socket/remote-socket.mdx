@@ -1,0 +1,42 @@
+---
+title: Remote Socket
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./remote_socket.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Controls a remote socket (power outlet) connected to the specified port.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Remote Socket block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="ONOFF" icon="setting">
+    Socket state
+
+    - **Type:** `field_dropdown`
+    - **Default:** `ON`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Turn socket on
+    P1 socketOn
+    ```
+  </TabItem>
+</Tabs>

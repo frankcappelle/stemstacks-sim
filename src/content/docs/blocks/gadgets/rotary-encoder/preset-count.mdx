@@ -1,0 +1,42 @@
+---
+title: Preset Count
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./preset_count.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Sets a preset count value for the rotary encoder on a specific port.  
+
+
+## Preview
+
+<Image src={blockImage} alt="Preset Count block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="precount" icon="setting">
+    The preset count value
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+
+    - **Type:** `field_dropdown`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Set preset count to 0 on port
+    0 encoderSetCountP1
+    ```
+  </TabItem>
+</Tabs>

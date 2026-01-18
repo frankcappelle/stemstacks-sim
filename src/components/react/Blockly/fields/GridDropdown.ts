@@ -79,8 +79,8 @@ export class GridDropdown extends FieldDropdown {
 		if (!config.options) {
 			throw new Error(
 				'options are required for the dropdown field. The ' +
-					'options property must be assigned an array of ' +
-					'[humanReadableValue, languageNeutralValue] tuples.',
+				'options property must be assigned an array of ' +
+				'[humanReadableValue, languageNeutralValue] tuples.',
 			);
 		}
 		return new GridDropdown(config.options, undefined, config);
@@ -236,7 +236,7 @@ if (!registry.hasItem('Field', 'field_grid_dropdown_base64')) {
 
 // Register CSS for grid layout with image support
 Css.register(`
- /** Setup grid layout of DropDown */
+/** Setup grid layout of DropDown */
  .fieldGridDropDownContainer.blocklyMenu {
    display: grid;
    grid-gap: 8px;
@@ -248,18 +248,19 @@ Css.register(`
    display: flex !important;
    align-items: center !important;
    justify-content: center !important;
-   width: 90px !important; /* changed from default 60px */
-   height: 90px !important; /* changed from default 60px */
+   width: 100px !important; /* fit 90px image + 4px padding*2 + 1px border*2 */
+   height: 100px !important;
    border: 1px solid rgba(243, 221, 25, 0.82);
    border-radius: 4px;
    color: white;
-   padding: 4px !important;
+   padding: 4px !important; /* Uniform padding on all sides */
    box-sizing: border-box;
    overflow: hidden;
    min-width: auto;
-   padding-left: 4px !important; /* Changed from 15px to match other padding */
-   font-size: 18px !important; /* Added larger font size */
-   font-weight: bold; /* Optional: make text bold for better visibility */
+   font-size: 18px !important;
+   font-weight: bold;
+   /* Ensure the item itself is centered if the grid cell is larger */
+   justify-self: center;
  }
  
  /* Change look of selected cell */
@@ -284,8 +285,10 @@ Css.register(`
  
  /* Style for images in menu items and in the field */
  .blocklyFieldGridDropdownMenuItem, .blocklyFieldGridDropdownImage {
-   max-width: 90% !important;
-   max-height: 90% !important;
+   max-width: 100% !important;
+   max-height: 100% !important;
    object-fit: contain !important;
+   margin: 0 !important; /* Ensure no external margin affects centering */
+   display: block !important;
  }
 `);

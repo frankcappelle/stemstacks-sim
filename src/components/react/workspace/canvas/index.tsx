@@ -167,7 +167,24 @@ export const CanvasDisplay = ({
 				const img = new Image();
 				img.src = image.base64;
 
-				ctx.drawImage(img, 0, 26, width, height, x - width / 2, y - height, width, height);
+				// Margin for visual separation (1px border)
+				const margin = 1;
+				const innerWidth = width - margin * 2;
+				const innerHeight = height - margin * 2;
+				const destX = x - width / 2 + margin;
+				const destY = y - height + margin;
+
+				ctx.drawImage(
+					img,
+					0,
+					0,
+					img.naturalWidth,
+					img.naturalHeight,
+					destX,
+					destY,
+					innerWidth,
+					innerHeight,
+				);
 			};
 
 			// Draw preview port if gadget is shown

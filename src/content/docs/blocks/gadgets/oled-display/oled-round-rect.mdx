@@ -1,0 +1,73 @@
+---
+title: OLED Round Rectangle
+---
+
+import { Image } from "astro:assets";
+import blockImage from "./oled_round_rect_function.png";
+
+import { CardGrid, Card, Tabs, TabItem } from "@astrojs/starlight/components";
+
+Draws a rounded rectangle on the OLED display.  
+
+
+## Preview
+
+<Image src={blockImage} alt="OLED Round Rectangle block" />
+
+## Parameters
+
+<CardGrid cols={2}>
+  <Card title="X" icon="setting">
+    Start X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="Y" icon="setting">
+    Start Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="X2" icon="setting">
+    Width/End X coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="Y2" icon="setting">
+    Height/End Y coordinate
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="RADIUS" icon="setting">
+    Corner radius
+
+    - **Type:** `field_number`
+    - **Default:** `0`
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Rectangle color
+
+    - **Type:** `field_dropdown`
+    - **Default:** `White`
+  </Card>
+  <Card title="FILLED" icon="setting">
+    Whether to fill the rectangle
+
+    - **Type:** `field_dropdown`
+    - **Default:** `No`
+  </Card>
+</CardGrid>
+
+## Examples
+
+<Tabs>
+  <TabItem label="Example 1">
+    ```js
+    // Draw rounded rectangle
+    10 10 50 40 5 1 oledRectR oledDisplay
+    ```
+  </TabItem>
+</Tabs>
