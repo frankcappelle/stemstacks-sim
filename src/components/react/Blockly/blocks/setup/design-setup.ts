@@ -382,11 +382,18 @@ const updateToolboxContents = (
 	const categories = workspace.getToolbox().getToolboxItems();
 	const dynamicCategory = categories.find((category: any) => category.name_ === categoryName);
 	if (dynamicCategory) {
-		let oldContents = dynamicCategory.flyoutItems_ || [];
-		// update only if the new contents are different from the old contents
-		if (JSON.stringify(oldContents) !== JSON.stringify(newContents)) {
-			oldContents = newContents;
-			dynamicCategory.updateFlyoutContents(newContents);
+		const shouldBeVisible = newContents.length > 0;
+		if (typeof dynamicCategory.setVisible === 'function') {
+			dynamicCategory.setVisible(shouldBeVisible);
+		}
+
+		if (shouldBeVisible) {
+			let oldContents = dynamicCategory.flyoutItems_ || [];
+			// update only if the new contents are different from the old contents
+			if (JSON.stringify(oldContents) !== JSON.stringify(newContents)) {
+				oldContents = newContents;
+				dynamicCategory.updateFlyoutContents(newContents);
+			}
 		}
 	}
 };
