@@ -4,7 +4,15 @@ import { svgResize } from 'blockly';
 
 import { useStore } from '@nanostores/react';
 
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -64,6 +72,7 @@ export function ForthWorkspace() {
 	const [canvasCommands, setCanvasCommands] = useState<ForthCanvas.CanvasCommand[]>([]);
 	const [frameSaved, setFrameSaved] = useState(false);
 	const [functionSaved, setFunctionSaved] = useState(false);
+	const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
 
 	// Get state from nano stores
 	const currentFilename = useStore($currentFilename);
@@ -309,12 +318,12 @@ export function ForthWorkspace() {
 									onImportClick={handleImportClick}
 								/>
 
-								{/* Save and reset buttons */}
+								{/* --- TOP RIGHT BUTTONS --- */}
 								<SaveResetButtons
 									isExporting={isExporting}
 									isSaving={isSaving}
 									lastSaveTime={lastSaveTime}
-									onReset={handleReset}
+									onReset={() => setIsResetDialogOpen(true)}
 									onSave={handleSaveClick}
 								/>
 
@@ -453,6 +462,32 @@ export function ForthWorkspace() {
 						src={helpUrl ?? ''}
 						title="StemStacks Help"
 					/>
+				</DialogContent>
+			</Dialog>
+			{/* Reset Confirmation Dialog */}
+			<Dialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
+				<DialogContent>
+					<DialogHeader>
+						<DialogTitle>Reset StemStacks?</DialogTitle>
+						<DialogDescription>
+							Are you sure you want to reset all workspaces? This action cannot be undone and
+							will clear all your current work.
+						</DialogDescription>
+					</DialogHeader>
+					<DialogFooter>
+						<Button variant="outline" onClick={() => setIsResetDialogOpen(false)}>
+							Cancel
+						</Button>
+						<Button
+							variant="destructive"
+							onClick={() => {
+								setIsResetDialogOpen(false);
+								handleReset();
+							}}
+						>
+							Reset All
+						</Button>
+					</DialogFooter>
 				</DialogContent>
 			</Dialog>
 		</div>

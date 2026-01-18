@@ -94,11 +94,15 @@ export function useWorkspaceFileOperations({
 		setIsExporting(true);
 		try {
 			// Make sure both workspaces are up to date
+			console.log('handleExport called');
+			console.log('frameWorkspace:', !!frameWorkspace);
+			console.log('functionWorkspace:', !!functionWorkspace);
+
 			if (frameWorkspace && functionWorkspace) {
 				// Create the export object with both workspace states and filename
 				const exportData = {
 					exportDate: new Date().toISOString(),
-					filename: currentFilename,
+					filename: currentFilename || 'Untitled Project',
 					frameWorkspace:
 						typeof frameWorkspaceJson === 'string'
 							? JSON.parse(frameWorkspaceJson)
@@ -110,32 +114,82 @@ export function useWorkspaceFileOperations({
 					version: '1.0',
 				};
 
-				// Convert to JSON and create a blob
+				// Convert to JSON
 				const jsonString = JSON.stringify(exportData, null, 2);
-				const blob = new Blob([jsonString], { type: 'application/json' });
+				const safeName = (currentFilename || 'stem-stacks-project').replace(/[^a-z0-9\-_ ]/gi, '_').trim();
+				const fileName = `${safeName}-${new Date().toISOString().slice(0, 10)}.json`;
 
-				// Create a download link and trigger it
-				const url = URL.createObjectURL(blob);
-				const a = document.createElement('a');
-				a.href = url;
-				// Use current filename for download, fallback to date-based name
-				const sanitizedFilename = currentFilename.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-				a.download = `${sanitizedFilename || 'stem-stacks-workspaces'}-${new Date().toISOString().slice(0, 10)}.json`;
-				document.body.appendChild(a);
-				a.click();
+				const triggerDownloadFallback = () => {
+					console.log('Using fallback download method');
+					const blob = new Blob([jsonString], { type: 'application/json' });
+					const url = URL.createObjectURL(blob);
+					const a = document.createElement('a');
+					a.href = url;
+					a.download = fileName;
+					document.body.appendChild(a);
 
-				// Clean up
-				document.body.removeChild(a);
-				URL.revokeObjectURL(url);
+					setTimeout(() => {
+						try {
+							a.click();
+							console.log('Fallback download triggered:', fileName);
+						} catch (err) {
+							console.error('Download click failed:', err);
+						} finally {
+							document.body.removeChild(a);
+							URL.revokeObjectURL(url);
+							finalizeSave();
+						}
+					}, 100);
+				};
 
-				// Show feedback
-				const now = new Date();
-				const timeString = now.toLocaleTimeString();
-				setLastSaveTime(`Exported: ${timeString}`);
+				const finalizeSave = () => {
+					const now = new Date();
+					setLastSaveTime(`Exported: ${now.toLocaleTimeString()}`);
+					setIsExporting(false);
+				};
+
+				// Try native file picker API first
+				const saveWithPicker = async () => {
+					try {
+						// Check if API is supported
+						if ('showSaveFilePicker' in window) {
+							const handle = await (window as any).showSaveFilePicker({
+								suggestedName: fileName,
+								types: [
+									{
+										description: 'StemStacks Project',
+										accept: { 'application/json': ['.json'] },
+									},
+								],
+							});
+							const writable = await handle.createWritable();
+							await writable.write(jsonString);
+							await writable.close();
+							console.log('Native save successful');
+							finalizeSave();
+						} else {
+							throw new Error('File System Access API not supported');
+						}
+					} catch (err: any) {
+						if (err.name === 'AbortError') {
+							console.log('User cancelled save');
+							setIsExporting(false);
+							return;
+						}
+						console.warn('Native save failed, falling back:', err);
+						triggerDownloadFallback();
+					}
+				};
+
+				// Execute save
+				saveWithPicker();
+
+			} else {
+				console.error('Export failed: One or both workspaces are missing');
+				setIsExporting(false);
 			}
 		} catch (error) {
 			console.error('Failed to export workspaces:', error);
-		} finally {
 			setIsExporting(false);
 		}
 	}, [
@@ -269,43 +323,34 @@ export function useWorkspaceFileOperations({
 
 	// Function to handle workspace reset
 	const handleReset = useCallback(async () => {
-		// Show confirmation dialog
-		if (
-			window.confirm('Are you sure you want to reset all workspaces? This action cannot be undone.')
-		) {
-			// Reset workspace JSON state stores
-			resetFrameWorkspaceJson();
-			resetFunctionWorkspaceJson();
+		// Reset workspace JSON state stores
+		resetFrameWorkspaceJson();
+		resetFunctionWorkspaceJson();
 
-			// Reset filename to default
-			updateCurrentFilename('Untitled Project');
+		// Reset filename to default
+		updateCurrentFilename('Untitled Project');
 
-			// Reset code to empty
-			updateFrameCode('');
-			updateFunctionCode('');
+		// Reset code to empty
+		updateFrameCode('');
+		updateFunctionCode('');
 
-			// Explicitly clear local storage to force a fresh start from defaults on reload
-			localStorage.removeItem('frameWorkspaceJson');
-			localStorage.removeItem('functionWorkspaceJson');
-			localStorage.removeItem('frameCode');
-			localStorage.removeItem('functionCode');
-			localStorage.removeItem('currentFilename');
-			// Clear legacy or duplicate keys if they exist
-			localStorage.removeItem('frameWorkspaceState');
-			localStorage.removeItem('functionWorkspaceState');
+		// Explicitly clear local storage to force a fresh start from defaults on reload
+		localStorage.removeItem('frameWorkspaceJson');
+		localStorage.removeItem('functionWorkspaceJson');
+		localStorage.removeItem('frameCode');
+		localStorage.removeItem('functionCode');
+		localStorage.removeItem('currentFilename');
+		// Clear legacy or duplicate keys if they exist
+		localStorage.removeItem('frameWorkspaceState');
+		localStorage.removeItem('functionWorkspaceState');
 
-			// Reload the page to ensure a fresh state
-			window.location.reload();
-		}
+		// Reload the page to ensure a fresh state
+		window.location.reload();
 	}, [
-		frameWorkspace,
-		functionWorkspace,
 		resetFrameWorkspaceJson,
 		resetFunctionWorkspaceJson,
 		updateFrameCode,
 		updateFunctionCode,
-		defaultFrameWorkspaceJson,
-		defaultFunctionWorkspaceJson,
 	]);
 
 	return {

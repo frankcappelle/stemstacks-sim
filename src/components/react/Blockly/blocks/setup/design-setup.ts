@@ -388,13 +388,10 @@ const updateToolboxContents = (
 		}
 
 		if (shouldBeVisible) {
-			let oldContents = dynamicCategory.flyoutItems_ || [];
-			// update only if the new contents are different from the old contents
-			if (JSON.stringify(oldContents) !== JSON.stringify(newContents)) {
-				oldContents = newContents;
-				dynamicCategory.updateFlyoutContents(newContents);
-			}
+			dynamicCategory.updateFlyoutContents(newContents);
 		}
+	} else {
+		console.warn(`[Toolbox] Category '${categoryName}' not found in toolbox.`);
 	}
 };
 
