@@ -4,6 +4,7 @@ import { svgResize } from 'blockly';
 
 import { useStore } from '@nanostores/react';
 
+import { Button } from '@/components/ui/button';
 import {
 	Dialog,
 	DialogContent,
@@ -12,7 +13,6 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -465,25 +465,25 @@ export function ForthWorkspace() {
 				</DialogContent>
 			</Dialog>
 			{/* Reset Confirmation Dialog */}
-			<Dialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
+			<Dialog onOpenChange={setIsResetDialogOpen} open={isResetDialogOpen}>
 				<DialogContent>
 					<DialogHeader>
 						<DialogTitle>Reset StemStacks?</DialogTitle>
 						<DialogDescription>
-							Are you sure you want to reset all workspaces? This action cannot be undone and
-							will clear all your current work.
+							Are you sure you want to reset all workspaces? This action cannot be undone and will
+							clear all your current work.
 						</DialogDescription>
 					</DialogHeader>
 					<DialogFooter>
-						<Button variant="outline" onClick={() => setIsResetDialogOpen(false)}>
+						<Button onClick={() => setIsResetDialogOpen(false)} variant="outline">
 							Cancel
 						</Button>
 						<Button
-							variant="destructive"
 							onClick={() => {
 								setIsResetDialogOpen(false);
 								handleReset();
 							}}
+							variant="destructive"
 						>
 							Reset All
 						</Button>

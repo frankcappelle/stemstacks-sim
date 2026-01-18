@@ -116,7 +116,9 @@ export function useWorkspaceFileOperations({
 
 				// Convert to JSON
 				const jsonString = JSON.stringify(exportData, null, 2);
-				const safeName = (currentFilename || 'stem-stacks-project').replace(/[^a-z0-9\-_ ]/gi, '_').trim();
+				const safeName = (currentFilename || 'stem-stacks-project')
+					.replace(/[^a-z0-9\-_ ]/gi, '_')
+					.trim();
 				const fileName = `${safeName}-${new Date().toISOString().slice(0, 10)}.json`;
 
 				const triggerDownloadFallback = () => {
@@ -157,8 +159,8 @@ export function useWorkspaceFileOperations({
 								suggestedName: fileName,
 								types: [
 									{
-										description: 'StemStacks Project',
 										accept: { 'application/json': ['.json'] },
+										description: 'StemStacks Project',
 									},
 								],
 							});
@@ -183,7 +185,6 @@ export function useWorkspaceFileOperations({
 
 				// Execute save
 				saveWithPicker();
-
 			} else {
 				console.error('Export failed: One or both workspaces are missing');
 				setIsExporting(false);
@@ -346,12 +347,7 @@ export function useWorkspaceFileOperations({
 
 		// Reload the page to ensure a fresh state
 		window.location.reload();
-	}, [
-		resetFrameWorkspaceJson,
-		resetFunctionWorkspaceJson,
-		updateFrameCode,
-		updateFunctionCode,
-	]);
+	}, [resetFrameWorkspaceJson, resetFunctionWorkspaceJson, updateFrameCode, updateFunctionCode]);
 
 	return {
 		fileInputRef,
