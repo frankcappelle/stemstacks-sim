@@ -79,8 +79,8 @@ export class GridDropdown extends FieldDropdown {
 		if (!config.options) {
 			throw new Error(
 				'options are required for the dropdown field. The ' +
-				'options property must be assigned an array of ' +
-				'[humanReadableValue, languageNeutralValue] tuples.',
+					'options property must be assigned an array of ' +
+					'[humanReadableValue, languageNeutralValue] tuples.',
 			);
 		}
 		return new GridDropdown(config.options, undefined, config);
