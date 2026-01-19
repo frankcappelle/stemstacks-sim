@@ -10,12 +10,13 @@ declare global {
 		}
 
 		interface ToolboxCategory {
-			kind: 'category' | 'search' | 'favourite';
-			name: string;
-			color: string;
-			categoryColor: string;
-			icon: React.ElementType;
-			visible: boolean;
+			kind: 'category' | 'search' | 'favourite' | 'label';
+			name?: string;
+			text?: string;
+			color?: string;
+			categoryColor?: string;
+			icon?: React.ElementType;
+			visible?: boolean;
 			custom?: string;
 			contents?: Contents[] | ToolboxCategory[];
 		}
