@@ -1,0 +1,61 @@
+---
+title: Bit Grid
+description: Sets the bits in a 4x1 LED array using a bitmap interface. Includes an inline real-time decimal value display.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./bit_grid.png";
+
+Sets the bits in a 4x1 LED array using a bitmap interface. Includes an inline real-time decimal value display.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Bit Grid block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="FIELDNAME" icon="setting">
+    Bitmap pattern
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="bit_grid" />
+
+### Code / Logic
+
+export const forthCode = `// Set bits matching pattern
+%0000
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

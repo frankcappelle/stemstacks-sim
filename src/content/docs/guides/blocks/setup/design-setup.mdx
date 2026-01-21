@@ -1,0 +1,79 @@
+---
+title: Frame Setup
+description: The main setup block for configuring the STEM Stacks hardware frame. Assigns gadgets to the 5 available ports and contains setup code for the TFT disp
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./frame_setup.png";
+
+The main setup block for configuring the STEM Stacks hardware frame. Assigns gadgets to the 5 available ports and contains setup code for the TFT display widgets.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Frame Setup block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="preview" icon="setting">
+    Whether to show gadgets on the cube display
+  </Card>
+  <Card title="port_1" icon="setting">
+    Gadget type for Port 1
+  </Card>
+  <Card title="port_2" icon="setting">
+    Gadget type for Port 2
+  </Card>
+  <Card title="port_3" icon="setting">
+    Gadget type for Port 3
+  </Card>
+  <Card title="port_4" icon="setting">
+    Gadget type for Port 4
+  </Card>
+  <Card title="port_5" icon="setting">
+    Gadget type for Port 5
+  </Card>
+  <Card title="setup_blocks" icon="setting">
+    Setup blocks for TFT widgets and initialization
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="frame_setup" />
+
+### Code / Logic
+
+export const forthCode = `// Initialize with temperature sensor on port 1 and DC motor on port 2
+: initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 TEMPERATURE-INIT P2 DCMOTOR-INIT ; initStemStacks
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

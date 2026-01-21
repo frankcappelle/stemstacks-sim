@@ -12,8 +12,20 @@ import { forthGenerator } from '@forth-blockly/code-generator';
  *   @default "Dup"
  *
  * @example
- * // Duplicate the top stack value
- * DUP
+ * \ Duplicate the top stack value
+ * 5 DUP . . ( 5 5 )
+ *
+ * \ Drop the top stack value
+ * 5 6 DROP . ( 5 )
+ * 
+ * \ Swap the top two stack values
+ * 1 2 SWAP . . ( 1 2 )
+ *
+ * \ Copy the second stack value to top
+ * 1 2 OVER . . . ( 1 2 1 )
+ *
+ * \ Rotate the top three stack values
+ * 1 2 3 ROT . . . ( 1 3 2 )
  */
 
 export const blockType = 'stack_ops';

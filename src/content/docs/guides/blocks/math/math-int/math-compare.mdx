@@ -1,0 +1,67 @@
+---
+title: Math Compare
+description: Performs integer comparison operations on two values (n1 n2) from the stack. Returns a boolean flag.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../../components/BlockCode.astro';
+import blockImage from "./math_compare.png";
+
+Performs integer comparison operations on two values (n1 n2) from the stack. Returns a boolean flag.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Math Compare block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="mathcompare" icon="setting">
+    The comparison operation to perform
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="math_compare" />
+
+### Code / Logic
+
+export const forthCode = `\ Check if Equal
+5 5 = . ( -1 / true )
+
+\ Check if Greater Than
+10 5 > . ( -1 / true )
+
+\ Check if Less Than
+5 10 < . ( -1 / true )
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,64 @@
+---
+title: New Word
+description: Defines a new custom word (function) that can be called from other parts of the program.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./new_word.png";
+
+Defines a new custom word (function) that can be called from other parts of the program.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="New Word block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="new_word_name" icon="setting">
+    Name for the new word
+  </Card>
+  <Card title="CONTAINER" icon="setting">
+    The statements that make up the word's body
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="new_word" />
+
+### Code / Logic
+
+export const forthCode = `// Define a word named "add_five" that adds 5 to TOS
+: _add_five 5 + ;
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

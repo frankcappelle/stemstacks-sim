@@ -1,0 +1,61 @@
+---
+title: Loop Index
+description: Gets the current loop index value. Use I for the innermost loop, J for the next outer loop, and K for the outermost loop in nested loops.  
+sidebar:
+  order: 50
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./loop_index.png";
+
+Gets the current loop index value. Use I for the innermost loop, J for the next outer loop, and K for the outermost loop in nested loops.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Loop Index block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="index" icon="setting">
+    The loop index to retrieve
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="loop_index" />
+
+### Code / Logic
+
+export const forthCode = `// Get the current index value of the innermost loop
+I
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

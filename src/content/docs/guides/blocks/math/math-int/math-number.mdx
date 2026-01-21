@@ -1,0 +1,61 @@
+---
+title: Math Number
+description: Pushes a numeric value onto the stack for use in calculations.  
+sidebar:
+  order: 50
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../../components/BlockCode.astro';
+import blockImage from "./math_number.png";
+
+Pushes a numeric value onto the stack for use in calculations.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Math Number block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="get_number" icon="setting">
+    The number value to push to stack
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="math_number" />
+
+### Code / Logic
+
+export const forthCode = `// Push number 42 to stack
+42
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

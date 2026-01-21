@@ -18,7 +18,7 @@ import { dirname, join, relative } from 'path';
 import { type Browser, chromium, type Page } from 'playwright';
 
 const BLOCKS_DIR = 'src/components/react/Blockly/blocks';
-const DOCS_DIR = 'src/content/docs/blocks';
+const DOCS_DIR = 'src/content/docs/guides/blocks';
 const DEV_SERVER_URL = 'http://localhost:4321';
 const DEV_SERVER_STARTUP_TIMEOUT = 30000; // 30 seconds
 
@@ -160,13 +160,8 @@ function stopDevServer(): void {
 export async function generateBlockImages(
 	targetDir: string = BLOCKS_DIR,
 	baseDir: string = BLOCKS_DIR,
-): Promise<Map<string, string>> {
+): Promise<Map<string, Buffer>> {
 	console.log('Starting block image generation...');
-
-	// Create docs directory if needed (images saved alongside MDX files)
-	if (!existsSync(DOCS_DIR)) {
-		await mkdir(DOCS_DIR, { recursive: true });
-	}
 
 	// Find all block files
 	const blockFiles = await findBlockFiles(targetDir, baseDir);
@@ -202,7 +197,7 @@ export async function generateBlockImages(
 	const browser: Browser = await chromium.launch({ headless: true });
 	const page: Page = await browser.newPage();
 
-	const imagePathMap = new Map<string, string>();
+	const imageBufferMap = new Map<string, Buffer>();
 	let successCount = 0;
 	let errorCount = 0;
 
@@ -244,22 +239,11 @@ export async function generateBlockImages(
 				continue;
 			}
 
-			// Ensure category subdirectory exists (same location as MDX files)
-			const categoryDir = join(DOCS_DIR, block.category);
-			if (!existsSync(categoryDir)) {
-				await mkdir(categoryDir, { recursive: true });
-			}
-
-			// Save PNG from data URI
-			const imagePath = join(categoryDir, `${block.blockType}.png`);
-			// Use relative path from MDX file to the image in the same folder
-			const relativeImagePath = `./${block.blockType}.png`;
-
-			// Extract base64 data and write to file
+			// Extract base64 data and store in map
 			const base64Data = result.pngDataUri.replace(/^data:image\/png;base64,/, '');
-			await writeFile(imagePath, Buffer.from(base64Data, 'base64'));
+			const buffer = Buffer.from(base64Data, 'base64');
 
-			imagePathMap.set(block.blockType, relativeImagePath);
+			imageBufferMap.set(block.blockType, buffer);
 			console.log(`  ✓ ${block.blockType}`);
 			successCount++;
 		} catch (error) {
@@ -278,7 +262,7 @@ export async function generateBlockImages(
 
 	console.log(`\nImage generation complete: ${successCount} succeeded, ${errorCount} failed`);
 
-	return imagePathMap;
+	return imageBufferMap;
 }
 
 // Run standalone

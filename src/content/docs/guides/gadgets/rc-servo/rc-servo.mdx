@@ -1,0 +1,67 @@
+---
+title: RC Servo
+description: Sets the position of an RC servo motor connected to the specified port.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./rc_servo.png";
+
+Sets the position of an RC servo motor connected to the specified port.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="RC Servo block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="position" icon="setting">
+    Servo position (0-180 degrees)
+  </Card>
+  <Card title="rc_servo" icon="setting">
+    Servo number
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="rc_servo" />
+
+### Code / Logic
+
+export const forthCode = `// Set servo 1 to 90 degrees
+90 P1 1 moveServo
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

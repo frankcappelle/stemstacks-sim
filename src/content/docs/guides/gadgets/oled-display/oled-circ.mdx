@@ -1,0 +1,71 @@
+---
+title: OLED Circle
+description: Draws a circle on the OLED display with specified position, diameter, color, and fill option.  
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./oled_circ_function.png";
+
+Draws a circle on the OLED display with specified position, diameter, color, and fill option.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="OLED Circle block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="XPOS" icon="setting">
+    X coordinate of the center
+  </Card>
+  <Card title="YPOS" icon="setting">
+    Y coordinate of the center
+  </Card>
+  <Card title="DIA" icon="setting">
+    Diameter of the circle
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Circle color
+  </Card>
+  <Card title="FILLED" icon="setting">
+    Whether to fill the circle
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled_circ_function" />
+
+### Code / Logic
+
+export const forthCode = `// Draw unfilled white circle at 64, 32 with diameter 10
+64 32 10 1 oledCirc oledDisplay
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

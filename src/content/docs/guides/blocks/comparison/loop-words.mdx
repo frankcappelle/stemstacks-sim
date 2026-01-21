@@ -1,0 +1,61 @@
+---
+title: Loop Words
+description: Provides individual loop control keywords for building custom loop structures. Includes counted loop (Do/Loop), conditional loop (Begin/Until), and lo
+sidebar:
+  order: 60
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./loops.png";
+
+Provides individual loop control keywords for building custom loop structures. Includes counted loop (Do/Loop), conditional loop (Begin/Until), and loop index words (I/J/K).  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Loop Words block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="loop_words" icon="setting">
+    The loop keyword to insert
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="loops" />
+
+### Code / Logic
+
+export const forthCode = `// Insert the Do keyword to start a counted loop
+Do
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

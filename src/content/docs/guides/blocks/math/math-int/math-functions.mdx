@@ -1,0 +1,70 @@
+---
+title: Math Words
+description: Performs integer arithmetic operations (+, -, *, /) on values from the stack.  
+sidebar:
+  order: 40
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../../components/BlockCode.astro';
+import blockImage from "./math_words.png";
+
+Performs integer arithmetic operations (+, -, *, /) on values from the stack.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Math Words block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="mathwords" icon="setting">
+    The arithmetic operation to perform
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="math_words" />
+
+### Code / Logic
+
+export const forthCode = `\ Add two numbers
+2 5 + . ( 7 )
+
+\ Subtract numbers
+7 4 - . ( 3 )
+
+\ Multiply numbers
+5 3 * . ( 15 )
+
+\ Divide numbers
+10 2 / . ( 5 )
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

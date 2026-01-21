@@ -1,0 +1,70 @@
+---
+title: OLED Print String
+description: Prints a specific string on the OLED display.  
+sidebar:
+  order: 60
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./oled_print_string_function.png";
+
+Prints a specific string on the OLED display.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="OLED Print String block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="x" icon="setting">
+    X coordinate
+  </Card>
+  <Card title="y" icon="setting">
+    Y coordinate
+  </Card>
+  <Card title="font" icon="setting">
+    Font size
+  </Card>
+  <Card title="text_color" icon="setting">
+    Text color
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled_print_string_function" />
+
+### Code / Logic
+
+export const forthCode = `// Print string at 0, 0 with font 1 in white
+0 0 oledSetCursor 0 OledTextsize 1 oledTextC oledPrint oledDisplay
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

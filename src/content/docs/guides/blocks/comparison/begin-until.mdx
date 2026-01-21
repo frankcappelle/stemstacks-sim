@@ -1,0 +1,61 @@
+---
+title: Begin Until
+description: Creates a conditional loop that executes the enclosed statements repeatedly until a condition becomes true. The loop continues as long as the conditio
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./begin_until.png";
+
+Creates a conditional loop that executes the enclosed statements repeatedly until a condition becomes true. The loop continues as long as the condition on the stack is false.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Begin Until block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="begin_until" icon="setting">
+    The statements to execute in each loop iteration
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="begin_until" />
+
+### Code / Logic
+
+export const forthCode = `// Loop until a condition is met
+Begin do_something check_condition Until
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

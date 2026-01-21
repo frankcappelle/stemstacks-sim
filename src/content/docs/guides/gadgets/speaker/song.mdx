@@ -1,0 +1,67 @@
+---
+title: Song
+description: Defines a song with notes to be played on a speaker connected to the specified port.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./song_function.png";
+
+Defines a song with notes to be played on a speaker connected to the specified port.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Song block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="new_song_name" icon="setting">
+    Name of the song
+  </Card>
+  <Card title="notes" icon="setting">
+    Note blocks that make up the song
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic speaker port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="song_function" />
+
+### Code / Logic
+
+export const forthCode = `// Define a song named "MySong" with notes
+: g_MySong forth also music also P1 c@ initTones C4 D4 E4 MUSICCHANNEL ledcDetachPin ;
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

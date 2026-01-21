@@ -1,0 +1,65 @@
+---
+title: Rotary Encoder Min Max
+description: Sets the minimum and maximum values for the rotary encoder.  
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./re_min_max.png";
+
+Sets the minimum and maximum values for the rotary encoder.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Rotary Encoder Min Max block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="min" icon="setting">
+    Minimum value
+  </Card>
+  <Card title="max" icon="setting">
+    Maximum value
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="re_min_max" />
+
+### Code / Logic
+
+export const forthCode = `// Set min to 0 and max to 100
+0 100 setMinMax
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

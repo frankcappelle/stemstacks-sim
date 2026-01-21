@@ -1,0 +1,61 @@
+---
+title: Write Number to File
+description: Appends a number from the stack to a CSV file, followed by a comma separator.  
+sidebar:
+  order: 40
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./write_num_file.png";
+
+Appends a number from the stack to a CSV file, followed by a comma separator.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Write Number to File block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="FILENAME" icon="setting">
+    Name of the CSV file to append to
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="write_num_file" />
+
+### Code / Logic
+
+export const forthCode = `// Append a number to test.csv with comma separator
+num>\$ s" /sd/test.csv" appendToFile s" ," s" /sd/test.csv" appendToFile
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

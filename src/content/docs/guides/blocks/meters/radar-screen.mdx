@@ -1,0 +1,70 @@
+---
+title: Radar Screen
+description: Creates a radar visualization widget on the TFT screen. Displays distance and angle data for obstacle detection.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./radar_screen.png";
+
+Creates a radar visualization widget on the TFT screen. Displays distance and angle data for obstacle detection.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Radar Screen block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="value" icon="setting">
+    Internal name/identifier for the radar screen
+  </Card>
+  <Card title="meter_size" icon="setting">
+    Size of the display
+  </Card>
+  <Card title="pos_x" icon="setting">
+    X position on screen
+  </Card>
+  <Card title="pos_y" icon="setting">
+    Y position on screen
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="radar_screen" />
+
+### Code / Logic
+
+export const forthCode = `// Create radar screen at position (0, 64)
+0 64 1.0 s" buildRadarScreen w_RDR1" evaluate
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

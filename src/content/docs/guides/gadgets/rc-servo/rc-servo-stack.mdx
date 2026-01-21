@@ -1,0 +1,62 @@
+---
+title: RC Servo Stack
+description: Moves an RC servo to a position taken from the stack.  
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./rc_servo_stack.png";
+
+Moves an RC servo to a position taken from the stack.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="RC Servo Stack block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="rc_servo" icon="setting">
+    Servo number
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="rc_servo_stack" />
+
+### Code / Logic
+
+export const forthCode = `// Move servo 1 to position (from stack)
+P1 1 moveServo
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

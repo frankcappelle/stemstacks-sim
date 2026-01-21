@@ -1,0 +1,61 @@
+---
+title: My Words
+description: Calls/executes a previously defined custom word. Select from available words defined in the workspace.  
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./my_words.png";
+
+Calls/executes a previously defined custom word. Select from available words defined in the workspace.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="My Words block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="my_new_word" icon="setting">
+    Dynamic dropdown of available custom words
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="my_words" />
+
+### Code / Logic
+
+export const forthCode = `// Call a custom word named "blink"
+_blink
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

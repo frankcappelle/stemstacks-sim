@@ -1,0 +1,62 @@
+---
+title: Wait For High
+description: Waits for a high pulse on the specified push button pin.  
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./push_button_function.png";
+
+Waits for a high pulse on the specified push button pin.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Wait For High block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="button_pressed" icon="setting">
+    Button pin to wait for
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="push_button_function" />
+
+### Code / Logic
+
+export const forthCode = `// Wait for high on PB1
+P1 1 waitForHighPulse
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

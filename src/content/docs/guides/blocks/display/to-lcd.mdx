@@ -1,0 +1,76 @@
+---
+title: To LCD
+description: Configures text display settings for LCD output including position, alignment, font style, and colors.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./to_lcd.png";
+
+Configures text display settings for LCD output including position, alignment, font style, and colors.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="To LCD block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="xpos" icon="setting">
+    X position for the text
+  </Card>
+  <Card title="ypos" icon="setting">
+    Y position for the text
+  </Card>
+  <Card title="align" icon="setting">
+    Text alignment relative to position
+  </Card>
+  <Card title="fstyle" icon="setting">
+    Font size/style
+  </Card>
+  <Card title="fontcolour" icon="setting">
+    Color of the text (hex format)
+  </Card>
+  <Card title="bgcolour" icon="setting">
+    Background color (hex format)
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="to_lcd" />
+
+### Code / Logic
+
+export const forthCode = `// Display text at position (20, 20) with roboto6 font
+roboto6 20 20 \$ff0000 \$000000 BL_DATUM displayText
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

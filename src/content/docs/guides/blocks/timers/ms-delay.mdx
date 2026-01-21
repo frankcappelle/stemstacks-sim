@@ -1,0 +1,61 @@
+---
+title: Millisecond Delay
+description: Pauses program execution for a specified number of milliseconds.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./ms_delay.png";
+
+Pauses program execution for a specified number of milliseconds.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Millisecond Delay block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="ms_delay" icon="setting">
+    The delay duration in milliseconds
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="ms_delay" />
+
+### Code / Logic
+
+export const forthCode = `// Wait for 500 milliseconds
+500 ms
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

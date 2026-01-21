@@ -18,7 +18,7 @@ import { COLOR_MAP } from '@forth-blockly/themes/colors';
 import {
 	blockType as push_button_blockID,
 	blockJsonDefinition as push_button_blockJsonDefinition,
-} from '@forth-blockly/blocks/button/push-button';
+} from '@/components/react/Blockly/blocks/gadgets/push-button/push-button';
 import {
 	blockType as tft_button_blockID,
 	blockJsonDefinition as tft_button_blockJsonDefinition,

@@ -1,0 +1,61 @@
+---
+title: My Dictionary
+description: Container block for defining custom Forth words (functions). Blocks placed here become reusable words in the Forth dictionary.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./new_words_function_setup.png";
+
+Container block for defining custom Forth words (functions). Blocks placed here become reusable words in the Forth dictionary.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="My Dictionary block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="newwords" icon="setting">
+    Dictionary entries and variable/word definitions
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="new_words_function_setup" />
+
+### Code / Logic
+
+export const forthCode = `// Define custom words in the dictionary section
+: myWord 1 2 + . ;
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

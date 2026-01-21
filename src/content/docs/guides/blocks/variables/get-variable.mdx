@@ -1,0 +1,61 @@
+---
+title: Get Variable
+description: Copies the value of a variable to the top of the stack (TOS). The variable's value remains unchanged.  
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./get_variable.png";
+
+Copies the value of a variable to the top of the stack (TOS). The variable's value remains unchanged.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Get Variable block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="my_new_variable" icon="setting">
+    Dynamic dropdown of available variables
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="get_variable" />
+
+### Code / Logic
+
+export const forthCode = `// Copy variable value to stack
+_myVar
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

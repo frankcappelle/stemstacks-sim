@@ -1,0 +1,73 @@
+---
+title: OLED Draw Line
+description: Draws a line on the OLED display between two points.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./oled_drawl_function.png";
+
+Draws a line on the OLED display between two points.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="OLED Draw Line block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X1" icon="setting">
+    Start X coordinate
+  </Card>
+  <Card title="Y1" icon="setting">
+    Start Y coordinate
+  </Card>
+  <Card title="X2" icon="setting">
+    End X coordinate
+  </Card>
+  <Card title="Y2" icon="setting">
+    End Y coordinate
+  </Card>
+  <Card title="color" icon="setting">
+    Line color
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled_drawl_function" />
+
+### Code / Logic
+
+export const forthCode = `// Draw white line from 0,0 to 10,10
+0 0 10 10 1 OledDrawL oledDisplay
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,67 @@
+---
+title: Text Box
+description: Creates a text box widget at the specified position for displaying text content.  
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./text_box.png";
+
+Creates a text box widget at the specified position for displaying text content.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Text Box block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="printtext" icon="setting">
+    The text content to display in the box
+  </Card>
+  <Card title="Xpos" icon="setting">
+    X position of the text box
+  </Card>
+  <Card title="Ypos" icon="setting">
+    Y position of the text box
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="text_box" />
+
+### Code / Logic
+
+export const forthCode = `// Create text box with "Hello" at position (10, 20)
+{Hello,10,20}
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -12,8 +12,17 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
  *   @default "+"
  *
  * @example
- * // Add two integer values
- * +
+ * \ Add two numbers
+ * 2 5 + . ( 7 )
+ *
+ * \ Subtract numbers
+ * 7 4 - . ( 3 )
+ *
+ * \ Multiply numbers
+ * 5 3 * . ( 15 )
+ *
+ * \ Divide numbers
+ * 10 2 / . ( 5 )
  */
 
 export const blockType = 'math_words';

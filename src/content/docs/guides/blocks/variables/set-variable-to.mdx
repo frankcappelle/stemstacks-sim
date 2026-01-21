@@ -1,0 +1,64 @@
+---
+title: Set Variable To
+description: Sets a variable to a specific numeric value directly.  
+sidebar:
+  order: 70
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./set_variable_to.png";
+
+Sets a variable to a specific numeric value directly.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Set Variable To block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="VALUE" icon="setting">
+    The value to assign to the variable
+  </Card>
+  <Card title="my_new_variable" icon="setting">
+    Dynamic dropdown of available variables
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="set_variable_to" />
+
+### Code / Logic
+
+export const forthCode = `// Set variable to 42
+42 to _myVar
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

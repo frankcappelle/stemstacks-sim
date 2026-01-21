@@ -1,0 +1,67 @@
+---
+title: New Task
+description: Creates a looping task that runs repeatedly at a specified interval. Useful for background operations.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./new_task.png";
+
+Creates a looping task that runs repeatedly at a specified interval. Useful for background operations.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="New Task block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="new_task_name" icon="setting">
+    Name for the new task
+  </Card>
+  <Card title="task" icon="setting">
+    The statements to execute in each iteration
+  </Card>
+  <Card title="INTERVAL" icon="setting">
+    Time in milliseconds between each iteration
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="new_task" />
+
+### Code / Logic
+
+export const forthCode = `// Create a task that loops every 1000ms
+: _NewTask Begin do_something 1000 ms Again ;
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

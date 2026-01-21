@@ -12,8 +12,14 @@ import { canvasGenerator, forthGenerator } from '@forth-blockly/code-generator';
  *   @default "="
  *
  * @example
- * // Compare if two values are equal
- * =
+ * \ Check if Equal
+ * 5 5 = . ( -1 / true )
+ *
+ * \ Check if Greater Than
+ * 10 5 > . ( -1 / true )
+ *
+ * \ Check if Less Than
+ * 5 10 < . ( -1 / true )
  */
 
 export const blockType = 'math_compare';

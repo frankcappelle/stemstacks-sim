@@ -1,4 +1,5 @@
 {
+	"name": "forth",
 	"patterns": [
 		{
 			"comment": "Comments: ( ... ) and \\ ...",

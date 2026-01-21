@@ -1,0 +1,68 @@
+---
+title: Toggle Button
+description: functionality for Toggle Button
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import forthCode from '../../../assets/widgets/button/toggle-button/block-forth-toggle-button.md?raw';
+
+The **Toggle Button** block is a core block used for functionality for Toggle Button
+
+## Hardware Setup
+
+This block is a software component and does not require specific hardware connections. However, it is used within the StemCube environment.
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+### StemCube Connections
+
+<br />
+
+<Image src={import('../../../assets/widgets/button/toggle-button/stemcube-toggle-button.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+
+
+## Using the Block
+
+To use this block, drag it from the **Widgets** toolbox.
+
+### The Block
+
+<Image src={import('../../../assets/widgets/button/toggle-button/block-toggle-button.webp')} alt="Toggle Button Block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="Parameter 1" icon="setting">
+    Description of parameter 1.
+  </Card>
+</CardGrid>
+
+## Example Activity: Using Toggle Button
+
+Let's create a simple program to demonstrate this block.
+
+### Scenario
+We will use the Toggle Button block to perform a basic operation.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="widgets/button/toggle-button" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

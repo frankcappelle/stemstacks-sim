@@ -1,0 +1,70 @@
+---
+title: DC Motor Control
+description: Sets the speed and direction of a DC motor connected to the specified port.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./dc_motor_control.png";
+
+Sets the speed and direction of a DC motor connected to the specified port.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="DC Motor Control block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="motor" icon="setting">
+    Motor selection
+  </Card>
+  <Card title="DIRECTION" icon="setting">
+    Motor direction
+  </Card>
+  <Card title="SPEED" icon="setting">
+    Motor speed (0-100)
+  </Card>
+  <Card title="port_dropdown" icon="setting">
+    Dynamic port selection
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="dc_motor_control" />
+
+### Code / Logic
+
+export const forthCode = `// Set motor A to clockwise at 50% speed
+P1 0 + 0 + c@ 50 mcpwmSetDuty
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

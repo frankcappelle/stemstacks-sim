@@ -11,6 +11,7 @@ import starlightSidebarTopics from 'starlight-sidebar-topics';
 
 // Load custom grammar
 const forthGrammar = JSON.parse(fs.readFileSync('./src/languages/forth.tmLanguage.json', 'utf-8'));
+forthGrammar.id = 'forth'; // Ensure ID is present for Shiki
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,6 +25,9 @@ export default defineConfig({
 			expressiveCode: {
 				langs: [forthGrammar],
 			},
+			components: {
+				Sidebar: './src/components/starlight/Sidebar.astro',
+			},
 			plugins: [
 				starlightSidebarTopics([
 					{
@@ -33,8 +37,12 @@ export default defineConfig({
 						link: '/blocks/',
 					},
 					{
-						icon: 'open-book',
-						items: [{ autogenerate: { directory: 'guides' }, label: 'Guides' }],
+						items: [
+							{ label: 'Introduction', link: '/guides/introduction/' },
+							{ label: 'Blocks', autogenerate: { directory: 'guides/blocks' } },
+							{ label: 'Gadgets', autogenerate: { directory: 'guides/gadgets' } },
+							{ label: 'Widgets', autogenerate: { directory: 'guides/widgets' } },
+						],
 						label: 'Guides',
 						link: '/guides/introduction/',
 					},

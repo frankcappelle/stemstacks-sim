@@ -1,0 +1,76 @@
+---
+title: OLED Rectangle
+description: Draws a rectangle on the OLED display with specified coordinates and color.  
+sidebar:
+  order: 80
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./oled_rect_function.png";
+
+Draws a rectangle on the OLED display with specified coordinates and color.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="OLED Rectangle block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="X" icon="setting">
+    Start X coordinate
+  </Card>
+  <Card title="Y" icon="setting">
+    Start Y coordinate
+  </Card>
+  <Card title="X2" icon="setting">
+    Width/End X coordinate
+  </Card>
+  <Card title="Y2" icon="setting">
+    Height/End Y coordinate
+  </Card>
+  <Card title="COLOR" icon="setting">
+    Rectangle color
+  </Card>
+  <Card title="FILLED" icon="setting">
+    Whether to fill the rectangle
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled_rect_function" />
+
+### Code / Logic
+
+export const forthCode = `// Draw unfilled white rectangle from 10,10 to 50,50
+10 10 50 50 1 oledRect oledDisplay
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

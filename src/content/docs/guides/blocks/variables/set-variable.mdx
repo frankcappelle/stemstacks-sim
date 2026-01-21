@@ -1,0 +1,61 @@
+---
+title: Set Variable
+description: Pops the top of stack (TOS) value and stores it in the selected variable.  
+sidebar:
+  order: 80
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./set_variable.png";
+
+Pops the top of stack (TOS) value and stores it in the selected variable.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Set Variable block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="my_new_variable" icon="setting">
+    Dynamic dropdown of available variables
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="set_variable" />
+
+### Code / Logic
+
+export const forthCode = `// Store TOS value in variable
+to _myVar
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

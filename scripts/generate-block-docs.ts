@@ -1,11 +1,11 @@
 import { existsSync } from 'fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'fs/promises';
-import { basename, dirname, join, relative } from 'path';
+import { basename, dirname, join, relative, sep } from 'path';
 
 import { generateBlockImages } from './generate-block-images';
 
 const BLOCKS_DIR = 'src/components/react/Blockly/blocks';
-const DOCS_DIR = 'src/content/docs/blocks';
+const DOCS_DIR = 'src/content/docs/guides/blocks';
 
 interface BlockField {
 	name: string;
@@ -691,7 +691,7 @@ function formatBlockTitle(blockType: string): string {
 /**
  * Generate MDX documentation for a block (JSDoc only, Starlight components)
  */
-function generateMarkdown(block: BlockInfo): string | null {
+function generateMarkdown(block: BlockInfo, relativePathToRoot: string): string | null {
 	const { jsdoc } = block;
 
 	// Only generate documentation if JSDoc is present
@@ -710,127 +710,147 @@ function generateMarkdown(block: BlockInfo): string | null {
 	const title = jsdoc.blockName || formatBlockTitle(block.blockType);
 	md.push('---');
 	md.push(`title: ${title}`);
+	if (jsdoc.description) {
+		// specific description or fallback
+		// Use first line of description for frontmatter
+		const shortDesc = jsdoc.description.split('\n')[0].substring(0, 150);
+		md.push(`description: ${shortDesc}`);
+	}
 	md.push('---');
 	md.push('');
 
-	// Check if we need Starlight components
-	const paramsArray = jsdoc.params ? Array.from(jsdoc.params.values()) : [];
-	const hasParams = paramsArray.length > 0;
-	const hasExamples = jsdoc.examples && jsdoc.examples.length > 0;
-	const hasImage = !!block.imagePath;
+	// Imports
+	md.push("import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';");
+	md.push("import { Image } from 'astro:assets';");
 
-	// Add Image import from astro:assets if we have an image
-	if (hasImage) {
-		md.push(`import { Image } from "astro:assets";`);
-		// Import the image file - imagePath is like "./block_type.png"
-		const imageFileName = block.imagePath!.replace('./', '');
+	// Calculate relative path to components
+	// relativePathToRoot is like "../../../"
+	// We need to go from guides/blocks/category -> src/components
+	// DOCS_DIR is src/content/docs/guides/blocks
+	// Components are in src/components
+	// So from DOCS_DIR/category: ../../../../components
+
+	// Let's assume relativePathToRoot gets us to src/content/docs/guides/blocks
+	// Then we need to go up 3 more levels to src (guides, docs, content) -> src/components
+	// But let's rely on the caller passing the correct relative path prefix or calculate it here.
+	// Actually, simpler to just calculate it based on depth.
+
+	const depth = block.category === 'root' ? 0 : block.category.split('/').length;
+	// Depth 0 (root of blocks): src/content/docs/guides/blocks/file.mdx
+	//   ../ -> blocks
+	//   ../../ -> guides
+	//   ../../../ -> docs
+	//   ../../../../ -> content
+	//   ../../../../../ -> src
+	//   ../../../../../components
+	// Depth 1 (category): src/content/docs/guides/blocks/category/file.mdx
+	//   ../../../../../../components
+
+	const backPath = '../'.repeat(depth + 4);
+
+	md.push(`import BlockExample from '${backPath}components/BlockExample.astro';`);
+	md.push(`import BlockCode from '${backPath}components/BlockCode.astro';`);
+
+	// Generic image import if available
+	if (block.imagePath) {
+		const imageFileName = block.imagePath.replace('./', '');
 		md.push(`import blockImage from "./${imageFileName}";`);
-		md.push('');
 	}
+	md.push('');
 
-	// Add Starlight component imports if needed
-	const needsStarlightImports = hasParams || hasExamples;
-	if (needsStarlightImports) {
-		const imports: string[] = [];
-		if (hasParams) {
-			imports.push('CardGrid', 'Card');
-		}
-		if (hasExamples) {
-			imports.push('Tabs', 'TabItem');
-		}
-		md.push(`import { ${imports.join(', ')} } from "@astrojs/starlight/components";`);
-		md.push('');
-	}
-
-	// Description from @blockDescription
+	// Description Body
 	if (jsdoc.description) {
 		md.push(jsdoc.description);
 		md.push('');
 	}
 
-	// Block preview image using Image component
+	// Hardware Setup
+	md.push('## Hardware Setup');
+	md.push('');
+	// For most blocks, this is software-only, but we keep the section as per template
+	md.push('1.  **Locate Port**: N/A');
+	md.push('2.  **Connect**: N/A');
+	md.push('3.  **Secure**: N/A');
+	md.push('');
+	md.push('<Aside type="note">');
+	md.push('  This is a software-only block.');
+	md.push('</Aside>');
+	md.push('');
+
+	// Using the Block
+	md.push('## Using the Block');
+	md.push('');
+	md.push('To use this block, drag it from the toolbox.');
+	md.push('');
+
 	if (block.imagePath) {
-		md.push('## Preview');
+		md.push('### The Block');
 		md.push('');
 		md.push(`<Image src={blockImage} alt="${title} block" />`);
 		md.push('');
 	}
 
-	// Parameters from @param tags using Starlight components
-	if (jsdoc.params && jsdoc.params.size > 0) {
-		md.push('## Parameters');
-		md.push('');
+	// Parameters
+	md.push('### Block Parameters');
+	md.push('');
+	const paramsArray = jsdoc.params ? Array.from(jsdoc.params.values()) : [];
 
-		// Always use CardGrid format for parameters
-		md.push('<CardGrid cols={2}>');
-
+	if (paramsArray.length > 0) {
+		md.push('<CardGrid>');
 		for (const paramDoc of paramsArray) {
 			md.push(`  <Card title="${paramDoc.name}" icon="setting">`);
-
 			if (paramDoc.description) {
-				md.push('    ' + paramDoc.description);
-				md.push('');
+				md.push(`    ${paramDoc.description}`);
 			}
-
-			md.push('    - **Type:** `' + paramDoc.type + '`');
-
-			if (paramDoc.range) {
-				const rangeStr =
-					paramDoc.range.min !== undefined && paramDoc.range.max !== undefined
-						? `${paramDoc.range.min} - ${paramDoc.range.max}`
-						: paramDoc.range.min !== undefined
-							? `min: ${paramDoc.range.min}`
-							: `max: ${paramDoc.range.max}`;
-				md.push('    - **Range:** ' + rangeStr);
-			}
-
-			if (paramDoc.step !== undefined) {
-				md.push('    - **Step:** ' + paramDoc.step);
-			}
-
-			if (paramDoc.defaultValue !== undefined) {
-				md.push('    - **Default:** `' + String(paramDoc.defaultValue) + '`');
-			}
-
-			if (paramDoc.options && paramDoc.options.length > 0) {
-				const optionsList = paramDoc.options
-					.map((opt) => `\`${opt.label}\` (\`${opt.value}\`)`)
-					.join(', ');
-				md.push('    - **Options:** ' + optionsList);
-			}
-
+			// Add type info if useful, or keep minimal matching template
 			md.push('  </Card>');
 		}
-
 		md.push('</CardGrid>');
-		md.push('');
+	} else {
+		md.push('<CardGrid>');
+		md.push('  <Card title="No Parameters" icon="setting">');
+		md.push('    This block has no configurable parameters.');
+		md.push('  </Card>');
+		md.push('</CardGrid>');
 	}
+	md.push('');
 
-	// Examples from @example tags using Starlight Tabs component
+	// Example Activity
+	md.push('## Example Activity');
+	md.push('');
+	md.push('### Step-by-Step Implementation');
+	md.push('');
+	// Use blockType as gadget identifier
+	md.push(`<BlockExample gadget="${block.blockType}" />`);
+	md.push('');
+
+	// Code / Logic
+	md.push('### Code / Logic');
+	md.push('');
+
+	// Construct the forth code string
+	let exampleCode = '';
 	if (jsdoc.examples && jsdoc.examples.length > 0) {
-		md.push('## Examples');
-		md.push('');
-
-		// Always use Tabs format for examples
-		md.push('<Tabs>');
-
-		for (let i = 0; i < jsdoc.examples.length; i++) {
-			const example = jsdoc.examples[i].trim();
-			md.push(`  <TabItem label="Example ${i + 1}">`);
-			md.push('    ```js');
-			// Preserve the example as-is, just indent it
-			const code = example
-				.split('\n')
-				.map((line) => '    ' + line)
-				.join('\n');
-			md.push(code);
-			md.push('    ```');
-			md.push('  </TabItem>');
-		}
-
-		md.push('</Tabs>');
-		md.push('');
+		exampleCode = jsdoc.examples.join('\n\n');
+	} else {
+		exampleCode = '( No example code provided )';
 	}
+
+	// Escape backticks in code if necessary, though unusual in Forth
+	const safeCode = exampleCode.replace(/`/g, '\\`').replace(/\$/g, '\\$');
+
+	md.push(`export const forthCode = \`${safeCode}\`;`);
+	md.push('');
+	md.push('<BlockCode code={forthCode} />');
+	md.push('');
+
+	// Challenge
+	md.push('## Challenge');
+	md.push('');
+	md.push('<Aside type="tip" title="Try this!">');
+	md.push('  Can you use this block in a more complex way? Try combining it with other blocks!');
+	md.push('</Aside>');
+	md.push('');
 
 	return md.join('\n');
 }
@@ -1141,16 +1161,121 @@ async function updateHelpDefinitions(blocks: BlockInfo[]) {
 }
 
 /**
+ * Parse guides_structure.txt to build a map of filename -> relative output path
+ */
+async function parseGuideStructure(structureFile: string): Promise<Map<string, string>> {
+	const content = await readFile(structureFile, 'utf-8');
+	const lines = content.split('\n');
+	const fileMap = new Map<string, string>();
+	const stack: { name: string; indent: number }[] = [];
+
+	// Map capitalized roots in structure file to actual content roots
+	const ROOT_MAP: Record<string, string> = {
+		'Blocks': 'src/content/docs/guides/blocks',
+		'Gadgets': 'src/content/docs/guides/gadgets',
+		'Widgets': 'src/content/docs/guides/widgets'
+	};
+
+	for (const line of lines) {
+		if (!line.trim()) continue;
+
+		const indentMatch = line.match(/^(\s*)/);
+		const indent = indentMatch ? indentMatch[1].length : 0;
+		const trimmed = line.trim();
+		const isDir = trimmed.endsWith('/');
+		const name = isDir ? trimmed.slice(0, -1) : trimmed;
+
+		// Pop stack until we find the parent
+		while (stack.length > 0 && stack[stack.length - 1].indent >= indent) {
+			stack.pop();
+		}
+
+		stack.push({ name, indent });
+
+		if (!isDir && name.endsWith('.mdx')) {
+			// Reconstruct path
+			// e.g. [Blocks, comparison, begin-until.mdx]
+			const pathSegments = stack.map(s => s.name);
+
+			// Handle root mapping (Blocks -> guides/blocks)
+			const root = pathSegments[0];
+			// Normalize root key lookup
+			const rootKey = Object.keys(ROOT_MAP).find(k => k.toLowerCase() === root.toLowerCase());
+			const actualRoot = rootKey ? ROOT_MAP[rootKey] : `src/content/docs/guides/${root.toLowerCase()}`;
+
+			// Construct relative path: guides/blocks/comparison/begin-until.mdx
+			const subPath = pathSegments.slice(1, -1).join('/'); // comparison
+			const fullTargetDir = join(process.cwd(), actualRoot, subPath);
+			const fileNameToCheck = name.replace('.mdx', ''); // match against block.fileName
+
+			fileMap.set(fileNameToCheck, fullTargetDir);
+		}
+	}
+	return fileMap;
+}
+
+/**
  * Main function
  */
+// Main function
 async function main() {
 	console.log('Starting block documentation generation...');
 	console.log(`Blocks directory: ${BLOCKS_DIR}`);
-	console.log(`Docs directory: ${DOCS_DIR}`);
+	const WIDGETS_DIR = 'src/content/docs/guides/widgets';
+	const GADGETS_DIR = 'src/content/docs/guides/gadgets';
 
-	// Clean up docs directory
-	console.log('Cleaning up docs directory...');
-	await cleanupDocsDir();
+	console.log(`Docs directory (Blocks): ${DOCS_DIR}`);
+	console.log(`Docs directory (Widgets): ${WIDGETS_DIR}`);
+	console.log(`Docs directory (Gadgets): ${GADGETS_DIR}`);
+
+	const args = process.argv.slice(2);
+	const cleanOnly = args.includes('--clean');
+
+	// 1. Parse Structure File to get Authority Source
+	console.log('Parsing guides_structure.txt...');
+	const guidesStructurePath = join(process.cwd(), 'guides_structure.txt');
+	if (!existsSync(guidesStructurePath)) {
+		console.error('Error: guides_structure.txt not found!');
+		process.exit(1);
+	}
+	const targetPathMap = await parseGuideStructure(guidesStructurePath);
+	console.log(`Loaded ${targetPathMap.size} valid guide targets from structure file.`);
+	console.log(`Keys in map: ${Array.from(targetPathMap.keys()).join(', ')}`);
+
+	// 2. Clear Directories
+	// We clean the known roots: blocks, widgets, gadgets
+	console.log(`Cleaning guide directories...`);
+	await emptyDir(DOCS_DIR); // guides/blocks
+	await emptyDir(WIDGETS_DIR); // guides/widgets
+	await emptyDir(GADGETS_DIR); // guides/gadgets
+
+
+	if (cleanOnly) {
+		console.log('Clean complete.');
+		return;
+	}
+
+	// Clean up docs directories
+	console.log('Cleaning up docs directories...');
+
+	async function emptyDir(dir: string) {
+		try {
+			if (existsSync(dir)) {
+				const files = await readdir(dir);
+				for (const file of files) {
+					await rm(join(dir, file), { recursive: true, force: true });
+				}
+			} else {
+				await mkdir(dir, { recursive: true });
+			}
+		} catch (e) {
+			console.warn(`Warning: Could not empty directory ${dir} (might be locked). Continuing...`);
+		}
+	}
+
+	await emptyDir(DOCS_DIR);
+	await emptyDir(WIDGETS_DIR);
+	await emptyDir(GADGETS_DIR);
 
 	// Find all block files
 	console.log('Scanning for block files...');
@@ -1163,7 +1288,13 @@ async function main() {
 		try {
 			const block = await parseBlockFile(file, BLOCKS_DIR);
 			if (block) {
+				// console.log(`Parsed block: ${block.fileName} (${block.blockType})`);
+				if (block.fileName === 'show-gadgets') {
+					console.log(`DEBUG: Found show-gadgets block! blockType: ${block.blockType}`);
+				}
 				blocks.push(block);
+			} else {
+				if (file.includes('show-gadgets')) console.log(`DEBUG: Failed to parse show-gadgets.ts!`);
 			}
 		} catch (error) {
 			console.error(`Error parsing ${file}:`, error);
@@ -1173,29 +1304,35 @@ async function main() {
 	console.log(`Successfully parsed ${blocks.length} blocks`);
 
 	// Generate block images
-	console.log('\\nGenerating block images...');
-	let imagePathMap = new Map<string, string>();
+	console.log('\nGenerating block images...');
+	let imageBufferMap = new Map<string, Buffer>();
 	try {
-		imagePathMap = await generateBlockImages(BLOCKS_DIR, BLOCKS_DIR);
-		// Assign image paths to blocks
-		for (const block of blocks) {
-			const imagePath = imagePathMap.get(block.blockType);
-			if (imagePath) {
-				block.imagePath = imagePath;
-			}
-		}
-		console.log(`Generated ${imagePathMap.size} block images\\n`);
+		// Now returns Map<string, Buffer>
+		imageBufferMap = await generateBlockImages(BLOCKS_DIR, BLOCKS_DIR);
+		console.log(`Generated ${imageBufferMap.size} block images\n`);
 	} catch (error) {
 		console.error('Warning: Failed to generate block images:', error);
-		console.log('Continuing without images...\\n');
+		console.log('Continuing without images...\n');
 	}
 
-	// Group blocks by category path
+	// Group blocks by category AND generic type (Block vs Widget vs Gadget)
 	const blocksByCategory = new Map<string, BlockInfo[]>();
+	const widgetsByCategory = new Map<string, BlockInfo[]>();
+	const gadgetsByCategory = new Map<string, BlockInfo[]>();
 
 	// Generate documentation for each block (only if JSDoc is present)
 	let docsGenerated = 0;
 	for (const block of blocks) {
+		// Strict Check: Is this block in our structure map?
+		// Check matching filename (e.g. 'begin-until')
+		const targetDir = targetPathMap.get(block.fileName);
+
+		if (!targetDir) {
+			// Skip!
+			// console.log(`Skipping ${block.fileName} (not in guides_structure.txt)`);
+			continue;
+		}
+
 		try {
 			// Only generate if JSDoc is present
 			if (!block.jsdoc) {
@@ -1203,14 +1340,22 @@ async function main() {
 				continue;
 			}
 
-			const relativePath = relative(BLOCKS_DIR, block.filePath);
-			const pathParts = dirname(relativePath)
-				.split(/[/\\]/)
-				.filter((p) => p);
-			const docPath = join(DOCS_DIR, ...pathParts, `${block.fileName}.mdx`);
+			// Check if we have an image for this block
+			if (imageBufferMap.has(block.blockType)) {
+				block.imagePath = `./${block.blockType}.png`;
+			}
 
-			// Generate markdown (returns null if no JSDoc)
-			const markdown = generateMarkdown(block);
+			// Path parts are already calculated and potentially modified above
+			const docPath = join(targetDir, `${block.fileName}.mdx`);
+
+			// Hack: Update block.category to reflect the NESTING LEVEL of targetDir relative to guides root.
+			const guidesRoot = join(process.cwd(), 'src/content/docs/guides');
+			const relToGuides = relative(guidesRoot, targetDir);
+			// e.g. blocks/comparison -> depth 2
+			block.category = relToGuides;
+
+			// Generate markdown (pass block info)
+			const markdown = generateMarkdown(block, ""); // path calculation handled inside now
 
 			if (!markdown) {
 				console.log(`Skipped (insufficient JSDoc): ${block.blockType}`);
@@ -1220,116 +1365,124 @@ async function main() {
 			// Ensure directory exists
 			await mkdir(dirname(docPath), { recursive: true });
 
+			// Write MDX
 			await writeFile(docPath, markdown, 'utf-8');
-			docsGenerated++;
 
-			console.log(`Generated: ${relative(DOCS_DIR, docPath)}`);
+			// Handle Image
+			const imageBuffer = imageBufferMap.get(block.blockType);
+			if (imageBuffer) {
+				const imagePath = join(dirname(docPath), `${block.blockType}.png`);
+				await writeFile(imagePath, imageBuffer);
+				// Update block info with relative path for index/csv generation?
+				// Actually imagePath in block info was used for markdown generation which is already done.
+				// Wait, generateMarkdown uses block.imagePath.
+				// We need to set block.imagePath BEFORE calling generateMarkdown.
+			}
+
+			docsGenerated++;
+			let typeLabel = 'Block';
+			if (targetDir.includes('guides' + sep + 'widgets')) typeLabel = 'Widget';
+			else if (targetDir.includes('guides' + sep + 'gadgets')) typeLabel = 'Gadget';
+
+			console.log(`Generated (${typeLabel}): ${relative(process.cwd(), docPath)}`);
 
 			// Group by category for index generation
-			const categoryPath = pathParts.join('/');
-			if (!blocksByCategory.has(categoryPath)) {
-				blocksByCategory.set(categoryPath, []);
+			// We base this on the top-level folder name (blocks, widgets, gadgets)
+			if (targetDir.includes('guides' + sep + 'widgets')) {
+				// Group by subdirectory for index?
+				const subCat = relToGuides.replace('widgets', '').replace(/^[\/\\]/, '');
+				if (!widgetsByCategory.has(subCat)) widgetsByCategory.set(subCat, []);
+				widgetsByCategory.get(subCat)!.push(block);
+			} else if (targetDir.includes('guides' + sep + 'gadgets')) {
+				const subCat = relToGuides.replace('gadgets', '').replace(/^[\/\\]/, '');
+				if (!gadgetsByCategory.has(subCat)) gadgetsByCategory.set(subCat, []);
+				gadgetsByCategory.get(subCat)!.push(block);
+			} else {
+				const subCat = relToGuides.replace('blocks', '').replace(/^[\/\\]/, '');
+				if (!blocksByCategory.has(subCat)) blocksByCategory.set(subCat, []);
+				blocksByCategory.get(subCat)!.push(block);
 			}
-			blocksByCategory.get(categoryPath)!.push(block);
+
 		} catch (error) {
 			console.error(`Error generating docs for ${block.blockType}:`, error);
 		}
 	}
 
-	// Generate index.md files for each category
-	console.log('\nGenerating index files...');
+	// Helper to generate indexes for a map
+	async function generateIndexesForMap(map: Map<string, BlockInfo[]>, baseDir: string) {
+		// Validate map is not empty
+		if (map.size === 0) return;
 
-	// Find subcategories for each parent category
-	const categorySubcategories = new Map<
-		string,
-		Array<{ name: string; path: string; count: number }>
-	>();
+		// Find subcategories logic
+		const categorySubcategories = new Map<string, Array<{ name: string; path: string; count: number }>>();
 
-	// First pass: identify subcategories
-	for (const [categoryPath] of blocksByCategory) {
-		if (categoryPath) {
-			const pathParts = categoryPath.split('/');
-			if (pathParts.length > 1) {
-				// This is a nested category, add it to parent's subcategories
-				const parentPath = pathParts.slice(0, -1).join('/');
-				const subcatName = pathParts[pathParts.length - 1];
-				const subcatPath = categoryPath;
+		for (const [categoryPath] of map) {
+			if (categoryPath) {
+				const pathParts = categoryPath.split('/');
+				if (pathParts.length > 1) {
+					const parentPath = pathParts.slice(0, -1).join('/');
+					const subcatName = pathParts[pathParts.length - 1];
+					const subcatPath = categoryPath;
 
-				if (!categorySubcategories.has(parentPath)) {
-					categorySubcategories.set(parentPath, []);
-				}
-
-				const subcats = categorySubcategories.get(parentPath)!;
-				if (!subcats.find((s) => s.path === subcatPath)) {
-					subcats.push({
-						count: blocksByCategory.get(categoryPath)?.length || 0,
-						name: subcatName,
-						path: subcatPath,
-					});
+					if (!categorySubcategories.has(parentPath)) {
+						categorySubcategories.set(parentPath, []);
+					}
+					const subcats = categorySubcategories.get(parentPath)!;
+					if (!subcats.find((s) => s.path === subcatPath)) {
+						subcats.push({
+							count: map.get(categoryPath)?.length || 0,
+							name: subcatName,
+							path: subcatPath,
+						});
+					}
 				}
 			}
 		}
-	}
 
-	// Generate indexes for each category
-	for (const [categoryPath, categoryBlocks] of blocksByCategory) {
-		try {
+		// Generate indexes for each leaf category
+		for (const [categoryPath, categoryBlocks] of map) {
 			const indexPath = categoryPath
-				? join(DOCS_DIR, ...categoryPath.split('/'), 'index.mdx')
-				: join(DOCS_DIR, 'index.mdx');
-
-			// Ensure directory exists
+				? join(baseDir, ...categoryPath.split('/'), 'index.mdx')
+				: join(baseDir, 'index.mdx');
 			await mkdir(dirname(indexPath), { recursive: true });
-
-			// Get subcategories for this category
 			const subcategories = categorySubcategories.get(categoryPath);
-
-			// Generate index markdown
 			const indexMarkdown = generateIndexMarkdown(categoryPath, categoryBlocks, subcategories);
 			await writeFile(indexPath, indexMarkdown, 'utf-8');
-
-			console.log(`Generated index: ${relative(DOCS_DIR, indexPath)}`);
-		} catch (error) {
-			console.error(`Error generating index for ${categoryPath}:`, error);
 		}
-	}
 
-	// Generate index files for parent categories that have subcategories but no direct blocks
-	for (const [parentPath, subcategories] of categorySubcategories) {
-		// Skip if we already generated an index for this exact path
-		if (blocksByCategory.has(parentPath)) continue;
-
-		try {
-			const indexPath = join(DOCS_DIR, ...parentPath.split('/'), 'index.mdx');
-
-			// Ensure directory exists
+		// Generate indexes for parent categories
+		for (const [parentPath, subcategories] of categorySubcategories) {
+			if (map.has(parentPath)) continue;
+			const indexPath = join(baseDir, ...parentPath.split('/'), 'index.mdx');
 			await mkdir(dirname(indexPath), { recursive: true });
-
-			// Generate index markdown with subcategories
 			const indexMarkdown = generateIndexMarkdown(parentPath, [], subcategories);
 			await writeFile(indexPath, indexMarkdown, 'utf-8');
-
-			console.log(`Generated parent index: ${relative(DOCS_DIR, indexPath)}`);
-		} catch (error) {
-			console.error(`Error generating parent index for ${parentPath}:`, error);
 		}
-	}
 
-	// Generate main blocks index.mdx
-	try {
-		const mainIndexPath = join(DOCS_DIR, 'index.mdx');
-		const mainIndexMarkdown = generateMainIndexMarkdown(blocks);
+		// Main index
+		const mainIndexPath = join(baseDir, 'index.mdx');
+		const allBlocks = Array.from(map.values()).flat();
+		const mainIndexMarkdown = generateMainIndexMarkdown(allBlocks);
 		await writeFile(mainIndexPath, mainIndexMarkdown, 'utf-8');
-		console.log(`Generated main index: ${relative(DOCS_DIR, mainIndexPath)}`);
-	} catch (error) {
-		console.error('Error generating main index:', error);
 	}
 
-	// Update help definitions CSV
+	// Generate index files for Blocks
+	console.log('\nGenerating Block index files...');
+	await generateIndexesForMap(blocksByCategory, DOCS_DIR);
+
+	// Generate index files for Widgets
+	console.log('\nGenerating Widget index files...');
+	await generateIndexesForMap(widgetsByCategory, WIDGETS_DIR);
+
+	// Generate index files for Gadgets
+	console.log('\nGenerating Gadget index files...');
+	await generateIndexesForMap(gadgetsByCategory, GADGETS_DIR);
+
+	// Update help definitions CSV (Updated to include all)
 	await updateHelpDefinitions(blocks);
 
 	console.log(
-		`\nDocumentation generation complete! Generated ${docsGenerated} documentation files (of ${blocks.length} total blocks) and ${blocksByCategory.size + 1} index files.`,
+		`\nDocumentation generation complete! Generated ${docsGenerated} files.`,
 	);
 
 	process.exit(0);

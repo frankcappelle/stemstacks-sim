@@ -1,0 +1,54 @@
+---
+title: Waiting for a Pulse
+description: Learn how to use the Wait For Pulse block with the Push Button gadget.
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import forthCode from '../../../assets/push-button/push-button-wait-for-pulse/block-forth-wait-for-pulse.md?raw';
+import blockImage from '../../../assets/push-button/push-button-wait-for-pulse/block-build-wait-for-pulse.webp';
+import setupImage from '../../../assets/push-button/push-button-wait-for-pulse/block-build-setup-wait-for-pulse.webp';
+
+The **Wait For Pulse** block is a powerful tool used to pause your program until a specific signal (pulse) is received on a push button channel. This is useful for timing-critical applications or ensuring events happen in sequence.
+
+## Hardware Setup
+
+Ensure your Push Button Module is connected as described in the [Push Button Guide](../push-button).
+
+## Using the Block
+
+### The Block
+
+<Image src={blockImage} alt="Wait For Pulse Block" />
+
+### Functionality
+
+The block waits for a specific logic level (state) on the selected pin. It can wait for a **High** signal (1) or a **Low** signal (0).
+
+<CardGrid>
+  <Card title="Wait for High" icon="up-caret">
+    Pauses execution until the signal goes HIGH.
+  </Card>
+  <Card title="Wait for Low" icon="down-caret">
+    Pauses execution until the signal goes LOW.
+  </Card>
+</CardGrid>
+
+## Example Activity: Waiting for Input
+
+Let's create a program that waits for a button press before proceeding.
+
+### Scenario
+The program will start, but the LED Array will only light up *after* you provide a pulse (press the button).
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="push-button/waiting-for-a-pulse" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />

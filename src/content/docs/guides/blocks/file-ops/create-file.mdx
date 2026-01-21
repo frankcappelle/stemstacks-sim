@@ -1,0 +1,64 @@
+---
+title: Create File
+description: Creates a new file on the SD card with the specified name and access mode.  
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./create_file.png";
+
+Creates a new file on the SD card with the specified name and access mode.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Create File block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="FILENAME" icon="setting">
+    Name of the file to create
+  </Card>
+  <Card title="mode" icon="setting">
+    File access mode
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="create_file" />
+
+### Code / Logic
+
+export const forthCode = `// Create a new CSV file in write-only mode
+mountsd 0 value _current_file s" test.csv" create-file w/o DROP to _current_file
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,61 @@
+---
+title: From Widget Dropdown
+description: Gets a value from an input widget (buttons, sliders, switches) in the frame workspace. Use this to read user input from TFT interface elements.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./get_widget_words_dropdown.png";
+
+Gets a value from an input widget (buttons, sliders, switches) in the frame workspace. Use this to read user input from TFT interface elements.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="From Widget Dropdown block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="get_widget_dropdown" icon="setting">
+    Dynamic dropdown of available input widgets (buttons, sliders, switches)
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="get_widget_words_dropdown" />
+
+### Code / Logic
+
+export const forthCode = `// Get value from widget named "hs1"
+w_hs1
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

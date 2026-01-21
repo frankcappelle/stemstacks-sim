@@ -1,0 +1,67 @@
+---
+title: If Else Then
+description: Creates a conditional branch with both true and false paths. Executes one set of statements if the condition is true, otherwise executes the alternati
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./if_else_then.png";
+
+Creates a conditional branch with both true and false paths. Executes one set of statements if the condition is true, otherwise executes the alternative statements.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="If Else Then block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="true_false" icon="setting">
+    Condition check mode
+  </Card>
+  <Card title="if_true" icon="setting">
+    Statements to execute when condition is true
+  </Card>
+  <Card title="if_false" icon="setting">
+    Statements to execute when condition is false
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="if_else_then" />
+
+### Code / Logic
+
+export const forthCode = `// If condition is true, do action1, else do action2
+IF action1 ELSE action2 THEN
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

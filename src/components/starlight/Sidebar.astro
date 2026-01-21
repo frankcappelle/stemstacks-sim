@@ -1,0 +1,82 @@
+---
+import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
+import type { Props } from '@astrojs/starlight/props';
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<div class="sidebar-header-actions">
+  <button id="sidebar-toggle-btn" class="toggle-btn" data-expanded="true">
+    <Icon name="down-caret" class="toggle-icon" />
+    <span class="toggle-text">Collapse All</span>
+  </button>
+</div>
+
+<DefaultSidebar {...Astro.props} />
+
+<style>
+  .sidebar-header-actions {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    margin-bottom: 0.5rem;
+  }
+
+  .toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .toggle-btn:hover {
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .toggle-icon {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+    transform: rotate(180deg); /* Start pointing up (Collapse) */
+  }
+
+  .toggle-btn[data-expanded="false"] .toggle-icon {
+    transform: rotate(0deg); /* Point down (Expand) */
+  }
+</style>
+
+<script>
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  const toggleText = toggleBtn?.querySelector('.toggle-text');
+  
+  if (toggleBtn && toggleText) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('data-expanded') === 'true';
+      const newState = !isExpanded;
+      
+      // Update state
+      toggleBtn.setAttribute('data-expanded', String(newState));
+      
+      // Update UI
+      toggleText.textContent = newState ? 'Collapse All' : 'Expand All';
+      
+      // Update Sidebar Items
+      const details = document.querySelectorAll('.sidebar-content details');
+      
+      details.forEach((detail) => {
+        if (newState) {
+          detail.setAttribute('open', '');
+        } else {
+          detail.removeAttribute('open');
+        }
+      });
+    });
+  }
+</script>

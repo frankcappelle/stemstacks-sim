@@ -1,0 +1,61 @@
+---
+title: OLED Clear Screen
+description: Clears the OLED display screen.  
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./oled_cls_function.png";
+
+Clears the OLED display screen.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="OLED Clear Screen block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="No Parameters" icon="setting">
+    This block has no configurable parameters.
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="oled_cls_function" />
+
+### Code / Logic
+
+export const forthCode = `// Clear the OLED display
+oledCls oledDisplay
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

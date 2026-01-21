@@ -1,0 +1,64 @@
+---
+title: Open File
+description: Opens an existing file on the SD card with the specified access mode.  
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./open_file.png";
+
+Opens an existing file on the SD card with the specified access mode.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Open File block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="FILENAME" icon="setting">
+    Name of the file to open
+  </Card>
+  <Card title="mode" icon="setting">
+    File access mode
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="open_file" />
+
+### Code / Logic
+
+export const forthCode = `// Open an existing CSV file in read-only mode
+mountsd 0 value _current_file s" test.csv" r/o open-file DROP to _current_file
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

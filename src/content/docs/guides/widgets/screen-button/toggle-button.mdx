@@ -1,0 +1,73 @@
+---
+title: Toggle Button
+description: Creates a toggle button widget on the TFT screen. The button maintains its state (on/off) after being pressed and can be positioned anywhere with cust
+sidebar:
+  order: 30
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./toggle_button.png";
+
+Creates a toggle button widget on the TFT screen. The button maintains its state (on/off) after being pressed and can be positioned anywhere with customizable color.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Toggle Button block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="value" icon="setting">
+    Internal name/identifier for the toggle button
+  </Card>
+  <Card title="label" icon="setting">
+    Text label displayed on the button
+  </Card>
+  <Card title="x_pos" icon="setting">
+    X position of the button on the screen
+  </Card>
+  <Card title="y_pos" icon="setting">
+    Y position of the button on the screen
+  </Card>
+  <Card title="color" icon="setting">
+    Color of the button (hex format)
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="toggle_button" />
+
+### Code / Logic
+
+export const forthCode = `// Create a red toggle button at position (50, 50) with label "Motor"
+0 z" Motor" 50 50 \$ff0000 s" buildToggleButton w_tb1" evaluate
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,70 @@
+---
+title: Do Loop
+description: Creates a counted loop that executes the enclosed statements a specific number of times. The loop iterates from start value to limit with a specified 
+sidebar:
+  order: 20
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./do_loop.png";
+
+Creates a counted loop that executes the enclosed statements a specific number of times. The loop iterates from start value to limit with a specified increment.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Do Loop block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="LIMIT" icon="setting">
+    The upper limit value for the loop counter
+  </Card>
+  <Card title="START" icon="setting">
+    The starting value for the loop counter
+  </Card>
+  <Card title="INCREMENT" icon="setting">
+    The step value to add to the counter each iteration
+  </Card>
+  <Card title="WORDS" icon="setting">
+    The statements to execute in each loop iteration
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="do_loop" />
+
+### Code / Logic
+
+export const forthCode = `// Loop from 0 to 10, incrementing by 1 each time
+10 0 do I . 1 +loop
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,64 @@
+---
+title: Create Variable
+description: Creates a new numeric variable with a specified name and initial value.  
+sidebar:
+  order: 60
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./new_variable.png";
+
+Creates a new numeric variable with a specified name and initial value.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Create Variable block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="new_variable_name" icon="setting">
+    Name for the new variable
+  </Card>
+  <Card title="VALUE" icon="setting">
+    Initial value for the variable
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="new_variable" />
+
+### Code / Logic
+
+export const forthCode = `// Create a variable named "counter" with initial value 0
+0 value _counter
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

@@ -1,0 +1,79 @@
+---
+title: Print Text
+description: Prints text on the TFT screen with customizable position, alignment, font size, and colors.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./print_text.png";
+
+Prints text on the TFT screen with customizable position, alignment, font size, and colors.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Print Text block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="printtext" icon="setting">
+    The text to display
+  </Card>
+  <Card title="xpos" icon="setting">
+    X position for the text
+  </Card>
+  <Card title="ypos" icon="setting">
+    Y position for the text
+  </Card>
+  <Card title="align" icon="setting">
+    Text alignment
+  </Card>
+  <Card title="fsize" icon="setting">
+    Font size in pixels
+  </Card>
+  <Card title="fontcolour" icon="setting">
+    Text color (hex format)
+  </Card>
+  <Card title="bgcolour" icon="setting">
+    Background color (hex format)
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="print_text" />
+
+### Code / Logic
+
+export const forthCode = `// Print "Hello" at position (20, 20) with 24px font
+s" Hello" 20 20 \$ff0000 \$000000 24 BL_DATUM displayText
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>

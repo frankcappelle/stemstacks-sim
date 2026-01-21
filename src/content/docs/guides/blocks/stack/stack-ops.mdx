@@ -1,0 +1,73 @@
+---
+title: Stack Operators
+description: Provides stack manipulation operations for working with values on the Forth data stack.  
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import blockImage from "./stack_ops.png";
+
+Provides stack manipulation operations for working with values on the Forth data stack.  
+
+
+## Hardware Setup
+
+1.  **Locate Port**: N/A
+2.  **Connect**: N/A
+3.  **Secure**: N/A
+
+<Aside type="note">
+  This is a software-only block.
+</Aside>
+
+## Using the Block
+
+To use this block, drag it from the toolbox.
+
+### The Block
+
+<Image src={blockImage} alt="Stack Operators block" />
+
+### Block Parameters
+
+<CardGrid>
+  <Card title="stack_ops" icon="setting">
+    The stack operation to perform
+  </Card>
+</CardGrid>
+
+## Example Activity
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="stack_ops" />
+
+### Code / Logic
+
+export const forthCode = `\ Duplicate the top stack value
+5 DUP . . ( 5 5 )
+
+\ Drop the top stack value
+5 6 DROP . ( 5 )
+
+\ Swap the top two stack values
+1 2 SWAP . . ( 1 2 )
+
+\ Copy the second stack value to top
+1 2 OVER . . . ( 1 2 1 )
+
+\ Rotate the top three stack values
+1 2 3 ROT . . . ( 1 3 2 )
+`;
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+  Can you use this block in a more complex way? Try combining it with other blocks!
+</Aside>
