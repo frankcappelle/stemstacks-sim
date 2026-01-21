@@ -12,13 +12,13 @@ import {
 	blockType as vertical_slide_blockID,
 	blockJsonDefinition as vertical_slide_blockJsonDefinition,
 } from '@/components/react/Blockly/blocks/button/vertical-slide';
-
-import { COLOR_MAP } from '@forth-blockly/themes/colors';
-
 import {
 	blockType as push_button_blockID,
 	blockJsonDefinition as push_button_blockJsonDefinition,
 } from '@/components/react/Blockly/blocks/gadgets/push-button/push-button';
+
+import { COLOR_MAP } from '@forth-blockly/themes/colors';
+
 import {
 	blockType as tft_button_blockID,
 	blockJsonDefinition as tft_button_blockJsonDefinition,

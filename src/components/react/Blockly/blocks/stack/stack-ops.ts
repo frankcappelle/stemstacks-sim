@@ -17,7 +17,7 @@ import { forthGenerator } from '@forth-blockly/code-generator';
  *
  * \ Drop the top stack value
  * 5 6 DROP . ( 5 )
- * 
+ *
  * \ Swap the top two stack values
  * 1 2 SWAP . . ( 1 2 )
  *

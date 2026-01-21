@@ -20,13 +20,13 @@ export default defineConfig({
 	integrations: [
 		react(),
 		starlight({
+			components: {
+				Sidebar: './src/components/starlight/Sidebar.astro',
+			},
 			customCss: ['./src/styles/starlight.css'],
 			description: 'StemStacks',
 			expressiveCode: {
 				langs: [forthGrammar],
-			},
-			components: {
-				Sidebar: './src/components/starlight/Sidebar.astro',
 			},
 			plugins: [
 				starlightSidebarTopics([
@@ -39,9 +39,9 @@ export default defineConfig({
 					{
 						items: [
 							{ label: 'Introduction', link: '/guides/introduction/' },
-							{ label: 'Blocks', autogenerate: { directory: 'guides/blocks' } },
-							{ label: 'Gadgets', autogenerate: { directory: 'guides/gadgets' } },
-							{ label: 'Widgets', autogenerate: { directory: 'guides/widgets' } },
+							{ autogenerate: { directory: 'guides/blocks' }, label: 'Blocks' },
+							{ autogenerate: { directory: 'guides/gadgets' }, label: 'Gadgets' },
+							{ autogenerate: { directory: 'guides/widgets' }, label: 'Widgets' },
 						],
 						label: 'Guides',
 						link: '/guides/introduction/',

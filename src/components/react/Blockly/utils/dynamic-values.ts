@@ -48,6 +48,7 @@ import {
 	blockType as oled_show_type,
 } from '@/components/react/Blockly/blocks/gadgets/oled-display/oled-show';
 import {
+	blockType as PUSH_BUTTON_TYPE,
 	dynamicFields as push_button_dynamicFields,
 	blockType as push_button_type,
 } from '@/components/react/Blockly/blocks/gadgets/push-button/push-button';
@@ -93,7 +94,6 @@ import {
 } from '@/components/react/Blockly/blocks/gadgets/temperature-probe/temperature-probe';
 
 import { blockType as HORIZONTAL_SLIDE_TYPE } from '@forth-blockly/blocks/button/horizontal-slide';
-import { blockType as PUSH_BUTTON_TYPE } from '@/components/react/Blockly/blocks/gadgets/push-button/push-button';
 import { blockType as SLIDE_SWITCH_TYPE } from '@forth-blockly/blocks/button/slide-switch';
 import { blockType as TFT_BUTTON_TYPE } from '@forth-blockly/blocks/button/tft-button';
 import { blockType as TOGGLE_BUTTON_TYPE } from '@forth-blockly/blocks/button/toggle-button';
