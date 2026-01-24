@@ -1,0 +1,57 @@
+﻿
+> stem-stacks@0.0.1 build
+> npm run clean:vite && astro build
+
+
+> stem-stacks@0.0.1 clean:vite
+> node scripts/clean-vite.js
+
+Cleaned .vite cache
+[2m15:58:22[22m [34m[@astrojs/cloudflare][39m Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+[2m15:58:22[22m [34m[@astrojs/cloudflare][39m If you see the error "Invalid binding `SESSION`" in your build output, you need to add the binding to your wrangler config file.
+[33m[1m15:58:23[22m [WARN] [adapter][39m Cloudflare does not support sharp at runtime. However, you can configure `imageService: "compile"` to optimize images with sharp on prerendered pages during build time.
+[2m15:58:24[22m [34m[content][39m Syncing content
+[2m15:58:24[22m [34m[content][39m Synced content
+[2m15:58:24[22m [34m[types][39m Generated [2m813ms[22m
+[2m15:58:24[22m [34m[build][39m output: [34m"static"[39m
+[2m15:58:24[22m [34m[build][39m mode: [34m"server"[39m
+[2m15:58:24[22m [34m[build][39m directory: [34mD:\GDrive\StemStacks\stem-stacks-21\stem-stacks\dist\[39m
+[2m15:58:24[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m15:58:24[22m [34m[build][39m Collecting build info...
+[2m15:58:24[22m [34m[build][39m [32mΓ£ô Completed in 1.33s.[39m
+[2m15:58:24[22m [34m[build][39m Building server entrypoints...
+npm : [31m[1m15:58:30[22m 
+[ERROR] [vite][39m [31mΓ£ù[39m 
+Build failed in 5.75s
+At line:1 char:1
++ npm run build > build_2.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : Not 
+   Specified: ([31m[1m15:58:..  
+  .failed in 5.75s:String) [],    
+ RemoteException
+    + FullyQualifiedErrorId : Nat 
+   iveCommandError
+ 
+Could not resolve 
+"./stemcube-RFID.webp" from "src/c
+ontent/docs/guides/gadgets/rfid/rf
+id.mdx"
+file: D:/GDrive/StemStacks/stem-st
+acks-21/stem-stacks/src/content/do
+cs/guides/gadgets/rfid/rfid.mdx
+  [1mStack trace:[22m
+[2m    at getRollupError (file://
+/D:/GDrive/StemStacks/stem-stacks-
+21/stem-stacks/node_modules/rollup
+/dist/es/shared/parseAst.js:401:41
+)
+    at ModuleLoader.handleInvalidR
+esolvedId (file:///D:/GDrive/StemS
+tacks/stem-stacks-21/stem-stacks/n
+ode_modules/rollup/dist/es/shared/
+node-entry.js:21490:24)
+    at async file:///D:/GDrive/Ste
+mStacks/stem-stacks-21/stem-stacks
+/node_modules/rollup/dist/es/share
+d/node-entry.js:21438:32[22m

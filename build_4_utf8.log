@@ -1,0 +1,1771 @@
+﻿
+> stem-stacks@0.0.1 build
+> npm run clean:vite && astro build
+
+
+> stem-stacks@0.0.1 clean:vite
+> node scripts/clean-vite.js
+
+Cleaned .vite cache
+[2m16:12:38[22m [34m[@astrojs/cloudflare][39m Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+[2m16:12:38[22m [34m[@astrojs/cloudflare][39m If you see the error "Invalid binding `SESSION`" in your build output, you need to add the binding to your wrangler config file.
+[33m[1m16:12:38[22m [WARN] [adapter][39m Cloudflare does not support sharp at runtime. However, you can configure `imageService: "compile"` to optimize images with sharp on prerendered pages during build time.
+[2m16:12:39[22m [34m[content][39m Syncing content
+[2m16:12:39[22m [34m[content][39m Synced content
+[2m16:12:39[22m [34m[types][39m Generated [2m822ms[22m
+[2m16:12:39[22m [34m[build][39m output: [34m"static"[39m
+[2m16:12:39[22m [34m[build][39m mode: [34m"server"[39m
+[2m16:12:39[22m [34m[build][39m directory: [34mD:\GDrive\StemStacks\stem-stacks-21\stem-stacks\dist\[39m
+[2m16:12:39[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m16:12:39[22m [34m[build][39m Collecting build info...
+[2m16:12:39[22m [34m[build][39m [32mΓ£ô Completed in 1.31s.[39m
+[2m16:12:39[22m [34m[build][39m Building server entrypoints...
+[2m16:12:52[22m [34m[vite][39m [32mΓ£ô built in 13.23s[39m
+[2m16:12:52[22m [34m[build][39m [32mΓ£ô Completed in 13.27s.[39m
+
+[42m[30m building client (vite) [39m[49m
+[2m16:12:52[22m [34m[vite][39m transforming...
+[2m16:13:00[22m [34m[vite][39m [32mΓ£ô[39m 2040 modules transformed.
+[2m16:13:00[22m [34m[vite][39m rendering chunks...
+[2m16:13:01[22m [34m[vite][39m computing gzip size...
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[32m_astro/ec.0vx5m.js                                                             [39m[1m[2m    2.52 kB[22m[1m[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[35m_astro/ec.v4551.css                                                            [39m[1m[2m   18.22 kB[22m[1m[22m[2m Γöé gzip:   3.96 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/index.BDO2IWYJ.js                                                       [39m[1m[2m    0.13 kB[22m[1m[22m[2m Γöé gzip:   0.12 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/public.D95HhGZ0.js                                                      [39m[1m[2m    0.22 kB[22m[1m[22m[2m Γöé gzip:   0.16 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C181hMzK.js  [39m[1m[2m    0.67 kB[22m[1m[22m[2m Γöé gzip:   0.40 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/jsx-runtime.D_zvdyIk.js                                                 [39m[1m[2m    0.73 kB[22m[1m[22m[2m Γöé gzip:   0.46 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/TableOfContents.astro_astro_type_script_index_0_lang.CKWWgpjV.js        [39m[1m[2m    1.67 kB[22m[1m[22m[2m Γöé gzip:   0.86 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/sonner.C68rBd3a.js                                                      [39m[1m[2m    1.76 kB[22m[1m[22m[2m Γöé gzip:   0.95 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/page.B1D-nYk3.js                                                        [39m[1m[2m    2.24 kB[22m[1m[22m[2m Γöé gzip:   1.01 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/Search.astro_astro_type_script_index_0_lang.cjYDvRdi.js                 [39m[1m[2m    2.69 kB[22m[1m[22m[2m Γöé gzip:   1.38 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/BlockRenderer.CzNC4ry8.js                                               [39m[1m[2m    3.87 kB[22m[1m[22m[2m Γöé gzip:   1.87 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/index.D7fbw3Si.js                                                       [39m[1m[2m    3.89 kB[22m[1m[22m[2m Γöé gzip:   1.52 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/index.5VBTLnzS.js                                                       [39m[1m[2m    8.49 kB[22m[1m[22m[2m Γöé gzip:   3.33 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/index.BBgSDv2-.js                                                       [39m[1m[2m   33.46 kB[22m[1m[22m[2m Γöé gzip:   9.56 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/_images.Py766DrO.js                                                     [39m[1m[2m   68.67 kB[22m[1m[22m[2m Γöé gzip:  39.98 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/ui-core.D_Lfcn_I.js                                                     [39m[1m[2m   72.93 kB[22m[1m[22m[2m Γöé gzip:  22.86 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/public.DQtjZ5GF.js                                                      [39m[1m[2m  140.13 kB[22m[1m[22m[2m Γöé gzip:  42.17 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/client.6zQuF-e6.js                                                      [39m[1m[2m  182.73 kB[22m[1m[22m[2m Γöé gzip:  57.60 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/workspace.BJygEkZe.js                                                   [39m[1m[33m  572.47 kB[39m[22m[2m Γöé gzip: 148.88 kB[22m
+[2m16:13:01[22m [34m[vite][39m [2mdist/[22m[36m_astro/default.By7TEFPg.js                                                     [39m[1m[33m1,022.98 kB[39m[22m[2m Γöé gzip: 277.72 kB[22m
+[33m[1m16:13:01[22m [WARN] [vite][39m [33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[2m16:13:01[22m [34m[vite][39m [32mΓ£ô built in 8.34s[39m
+
+[42m[30m prerendering static routes [39m[49m
+[2m16:13:01[22m [32mΓû╢[39m @astrojs/starlight/routes/static/404.astro
+npm : Entry docs ΓåÆ 404 was not 
+found.
+At line:1 char:1
++ npm run build > build_4.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo              : 
+NotSpecified: (Entry d    ocs ΓåÆ 
+404 was not foun    d.:String) 
+[], RemoteExc    eption
+    + FullyQualifiedErrorId     : 
+NativeCommandError
+ 
+[2m16:13:01[22m   [34mΓööΓöÇ[39m [2m/404.html[22m [2m(+58ms)[22m 
+[2m16:13:01[22m [32mΓû╢[39m src/pages/block-renderer.astro
+[2m16:13:01[22m   [34mΓööΓöÇ[39m [2m/block-renderer/index.html[22m [2m(+4ms)[22m 
+[2m16:13:01[22m [32mΓû╢[39m src/pages/next.astro
+[2m16:13:01[22m   [34mΓööΓöÇ[39m [2m/next/index.html[22m [2m(+26ms)[22m 
+[2m16:13:01[22m [32mΓû╢[39m src/pages/index.astro
+[2m16:13:01[22m   [34mΓööΓöÇ[39m [2m/index.html[22m [2m(+3ms)[22m 
+[2m16:13:01[22m [32mΓû╢[39m @astrojs/starlight/routes/static/index.astro
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/index.html[22m [2m(+38ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/guides/introduction/index.html[22m [2m(+18ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/index.html[22m [2m(+19ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/guides/index.html[22m [2m(+10ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/horizontal-slide/index.html[22m [2m(+43ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/index.html[22m [2m(+15ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/push-button/index.html[22m [2m(+21ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/index.html[22m [2m(+18ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/vertical-slide/index.html[22m [2m(+47ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/toggle-button/index.html[22m [2m(+23ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/tft-button/index.html[22m [2m(+25ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/button/slide-switch/index.html[22m [2m(+21ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/display/display-ops/index.html[22m [2m(+25ms)[22m 
+[2m16:13:01[22m   [34mΓö£ΓöÇ[39m [2m/blocks/category/block/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/display/display-text/index.html[22m [2m(+23ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/display/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/category/index.html[22m [2m(+11ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/display/to-lcd/index.html[22m [2m(+25ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/bit-grid/bit-grid/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/begin-until/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/if-else-then/index.html[22m [2m(+22ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/do-loop/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/loop-index/index.html[22m [2m(+20ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/if-then/index.html[22m [2m(+21ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/loop-words/index.html[22m [2m(+21ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/bit-grid/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/comparison/index.html[22m [2m(+10ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/function-widgets/from-widget-dropdown/index.html[22m [2m(+21ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/function-widgets/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/file-ops/index.html[22m [2m(+10ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/file-ops/close-file/index.html[22m [2m(+16ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/function-widgets/to-widget-dropdown/index.html[22m [2m(+24ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/file-ops/write-num-file/index.html[22m [2m(+40ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/file-ops/create-file/index.html[22m [2m(+21ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/file-ops/open-file/index.html[22m [2m(+28ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/logic/logic/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/logic/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadget-settings/index.html[22m [2m(+9ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadget-settings/show-gadgets/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/meters/gyro-screen/index.html[22m [2m(+22ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/meters/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/meters/analog-meter/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/meters/radar-screen/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/print/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/print/print-text/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/print/text-box/index.html[22m [2m(+23ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/stack/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/stack/term-words/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/tasks/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/stack/term-entry/index.html[22m [2m(+20ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/stack/stack-ops/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/tasks/make-task/index.html[22m [2m(+18ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/tasks/my-tasks/index.html[22m [2m(+24ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/tasks/new-tasks/index.html[22m [2m(+18ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/timers/get-ms-ticks/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/timers/get-us-ticks/index.html[22m [2m(+16ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/timers/ms-delay/index.html[22m [2m(+11ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/setup/build-setup/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/setup/index.html[22m [2m(+13ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/setup/design-setup/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/get-variable/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/get-string-variable/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/setup/new-words-function-setup/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/my-string/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/timers/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/index.html[22m [2m(+9ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/new-string-variables/index.html[22m [2m(+14ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/set-variable-to/index.html[22m [2m(+17ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/new-string-variables-to/index.html[22m [2m(+19ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/new-variables/index.html[22m [2m(+12ms)[22m 
+[2m16:13:02[22m   [34mΓö£ΓöÇ[39m [2m/blocks/variables/set-variable/index.html[22m [2m(+18ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/blocks/words/new-word/index.html[22m [2m(+18ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/blocks/words/my-code/index.html[22m [2m(+13ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/blocks/words/my-words/index.html[22m [2m(+19ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/blocks/words/index.html[22m [2m(+10ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/begin-until/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/begin-until/index.html[22m [2m(+239ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/if-then/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/if-then/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/if-else-then/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/if-else-then/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/do-loop/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/do-loop/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/loop-index/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/loop-index/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/di
+splay/display-ops/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/display/display-ops/index.html[22m [2m(+19ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/co
+mparison/loop-words/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/comparison/loop-words/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/di
+splay/to-lcd/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/display/to-lcd/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fi
+le-ops/close-file/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/file-ops/close-file/index.html[22m [2m(+41ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/di
+splay/display-text/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/display/display-text/index.html[22m [2m(+16ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/display/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fi
+le-ops/create-file/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/file-ops/create-file/index.html[22m [2m(+21ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/file-ops/index.html[22m [2m(+12ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fi
+le-ops/open-file/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/file-ops/open-file/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/me
+ters/analog-meter/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/meters/analog-meter/index.html[22m [2m(+17ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/index.html[22m [2m(+10ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fi
+le-ops/write-num-file/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/file-ops/write-num-file/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/me
+ters/gyro-screen/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/meters/gyro-screen/index.html[22m [2m(+27ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/meters/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/se
+tup/build-setup/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/setup/build-setup/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/me
+ters/radar-screen/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/meters/radar-screen/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/se
+tup/design-setup/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/setup/design-setup/index.html[22m [2m(+15ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/setup/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/se
+tup/new-words-function-setup/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/setup/new-words-function-setup/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/pr
+int/print-text/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/print/print-text/index.html[22m [2m(+15ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/print/index.html[22m [2m(+13ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/logic/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/lo
+gic/logic/". The language could 
+not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/logic/logic/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/pr
+int/text-box/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/print/text-box/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fu
+nction-widgets/from-widget-dropdow
+n/". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/function-widgets/from-widget-dropdown/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/fu
+nction-widgets/to-widget-dropdown/
+". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/function-widgets/to-widget-dropdown/index.html[22m [2m(+15ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/function-widgets/index.html[22m [2m(+12ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/stack/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/st
+ack/term-words/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/stack/term-words/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/st
+ack/stack-ops/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/stack/stack-ops/index.html[22m [2m(+17ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/tasks/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/st
+ack/term-entry/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/stack/term-entry/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ta
+sks/my-tasks/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/tasks/my-tasks/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ti
+mers/get-ms-ticks/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/timers/get-ms-ticks/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ti
+mers/get-us-ticks/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/timers/get-us-ticks/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ta
+sks/make-task/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/tasks/make-task/index.html[22m [2m(+29ms)[22m 
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/timers/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ta
+sks/new-tasks/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:03[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/tasks/new-tasks/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ti
+mers/ms-delay/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/timers/ms-delay/index.html[22m [2m(+23ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/get-string-variable/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/get-string-variable/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/new-string-variables-to/".
+ The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/new-string-variables-to/index.html[22m [2m(+22ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/get-variable/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/get-variable/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/new-string-variables/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/new-string-variables/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/my-string/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/my-string/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/new-variables/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/new-variables/index.html[22m [2m(+15ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/set-variable-to/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/set-variable-to/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/va
+riables/set-variable/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/variables/set-variable/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/wo
+rds/my-code/". The language could 
+not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/words/my-code/index.html[22m [2m(+18ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/words/index.html[22m [2m(+12ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/wo
+rds/my-words/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/words/my-words/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/b
+rick-motors/brick-motors/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/brick-motors/brick-motors/index.html[22m [2m(+20ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/brick-motors/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/wo
+rds/new-word/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/words/new-word/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/d
+c-motors/dc-motors/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/dc-motors/dc-motors/index.html[22m [2m(+20ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/dc-motors/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/g
+yroscope/gyroscope/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/gyroscope/gyroscope/index.html[22m [2m(+21ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/gyroscope/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/g
+adget-settings/show-gadgets/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/gadget-settings/show-gadgets/index.html[22m [2m(+14ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/gadget-settings/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ed-array/bit-grid-led-array/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/bit-grid-led-array/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/m
+oisture-sensor/moisture-sensor/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/moisture-sensor/moisture-sensor/index.html[22m [2m(+16ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/moisture-sensor/index.html[22m [2m(+21ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ed-array/led-array-set-and-write-b
+its/". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/led-array-set-and-write-bits/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ed-array/led-array-set-bits/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/led-array-set-bits/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ed-array/led-array-write-bits/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/led-array-write-bits/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ed-array/led-array/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/led-array/led-array/index.html[22m [2m(+16ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/light-sensor/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/l
+ight-sensor/light-sensor/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/light-sensor/light-sensor/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/p
+ush-button/wait-for-low/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/push-button/wait-for-low/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/p
+ush-button/wait-for-high/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/push-button/wait-for-high/index.html[22m [2m(+19ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/push-button/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/p
+ush-button/push-button/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/push-button/push-button/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+c-servo/rc-servo-stack/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rc-servo/rc-servo-stack/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/p
+ush-button/waiting-for-a-pulse/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/push-button/waiting-for-a-pulse/index.html[22m [2m(+23ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+c-servo/rc-servo/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rc-servo/rc-servo/index.html[22m [2m(+15ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rc-servo/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-circ/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-circ/index.html[22m [2m(+19ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-drawl/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-drawl/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-print-string/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-print-string/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-cls/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-cls/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-pixel/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-pixel/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-num/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-num/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-circle/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-circle/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-println-string/".
+ The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-println-string/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-rect/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-rect/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-round-rect/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-round-rect/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-setcursor/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-setcursor/index.html[22m [2m(+28ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-string-input/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-string-input/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/o
+led-display/oled-show/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/oled-display/oled-show/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+adar/get-radar/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/radar/get-radar/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+adar/radar/". The language could 
+not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/radar/radar/index.html[22m [2m(+15ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/radar/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+adar/set-radar/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/radar/set-radar/index.html[22m [2m(+18ms)[22m 
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/remote-socket/index.html[22m [2m(+12ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+emote-socket/remote-socket/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:04[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/remote-socket/remote-socket/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+otary-encoder/re-button/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/re-button/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+otary-encoder/re-min-max/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/re-min-max/index.html[22m [2m(+15ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/index.html[22m [2m(+12ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+otary-encoder/preset-count/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/preset-count/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/s
+peaker/song/". The language could 
+not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/speaker/song/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/s
+lide-switch/slide-switch/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/slide-switch/slide-switch/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+otary-encoder/re-store-revlaue/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/re-store-revlaue/index.html[22m [2m(+19ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/r
+otary-encoder/rotary-encoder/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/rotary-encoder/rotary-encoder/index.html[22m [2m(+31ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/speaker/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/bit-grid/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/s
+peaker/speaker/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/speaker/speaker/index.html[22m [2m(+23ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/b
+it-grid/bit-grid/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/bit-grid/bit-grid/index.html[22m [2m(+29ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/stepper/index.html[22m [2m(+19ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/temperature-probe/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/s
+tepper/stepper/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/stepper/stepper/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/gadgets/t
+emperature-probe/temperature-probe
+/". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/gadgets/temperature-probe/temperature-probe/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/b
+utton/slide-switch/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/button/slide-switch/index.html[22m [2m(+18ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/b
+utton/vertical-slide/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/button/vertical-slide/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/b
+utton/toggle-button/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/button/toggle-button/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/m
+eters/analog-meter/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/meters/analog-meter/index.html[22m [2m(+17ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/meters/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/m
+eters/gyro-screen/". The language 
+could not be found. Using "txt" 
+instead. Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/meters/gyro-screen/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/m
+eters/radar-screen/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/meters/radar-screen/index.html[22m [2m(+24ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/w
+idget-dropdown/from-widget-dropdow
+n/". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/widget-dropdown/from-widget-dropdown/index.html[22m [2m(+18ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/widget-dropdown/index.html[22m [2m(+11ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/w
+idget-dropdown/to-widget-dropdown/
+". The language could not be 
+found. Using "txt" instead. 
+Ensure that all required 
+languages are either part of the 
+bundle or custom languages 
+provided in the "langs" config 
+option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/widget-dropdown/to-widget-dropdown/index.html[22m [2m(+13ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/s
+creen-button/horizontal-slide/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/horizontal-slide/index.html[22m [2m(+22ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/index.html[22m [2m(+12ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/s
+creen-button/screen-button/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/screen-button/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/s
+creen-button/slide-switch/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/slide-switch/index.html[22m [2m(+21ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/s
+creen-button/vertical-slide/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/vertical-slide/index.html[22m [2m(+23ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/widgets/s
+creen-button/toggle-button/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/guides/widgets/screen-button/toggle-button/index.html[22m [2m(+15ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/brick-motors/brick-motor-speed/index.html[22m [2m(+16ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/brick-motors/index.html[22m [2m(+11ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/brick-motors/brick-motors/index.html[22m [2m(+12ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/dc-motors/dc-motors/index.html[22m [2m(+16ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/dc-motors/index.html[22m [2m(+11ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/gyroscope/gyroscope/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/gyroscope/index.html[22m [2m(+14ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/led-array/led-array/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/light-sensor/light-sensor/index.html[22m [2m(+14ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/led-array/bit-grid-led-array/index.html[22m [2m(+16ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/light-sensor/index.html[22m [2m(+11ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/led-array/index.html[22m [2m(+10ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/led-array/bit-grid/index.html[22m [2m(+17ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/moisture-sensor/index.html[22m [2m(+11ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/push-button/index.html[22m [2m(+10ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/moisture-sensor/moisture-sensor/index.html[22m [2m(+16ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/push-button/push-button/index.html[22m [2m(+25ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/push-button/wait-for-high/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/push-button/wait-for-low/index.html[22m [2m(+18ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/radar/set-radar/index.html[22m [2m(+16ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/radar/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rc-servo/index.html[22m [2m(+13ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rc-servo/rc-servo-stack/index.html[22m [2m(+12ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/radar/get-radar/index.html[22m [2m(+12ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rc-servo/rc-servo/index.html[22m [2m(+17ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/index.html[22m [2m(+11ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-circ/index.html[22m [2m(+12ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-cls/index.html[22m [2m(+15ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-drawl/index.html[22m [2m(+12ms)[22m 
+[2m16:13:05[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-pixel/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-num/index.html[22m [2m(+16ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-println-string/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-rect/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-print-string/index.html[22m [2m(+16ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-round-rect/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-setcursor/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-show/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/oled-display/oled-string-input/index.html[22m [2m(+21ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rfid/rfid-read/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rfid/index.html[22m [2m(+14ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/remote-socket/remote-socket/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rfid/rfid-select/index.html[22m [2m(+77ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/preset-count/index.html[22m [2m(+29ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/index.html[22m [2m(+10ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/remote-socket/index.html[22m [2m(+11ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/re-button/index.html[22m [2m(+16ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/re-min-max/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/re-store-revlaue/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/rotary-encoder/rotary-encoder/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/song/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/song/notes/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/song/song/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/song/my-songs/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/stepper/stepper/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/slide-switch/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/slide-switch/slide-switch/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/stepper/index.html[22m [2m(+11ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/temperature-probe/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/gadgets/temperature-probe/temperature-probe/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-fp/math-fp-compare/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-fp/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/index.html[22m [2m(+11ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/math-compare/index.html[22m [2m(+12ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/create-variables/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/math-functions/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-fp/math-fp-words/index.html[22m [2m(+11ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/get-variable/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/math-number/index.html[22m [2m(+17ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/to-variable/index.html[22m [2m(+14ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/blocks/math/math-int/setminmax/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/create-variables/". 
+The language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/create-variables/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/get-variable/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/get-variable/index.html[22m [2m(+15ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/math-compare/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/math-compare/index.html[22m [2m(+15ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/math-functions/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/math-functions/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/math-number/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/math-number/index.html[22m [2m(+17ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/setminmax/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/setminmax/index.html[22m [2m(+16ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-int/to-variable/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-int/to-variable/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-fp/index.html[22m [2m(+14ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-fp/math-fp-compare/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓö£ΓöÇ[39m [2m/guides/blocks/math/math-fp/math-fp-compare/index.html[22m [2m(+20ms)[22m 
+[expressive-code] Error while 
+highlighting code block using 
+language "forth" in document "http
+://localhost:4321/guides/blocks/ma
+th/math-fp/math-fp-words/". The 
+language could not be found. 
+Using "txt" instead. Ensure that 
+all required languages are either 
+part of the bundle or custom 
+languages provided in the "langs" 
+config option.
+[2m16:13:06[22m   [34mΓööΓöÇ[39m [2m/guides/blocks/math/math-fp/math-fp-words/index.html[22m [2m(+13ms)[22m 
+[2m16:13:06[22m [32mΓ£ô Completed in 5.38s.
+[39m
+[42m[30m generating optimized images [39m[49m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/horizontal_slide.CSCeCw6z_ZdbPV8.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(1/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/push_button.iNHQPyVP_ZXOQgL.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(2/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/vertical_slide.D0l92aE0_Z1tWHUs.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(3/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/toggle_button.UqD46D8D_7TMCh.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(4/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/tft_button.D12iguri_Zj7ufX.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(5/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/slide_switch.DiJl1Wpi_ZSD3kk.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(6/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/display_ops.D2jYVrPH_1qVzaT.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(7/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/block.C_-Retp5_Z256zi0.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(8/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/display_text.CYi6F5jp_ZOJYLa.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(9/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/to_lcd.B_Fz5HLh_1MruRK.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(10/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/if_else_then.DpkfGDAB_1wywST.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(11/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/begin_until.BQAb_pX-_2anp73.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(12/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/do_loop.CHbVBe6x_1g3V6T.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(13/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/loop_index.C3PfoGAE_Z2ilYYk.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(14/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/if_then.CAzg7kqc_1lYJ3S.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(15/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/loops.Bh8awKJ3_VrdS4.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(16/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/close_file.Bl-RM2Qb_Z7rklt.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(17/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/get_widget_words_dropdown.CnfYpAtb_1Mfo2O.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(18/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/set_widget_words_dropdown.CdAOpeFL_1u88FJ.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(19/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/write_num_file.Yc8Xz8kg_Z2aBPW7.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(20/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/create_file.qTFayG6__ZsAH1y.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(21/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/open_file.B1OJAcVS_Z1PhiIN.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(22/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/preview_gadgets.BrTzns1__18TUv.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(23/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/logic_words.NDdkkx8R_88VDM.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(24/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/gyro_screen.O426KMrQ_Zpdfm9.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(25/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/analog_meter.D6a5uVqM_ZIeGOH.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(26/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/print_text.DUdqimdE_2l0fEM.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(27/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/radar_screen.BmcERlYc_ZWxOfK.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(28/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/text_box.Bzt8h5rE_1ufAGj.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(29/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/term_ops.B57vU7zN_Z2av5j8.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(30/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/term_entry.BT8ErXRn_Z1apQMg.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(31/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/stack_ops.Br1tdAUs_Z2ulKXV.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(32/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/make_task.CB9AB1LN_Zfv6x1.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(33/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/my_tasks.Bhs04IWx_1IEc3q.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(34/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_task.CPnKOLCY_Z2jBVQa.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(35/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/get_ms_ticks.C7HszDvG_2q3FB9.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(36/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/get_us_ticks.BTEh3nhN_i3SEB.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(37/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/ms_delay.BDncx8Aw_Z6h0Qe.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(38/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/function_setup.rsZhfoZG_Z1lJIVV.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(39/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/frame_setup.BM6PYn2Y_ZhFoWg.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(40/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/get_variable.DcifY--b_22CRDW.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(41/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/get_string_variable.COgLtJa-_1dcPcf.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(42/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_words_function_setup.CZBkXkED_jjjWi.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(43/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/string_entry.DjN65In0_Z1yKojQ.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(44/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_string_variable.D9qUqpvq_2n89Gw.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(45/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_string_variables_to.CtmUrWen_Z1F8cgr.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(46/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/set_variable_to.CW5o9xn8_Z1SfDQP.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(47/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_variable.Besxlq_t_ZxNcl8.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(48/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/set_variable.BcfWQTAQ_12xdUF.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(49/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/new_word.jkhBhMQM_Z1I2QCY.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(50/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/manual_entry.CYCXDhY6_1rVSTx.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(51/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/my_words.mYMmq9lC_Z1J1iKm.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(52/136)[22m
+[2m16:13:06[22m   [32mΓû╢[39m /_astro/block-build-setup-dc-motor.890U3_af_9iB8v.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(53/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/stemcube-brick-motors.BYTmixUK_Z1Lvvad.webp [2m(before: 7kB, after: 3kB)[22m [2m(+519ms)[22m [2m(54/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-dictionary-radar.jDuarKqA_y3xpG.webp [2m(before: 13kB, after: 8kB)[22m [2m(+520ms)[22m [2m(55/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-setup-gyroscope.bHOj10vj_1wO5Np.webp [2m(before: 56kB, after: 33kB)[22m [2m(+517ms)[22m [2m(56/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/stemcube-gyroscope.BJXVB0qk_2bmYF5.webp [2m(before: 29kB, after: 5kB)[22m [2m(+517ms)[22m [2m(57/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-setup-brick-motor.BaHbwTDC_DeM8A.webp [2m(before: 89kB, after: 51kB)[22m [2m(+520ms)[22m [2m(58/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/bit_grid_led_array.DfoLUlPK_1fuS2V.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(59/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-moisture-sensor.B1kcHXMJ_26UESI.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(60/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-moisture-sensor.DkWaL9Wo_Z11c3Gv.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(61/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-setup-light-sensor.Bj_2Ssl0_Z1xCgfG.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(62/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/stemcube-wait-for-pulse.Dn84tpJy_1BALS1.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(63/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-push-button.BSghEJKN_ZgHuoT.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(64/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-setup-push-button.JixL2woW_1P0BDS.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(65/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_circ_function.DWZAz8a3_Z10xIBC.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(66/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_drawl_function.6CjVeJNl_C5qi7.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(67/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_print_string_function.DFIjGKUb_Z12SUuq.webp [2m(reused cache entry)[22m [2m(+11ms)[22m [2m(68/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_OledPixel_function.B5jETP88_Z1gHeRz.webp [2m(reused cache entry)[22m [2m(+17ms)[22m [2m(69/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_number_function.DvHlu48f_1XIWUw.webp [2m(reused cache entry)[22m [2m(+17ms)[22m [2m(70/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_println_string_function.DDUTLN2a_JEQjh.webp [2m(reused cache entry)[22m [2m(+16ms)[22m [2m(71/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/logo.Bi7CbYfB_ZmLFgv.webp [2m(before: 32kB, after: 14kB)[22m [2m(+553ms)[22m [2m(72/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_rect_function.CbWVUMVF_2nIRjn.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(73/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_round_rect_function.B1Y9cAkn_2dUkCc.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(74/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_setcursor_function.0xJW3wMB_246V3i.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(75/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/stemcube-light-sensor.CmPlQbCj_Z2cPzxK.webp [2m(before: 11kB, after: 4kB)[22m [2m(+38ms)[22m [2m(76/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_string_input.BYvu77ZQ_AkhFW.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(77/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_show_function.DGEYoxwF_ZJnQay.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(78/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-radar-screen.Cl_7FD8j_Z1xSnqC.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(79/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-setup-radar.1SBwP4yh_JD1p9.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(80/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-remote-socket.B4BJu2aN_1fp6DT.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(81/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-remote-socket.LhDfOUHt_Z1Fn1tq.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(82/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/re_button_value.CjqcgFvB_lIdRp.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(83/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/re_min_max.BiKasc6-_4LL4H.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(84/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/preset_count.CJ6Y-QMb_dWVSs.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(85/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-speaker.DUMN9KF2_2cgprM.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(86/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-dictionary-speaker-song.DN13p-oD_Z1AjpJl.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(87/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-speaker-song.DeZflcvm_ZN0gq.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(88/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-slide-switch.UUiJ8nZB_Z2dnjN8.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(89/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-slideswitch.CZzJoCbW_ZpWjyG.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(90/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/store_re_value.DxJFykvf_qdUvF.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(91/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-read-rotary-encoder.B2Ho7Fnl_iwv2B.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(92/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/bit_grid.CP0bhcII_Z2um9V8.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(93/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-stepper.D4-dupkU_ZBD6mT.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(94/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-stepper.BGNttlty_Z12Ybs7.webp [2m(reused cache entry)[22m [2m(+75ms)[22m [2m(95/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-temperature-probe.DhWO48KB_1ozMBc.webp [2m(reused cache entry)[22m [2m(+76ms)[22m [2m(96/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-temperature-probe.DcV1h7IS_20s1YY.webp [2m(reused cache entry)[22m [2m(+98ms)[22m [2m(97/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/slide_switch_function.DouP9dV0_ZuLGAr.webp [2m(reused cache entry)[22m [2m(+26ms)[22m [2m(98/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/brick_motor_speed.nHJmu4lZ_gSb4A.webp [2m(reused cache entry)[22m [2m(+26ms)[22m [2m(99/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/brick_motor_control.pmLdbHc8_Z1u2cL3.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(100/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-song.BFgOonFl_Z1KXmaa.webp [2m(before: 113kB, after: 66kB)[22m [2m(+682ms)[22m [2m(101/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/dc_motor_control.CNbF0r8M_Z109nmu.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(102/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/gyroscope_function.UGuFMqt7_1LGT9A.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(103/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-build-dictionary-slide-switch.BDWH9krV_1mWxl6.webp [2m(before: 13kB, after: 8kB)[22m [2m(+116ms)[22m [2m(104/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/led_array.CAzPPd51_Z2f8sEi.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(105/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/light_sensor_function.bmN5s3KS_Z1Slvhi.webp [2m(reused cache entry)[22m [2m(+2ms)[22m [2m(106/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/moisture_sensor_function.nh0WSSdk_ZSM0hF.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(107/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/push_button_pushed.BvQuXmxg_hB2l6.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(108/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/push_button_function.Bu88JaHO_1AwGDD.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(109/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/wait_for_low_function.18oVsjAu_Z15z5lj.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(110/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/set_radar_bit_grid.Cf0UqrBz_1MLlGs.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(111/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/rc_servo_stack.C_i70Cdv_23eOUC.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(112/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/get_radar_function.C1xq8b2c_Z9VJVw.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(113/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/rc_servo.C097mhSJ_ZUaVWD.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(114/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/oled_cls_function.B7f7OFaF_ZWwF9.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(115/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/rfid_read_function.i3W-1pA5_1fR3gc.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(116/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/remote_socket.DgssKY-d_27Lyjt.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(117/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/rfid_select_function.CYVgEIrw_Z1t6aF4.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(118/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/rotary-encoder_function.xcOzSNJx_Z1kv8kY.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(119/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/note_function.BMsG6v2I_Z1a4czh.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(120/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/song_function.CejIgTLG_2nTheA.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(121/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/my_songs.D91wAtYD_1SRVs9.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(122/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/stepper.C2kmVNoD_1cIKd1.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(123/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/temperature_probe.BX9GqNeX_Z1Evm5A.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(124/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/fp_math_comp.DvkrMrnU_Z2rBQxn.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(125/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/math_compare.DLtkTn9r_1zTHh7.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(126/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/create_variables.C2qhvj2o_1NmERC.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(127/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/math_words.BPQxD50H_ZzlICa.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(128/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/fp_math_words.CiDSxfz2_Z19qz0J.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(129/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/math_int_get_variable.BtD9F1Hm_ZXXtKq.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(130/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/math_number.jA9PLwno_1sK70W.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(131/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/to_variable.CSc36eM6_1rjSWb.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(132/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/set_min_max.Bo6Sruvy_ZXNSKK.webp [2m(reused cache entry)[22m [2m(+3ms)[22m [2m(133/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-gyroscope.B_fp6qiU_cATsF.webp [2m(before: 121kB, after: 72kB)[22m [2m(+855ms)[22m [2m(134/136)[22m
+[2m16:13:07[22m   [32mΓû╢[39m /_astro/block-design-light-sensor.iH-oNVzk_Z13n30S.webp [2m(before: 129kB, after: 77kB)[22m [2m(+653ms)[22m [2m(135/136)[22m
+[2m16:13:08[22m   [32mΓû╢[39m /_astro/block-design-read-rotary-encoder.B_V_6LIr_23WkuC.webp [2m(before: 135kB, after: 80kB)[22m [2m(+638ms)[22m [2m(136/136)[22m
+[2m16:13:08[22m [32mΓ£ô Completed in 1.23s.
+[39m
+[2m16:13:08[22m [34m[build][39m Rearranging server assets...
+
+Running Pagefind v1.4.0 (Extended)
+Running from: "D:\\GDrive\\StemStacks\\stem-stacks-21\\stem-stacks\\node_modules\\@astrojs\\starlight"
+Source:       "..\\..\\..\\dist"
+Output:       "..\\..\\..\\dist\\pagefind"
+
+[Walking source directory]
+Found 298 files matching **/*.{html}
+
+[Parsing files]
+[2m16:13:12[22m [34m[build][39m Waiting for integration [1m"@astrojs/starlight"[22m, hook [1m"astro:build:done"[22m...
+Found a data-pagefind-body element on the site.
+Γå│ Ignoring pages without this tag.
+
+[Reading languages]
+Discovered 1 language: en
+
+[Building search indexes]
+Total: 
+  Indexed 1 language
+  Indexed 294 pages
+  Indexed 1249 words
+  Indexed 0 filters
+  Indexed 0 sorts
+
+Finished in 9.825 seconds
+[33m[1m16:13:20[22m [WARN] [@astrojs/sitemap][39m The Sitemap integration requires the `site` astro.config option. Skipping.
+[2m16:13:20[22m [34m[build][39m Server built in [1m42.18s[22m
+[2m16:13:20[22m [34m[build][39m [1mComplete![22m

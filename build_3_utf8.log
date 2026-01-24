@@ -1,0 +1,65 @@
+﻿
+> stem-stacks@0.0.1 build
+> npm run clean:vite && astro build
+
+
+> stem-stacks@0.0.1 clean:vite
+> node scripts/clean-vite.js
+
+Cleaned .vite cache
+[2m16:10:52[22m [34m[@astrojs/cloudflare][39m Enabling sessions with Cloudflare KV with the "SESSION" KV binding.
+[2m16:10:52[22m [34m[@astrojs/cloudflare][39m If you see the error "Invalid binding `SESSION`" in your build output, you need to add the binding to your wrangler config file.
+[33m[1m16:10:53[22m [WARN] [adapter][39m Cloudflare does not support sharp at runtime. However, you can configure `imageService: "compile"` to optimize images with sharp on prerendered pages during build time.
+[2m16:10:53[22m [34m[content][39m Syncing content
+[2m16:10:54[22m [34m[content][39m Synced content
+[2m16:10:54[22m [34m[types][39m Generated [2m816ms[22m
+[2m16:10:54[22m [34m[build][39m output: [34m"static"[39m
+[2m16:10:54[22m [34m[build][39m mode: [34m"server"[39m
+[2m16:10:54[22m [34m[build][39m directory: [34mD:\GDrive\StemStacks\stem-stacks-21\stem-stacks\dist\[39m
+[2m16:10:54[22m [34m[build][39m adapter: [32m@astrojs/cloudflare[39m
+[2m16:10:54[22m [34m[build][39m Collecting build info...
+[2m16:10:54[22m [34m[build][39m [32mΓ£ô Completed in 1.34s.[39m
+[2m16:10:54[22m [34m[build][39m Building server entrypoints...
+npm : [31m[1m16:10:59[22m 
+[ERROR] [vite][39m 
+[31mΓ£ù[39m Build failed 
+in 5.88s
+At line:1 char:1
++ npm run build > 
+build_3.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo           
+   : NotSpecified: ([31m[  
+  1m16:10:...failed in 5.8   
+ 8s:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+Could not resolve 
+"./stemcube-dc-motor.webp" 
+from "src/content/docs/guides
+/gadgets/dc-motors/dc-motors.
+mdx"
+file: D:/GDrive/StemStacks/st
+em-stacks-21/stem-stacks/src/
+content/docs/guides/gadgets/d
+c-motors/dc-motors.mdx
+  [1mStack trace:[22m
+[2m    at getRollupError (fi
+le:///D:/GDrive/StemStacks/st
+em-stacks-21/stem-stacks/node
+_modules/rollup/dist/es/share
+d/parseAst.js:401:41)
+    at ModuleLoader.handleInv
+alidResolvedId (file:///D:/GD
+rive/StemStacks/stem-stacks-2
+1/stem-stacks/node_modules/ro
+llup/dist/es/shared/node-entr
+y.js:21490:24)
+    at async file:///D:/GDriv
+e/StemStacks/stem-stacks-21/s
+tem-stacks/node_modules/rollu
+p/dist/es/shared/node-entry.j
+s:21438:32[22m
