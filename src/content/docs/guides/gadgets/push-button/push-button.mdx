@@ -1,6 +1,6 @@
 ---
-title: Read Push Button
-description: Reads the state of a push button connected to the specified port.  
+title: Using the Push Button
+description: Learn how to read the state of a push button connected to the specified port.
 sidebar:
   order: 10
 ---
@@ -9,56 +9,43 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./push_button_pushed.png";
+import forthCode from './block-forth-push-button.forth?raw';
 
-Reads the state of a push button connected to the specified port.  
-
+The **Push Button** gadget allows you to detect button presses in your StemStacks projects.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Push Button into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-push-button.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Read Push Button block" />
 
-### Block Parameters
+## Reading Button State
 
-<CardGrid>
-  <Card title="button_pressed" icon="setting">
-    Button number to read
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To read the button state (pressed or not used), you use the "Push Button" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="push_button_pushed" />
+<BlockExample gadget="push-button" />
 
 ### Code / Logic
-
-export const forthCode = `// Read button 1 from selected port
-P1 1 readButton
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you make a counter that increases every time you press the button?
 </Aside>
+

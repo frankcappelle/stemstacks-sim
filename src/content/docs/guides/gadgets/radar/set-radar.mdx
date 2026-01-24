@@ -1,59 +1,52 @@
 ---
-title: Set Radar (Bit Grid)
-description: Sets bits for a 6x6 radar grid display.  
+title: Using Set Radar (Bit Grid)
+description: Learn how to set patterns on the Radar display grid.
+sidebar:
+  order: 30
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./set_radar_bit_grid.png";
+import forthCode from './block-forth-radar.forth?raw';
 
-Sets bits for a 6x6 radar grid display.  
-
+The **Set Radar (Bit Grid)** block allows you to define custom visual patterns for the 6x6 radar display.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Radar into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-radar.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Set Radar (Bit Grid) block" />
 
-### Block Parameters
+## Configuring the Radar Grid
 
-<CardGrid>
-  <Card title="FIELDNAME" icon="setting">
-    Bitmap pattern
-  </Card>
-</CardGrid>
+Use the bit grid to manually set which pixels are illuminated on the radar's visual representation.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="set_radar_bit_grid" />
+<BlockExample gadget="radar" />
 
 ### Code / Logic
-
-export const forthCode = `// Set radar bits
-%000000
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create an animation that sweeps across the radar grid?
 </Aside>
+
+

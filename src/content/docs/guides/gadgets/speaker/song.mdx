@@ -1,67 +1,51 @@
 ---
-title: Song
-description: Defines a song with notes to be played on a speaker connected to the specified port.  
+title: Using the Song Block
+description: Learn how to define melodies using the Song block.
 sidebar:
-  order: 10
+  order: 20
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./song_function.png";
+import forthCode from './block-forth-speaker-song.forth?raw';
 
-Defines a song with notes to be played on a speaker connected to the specified port.  
-
+The **Song** block allows you to compose melodies by dragging and dropping musical notes into a sequence.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Speaker into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Song block" />
 
-### Block Parameters
+## Composing a Song
 
-<CardGrid>
-  <Card title="new_song_name" icon="setting">
-    Name of the song
-  </Card>
-  <Card title="notes" icon="setting">
-    Note blocks that make up the song
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic speaker port selection
-  </Card>
-</CardGrid>
+To define a new melody, use the "Song" block within the **MyDictionary** tab.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="song_function" />
+<BlockExample gadget="speaker" />
 
 ### Code / Logic
-
-export const forthCode = `// Define a song named "MySong" with notes
-: g_MySong forth also music also P1 c@ initTones C4 D4 E4 MUSICCHANNEL ledcDetachPin ;
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you compose a familiar tune like "Happy Birthday" or "Twinkle Twinkle Little Star"?
 </Aside>
+

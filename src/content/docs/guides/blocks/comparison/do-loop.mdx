@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./do_loop.png";
+import blockImage from "../../../assets/blocks/comparison/do_loop.png";
 
 Creates a counted loop that executes the enclosed statements a specific number of times. The loop iterates from start value to limit with a specified increment.  
 
@@ -59,6 +59,8 @@ To use this block, drag it from the toolbox.
 
 export const forthCode = `// Loop from 0 to 10, incrementing by 1 each time
 10 0 do I . 1 +loop
+
+: example 10 0 do I . 1 +loop ; 
 `;
 
 <BlockCode code={forthCode} />
@@ -68,3 +70,5 @@ export const forthCode = `// Loop from 0 to 10, incrementing by 1 each time
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

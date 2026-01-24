@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./if_then.png";
+import blockImage from "../../../assets/blocks/comparison/if_then.png";
 
 Creates a simple conditional branch. Executes the enclosed statements only if the condition is true, then continues with the next block.  
 
@@ -53,6 +53,7 @@ To use this block, drag it from the toolbox.
 
 export const forthCode = `// If condition is true, do action, then move on
 IF action THEN
+: example 1 p1 button_is_pressed? IF ." Button 1 pressed" THEN ;
 `;
 
 <BlockCode code={forthCode} />
@@ -62,3 +63,5 @@ IF action THEN
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

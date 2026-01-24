@@ -1,0 +1,51 @@
+---
+title: Using the Slide Switch
+description: Learn how to read the state of a slide switch connected to the specified port.
+sidebar:
+  order: 10
+---
+
+import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import BlockExample from '../../../../../components/BlockExample.astro';
+import BlockCode from '../../../../../components/BlockCode.astro';
+import forthCode from './block-forth-slide-switch.forth?raw';
+
+The **Slide Switch** gadget allows you to switch between two states (ON/OFF or Left/Right) in your StemStacks projects.
+
+## Hardware Setup
+
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Slide Switch into the port.
+3.  **Secure**: Ensure the connector clicks into place.
+
+
+### StemCube Connections
+
+<br />
+
+<Image src={import('./stemcube-slide-switch.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+
+
+## Reading Switch State
+
+To read the position of the slider, use the "Slide Switch" block.
+
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+
+### Step-by-Step Implementation
+
+<BlockExample gadget="slide-switch" />
+
+### Code / Logic
+
+<BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+   Can you use the switch to toggle an LED on and off?
+</Aside>
+

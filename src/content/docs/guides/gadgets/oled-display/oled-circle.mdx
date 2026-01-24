@@ -1,5 +1,5 @@
 ---
-title: Drawing a Circle
+title: Using OLED Circle
 description: Learn how to draw a circle on the OLED Display.
 sidebar:
   order: 10
@@ -8,15 +8,12 @@ sidebar:
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
-import oledBlockImage from '../../../blocks/gadgets/oled-display/oled_circ_function.png';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/oled-display/oled-circle/block-forth-oled-circle.md?raw';
+import forthCode from './block-forth-oled-circle.forth?raw';
 
-The **OLED Display** is a small screen that allows you to draw graphics, geometry, and text. The **OLED Circle** block is used to draw a circle on the display with specified position, diameter, color, and fill option.
+The **OLED Circle** block allows you to draw circles on the OLED display with specified position, diameter, color, and fill option.
 
 ## Hardware Setup
-
-The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
 
 1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
 2.  **Connect**: Plug the OLED Display into the port.
@@ -27,47 +24,12 @@ The OLED Display connects to **Port 1, 2, 3, or 4** on the StemCube.
 
 <br />
 
-<Image src={import('../../../assets/oled-display/oled-circle/stemcube-oled-circle.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-oled-display.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
 
-## Controlling the Display
-
-To use the display, we use the **OLED Display** blocks found in the **Gadgets > OLED Display** toolbox.
-
-### The Block
-
-<Image src={oledBlockImage} alt="OLED Circle Block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="XPOS" icon="setting">
-    X coordinate of the center (0-128).
-  </Card>
-  <Card title="YPOS" icon="setting">
-    Y coordinate of the center (0-64).
-  </Card>
-  <Card title="DIA" icon="setting">
-    Diameter of the circle.
-  </Card>
-  <Card title="COLOR" icon="setting">
-    Circle color (White or Black).
-  </Card>
-  <Card title="FILLED" icon="setting">
-    Whether to fill the circle (Yes or No).
-  </Card>
-</CardGrid>
-
-## Example Activity: Drawing a Circle
+## Drawing a Circle
 
 Let's create a program that draws a circle on the screen.
-
-### Scenario
-We will initialize the display on **Port 1** and then draw a circle.
-
-### MyDictionary Tab
-
-In the **MyDictionary** tab, we can define helper functions to clean up our main code.
 
 ### Build Tab
 
@@ -86,3 +48,4 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
   Can you animate the circle? Try changing the X or Y position variables in a loop to make the circle move across the screen!
 </Aside>
+

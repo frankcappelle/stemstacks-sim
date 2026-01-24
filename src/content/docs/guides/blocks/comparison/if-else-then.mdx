@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./if_else_then.png";
+import blockImage from "../../../assets/blocks/comparison/if_else_then.png";
 
 Creates a conditional branch with both true and false paths. Executes one set of statements if the condition is true, otherwise executes the alternative statements.  
 
@@ -56,6 +56,8 @@ To use this block, drag it from the toolbox.
 
 export const forthCode = `// If condition is true, do action1, else do action2
 IF action1 ELSE action2 THEN
+
+: example 1 p1 button_is_pressed? IF ." Button 1 pressed" ELSE ." Button 1 not pressed" THEN ;
 `;
 
 <BlockCode code={forthCode} />
@@ -65,3 +67,5 @@ IF action1 ELSE action2 THEN
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

@@ -1,6 +1,6 @@
 ---
-title: Rotary Encoder
-description: Gets the position count from a rotary encoder connected to the specified port.  
+title: Using the Rotary Encoder
+description: Learn how to read rotation counts using the Rotary Encoder gadget.
 sidebar:
   order: 10
 ---
@@ -9,53 +9,43 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./rotary-encoder_function.png";
+import forthCode from './block-forth-rotary-encoder.forth?raw';
 
-Gets the position count from a rotary encoder connected to the specified port.  
-
+The **Rotary Encoder** gadget allows you to measure how much a knob or shaft has been turned and in which direction.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Rotary Encoder into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-rotary-encoder.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Rotary Encoder block" />
 
-### Block Parameters
+## Reading Rotation
 
-<CardGrid>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To read the rotation count, use the "Rotary Encoder" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="rotary-encoder_function" />
+<BlockExample gadget="rotary-encoder" />
 
 ### Code / Logic
-
-export const forthCode = `// Get encoder count from port
-encoderCountP1
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create a program that changes the volume or brightness using the rotary encoder?
 </Aside>
+

@@ -9,46 +9,43 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/push-button/push-button-wait-for-pulse/block-forth-wait-for-pulse.md?raw';
-import blockImage from '../../../assets/push-button/push-button-wait-for-pulse/block-build-wait-for-pulse.webp';
-import setupImage from '../../../assets/push-button/push-button-wait-for-pulse/block-build-setup-wait-for-pulse.webp';
+import forthCode from './block-forth-wait-for-pulse.forth?raw';
 
-The **Wait For Pulse** block is a powerful tool used to pause your program until a specific signal (pulse) is received on a push button channel. This is useful for timing-critical applications or ensuring events happen in sequence.
+The **Wait For Pulse** block is a powerful tool used to pause your program until a specific signal (pulse) is received on a push button channel.
 
 ## Hardware Setup
 
-Ensure your Push Button Module is connected as described in the [Push Button Guide](../push-button).
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Push Button into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-## Using the Block
 
-### The Block
+### StemCube Connections
 
-<Image src={blockImage} alt="Wait For Pulse Block" />
+<br />
 
-### Functionality
+<Image src={import('./stemcube-waiting-for-a-pulse.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-The block waits for a specific logic level (state) on the selected pin. It can wait for a **High** signal (1) or a **Low** signal (0).
 
-<CardGrid>
-  <Card title="Wait for High" icon="up-caret">
-    Pauses execution until the signal goes HIGH.
-  </Card>
-  <Card title="Wait for Low" icon="down-caret">
-    Pauses execution until the signal goes LOW.
-  </Card>
-</CardGrid>
-
-## Example Activity: Waiting for Input
+## Waiting for Input
 
 Let's create a program that waits for a button press before proceeding.
 
-### Scenario
-The program will start, but the LED Array will only light up *after* you provide a pulse (press the button).
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="push-button/waiting-for-a-pulse" />
+<BlockExample gadget="push-button-wait-for-pulse" />
 
 ### Code / Logic
 
 <BlockCode code={forthCode} />
+
+## Challenge
+
+<Aside type="tip" title="Try this!">
+   Can you create a program that toggles between two different patterns on an LED Array each time a pulse is detected?
+</Aside>
+

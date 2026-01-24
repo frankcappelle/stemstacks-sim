@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./open_file.png";
+import blockImage from "../../../assets/blocks/file-ops/open_file.png";
 
 Opens an existing file on the SD card with the specified access mode.  
 
@@ -62,3 +62,5 @@ mountsd 0 value _current_file s" test.csv" r/o open-file DROP to _current_file
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

@@ -1,62 +1,52 @@
 ---
-title: RC Servo Stack
-description: Moves an RC servo to a position taken from the stack.  
+title: Using RC Servo Stack
+description: Learn how to control RC servos using values from the stack.
+sidebar:
+  order: 20
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./rc_servo_stack.png";
+import forthCode from './block-forth-rc-servo.forth?raw';
 
-Moves an RC servo to a position taken from the stack.  
-
+The **RC Servo Stack** block allows you to move a servo to a position that has been calculated and stored on the data stack.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the RC Servo into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-rc-servo.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="RC Servo Stack block" />
 
-### Block Parameters
+## Working with the Stack
 
-<CardGrid>
-  <Card title="rc_servo" icon="setting">
-    Servo number
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+Use this block when you want to use a dynamic value computed earlier in your program as the servo position.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="rc_servo_stack" />
+<BlockExample gadget="rc-servo-stack" />
 
 ### Code / Logic
-
-export const forthCode = `// Move servo 1 to position (from stack)
-P1 1 moveServo
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create a program that calculates a random position and moves the servo there using the stack?
 </Aside>
+
+

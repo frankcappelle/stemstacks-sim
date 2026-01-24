@@ -2,14 +2,14 @@
 title: Using the Speaker
 description: Learn how to play melodies and sounds using the Speaker gadget.
 sidebar:
-  order: 20
+  order: 10
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/speaker/block-forth-speaker-song.md?raw';
+import forthCode from './block-forth-speaker-song.forth?raw';
 
 The **Speaker** gadget allows your StemStacks projects to produce sound. You can play musical notes, create melodies, or generate buzzer sounds.
 
@@ -24,7 +24,7 @@ The **Speaker** gadget allows your StemStacks projects to produce sound. You can
 
 <br />
 
-<Image src={import('../../../assets/speaker/speaker/stemcube-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
 
 ## Creating Music
@@ -52,3 +52,8 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you compose a familiar tune like "Happy Birthday" or "Twinkle Twinkle Little Star"?
 </Aside>
+
+
+
+
+

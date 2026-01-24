@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/led-array/led-array-set-and-write-bits/block-forth-led-array-set-and-write-bits.md?raw';
+import forthCode from './block-forth-led-array-set-and-write-bits.forth?raw';
 
 The **LED Array** is versatile! You can combine setting individual bits for patterns with writing numeric values for counters.
 
@@ -24,20 +24,16 @@ The **LED Array** is versatile! You can combine setting individual bits for patt
 
 <br />
 
-<Image src={import('../../../assets/led-array/led-array-set-and-write-bits/stemcube-led-array-set-and-write.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-led-array-set-and-write-bits.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
 
 ## Combining Visual Patterns and Numbers
 
 This guide demonstrates how you can use both the visual grid and numeric values to control the LED Array.
 
-### MyDictionary Tab
-
-We will use a helper function to initialize or clear the array if needed.
-
 ### Build Tab
 
-The **Build** tab will cycle through patterns and numbers.
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
@@ -52,3 +48,4 @@ The **Build** tab will cycle through patterns and numbers.
 <Aside type="tip" title="Try this!">
    Can you create a program that counts up to 9 and then flashes a smiley face pattern?
 </Aside>
+

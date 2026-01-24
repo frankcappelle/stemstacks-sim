@@ -5,9 +5,9 @@ import { Icon } from '@astrojs/starlight/components';
 ---
 
 <div class="sidebar-header-actions">
-  <button id="sidebar-toggle-btn" class="toggle-btn" data-expanded="true">
+  <button id="sidebar-toggle-btn" class="toggle-btn" data-expanded="false">
     <Icon name="down-caret" class="toggle-icon" />
-    <span class="toggle-text">Collapse All</span>
+    <span class="toggle-text">Expand All</span>
   </button>
 </div>
 
@@ -53,23 +53,79 @@ import { Icon } from '@astrojs/starlight/components';
 </style>
 
 <script>
+  const STORAGE_KEY_GROUPS = 'starlight-sidebar-groups';
+  const STORAGE_KEY_GLOBAL = 'starlight-sidebar-global';
+
   const toggleBtn = document.getElementById('sidebar-toggle-btn');
   const toggleText = toggleBtn?.querySelector('.toggle-text');
   
   if (toggleBtn && toggleText) {
+    // 1. Helper to save state
+    const saveState = () => {
+      const details = document.querySelectorAll('.sidebar-content details');
+      const states: Record<string, boolean> = {};
+      details.forEach((detail) => {
+        const summary = detail.querySelector('summary');
+        if (summary) {
+          states[summary.textContent?.trim() || ''] = detail.hasAttribute('open');
+        }
+      });
+      localStorage.setItem(STORAGE_KEY_GROUPS, JSON.stringify(states));
+      localStorage.setItem(STORAGE_KEY_GLOBAL, toggleBtn.getAttribute('data-expanded') || 'true');
+    };
+
+    // 2. Helper to load state
+    const loadState = () => {
+      const savedGroups = localStorage.getItem(STORAGE_KEY_GROUPS);
+      const savedGlobal = localStorage.getItem(STORAGE_KEY_GLOBAL);
+      const details = document.querySelectorAll('.sidebar-content details');
+
+      if (savedGroups) {
+        const states = JSON.parse(savedGroups);
+        details.forEach((detail) => {
+          const summary = detail.querySelector('summary');
+          const groupName = summary?.textContent?.trim() || '';
+          if (groupName in states) {
+            if (states[groupName]) {
+              detail.setAttribute('open', '');
+            } else {
+              detail.removeAttribute('open');
+            }
+          } else {
+            // Default to closed for any group not explicitly in saved state
+            detail.removeAttribute('open');
+          }
+        });
+      } else if (!savedGlobal) {
+        // First visit: close all groups except active
+        details.forEach(detail => detail.removeAttribute('open'));
+      }
+
+      // Always ensure the active page category is open
+      const activeLink = document.querySelector('.sidebar-content [aria-current="page"]');
+      if (activeLink) {
+        let parent = activeLink.closest('details');
+        while (parent) {
+          parent.setAttribute('open', '');
+          parent = parent.parentElement?.closest('details') || null;
+        }
+      }
+
+      if (savedGlobal !== null) {
+        toggleBtn.setAttribute('data-expanded', savedGlobal);
+        toggleText.textContent = savedGlobal === 'true' ? 'Collapse All' : 'Expand All';
+      }
+    };
+
+    // 3. Global Toggle Listener
     toggleBtn.addEventListener('click', () => {
       const isExpanded = toggleBtn.getAttribute('data-expanded') === 'true';
       const newState = !isExpanded;
       
-      // Update state
       toggleBtn.setAttribute('data-expanded', String(newState));
-      
-      // Update UI
       toggleText.textContent = newState ? 'Collapse All' : 'Expand All';
       
-      // Update Sidebar Items
       const details = document.querySelectorAll('.sidebar-content details');
-      
       details.forEach((detail) => {
         if (newState) {
           detail.setAttribute('open', '');
@@ -77,6 +133,18 @@ import { Icon } from '@astrojs/starlight/components';
           detail.removeAttribute('open');
         }
       });
+      saveState();
     });
+
+    // 4. Individual Group Listeners
+    document.querySelectorAll('.sidebar-content details').forEach((detail) => {
+      detail.addEventListener('toggle', saveState);
+    });
+
+    // 5. Initialize
+    loadState();
+    
+    // 6. Handle View Transitions (Astro)
+    document.addEventListener('astro:after-swap', loadState);
   }
 </script>

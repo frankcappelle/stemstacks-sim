@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./begin_until.png";
+import blockImage from "../../../assets/blocks/comparison/begin_until.png";
 
 Creates a conditional loop that executes the enclosed statements repeatedly until a condition becomes true. The loop continues as long as the condition on the stack is false.  
 
@@ -50,6 +50,8 @@ To use this block, drag it from the toolbox.
 
 export const forthCode = `// Loop until a condition is met
 Begin do_something check_condition Until
+
+: example begin 1 p1 button_is_pressed? until
 `;
 
 <BlockCode code={forthCode} />
@@ -59,3 +61,5 @@ Begin do_something check_condition Until
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

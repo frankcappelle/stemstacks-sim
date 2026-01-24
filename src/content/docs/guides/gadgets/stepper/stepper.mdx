@@ -1,6 +1,6 @@
 ---
-title: Stepper Motor
-description: Controls a stepper motor by specifying steps, direction, and speed.  
+title: Using the Stepper Motor
+description: Learn how to control stepper motors using the Stepper Motor gadget.
 sidebar:
   order: 10
 ---
@@ -9,47 +9,31 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./stepper.png";
+import forthCode from './block-forth-stepper.forth?raw';
 
-Controls a stepper motor by specifying steps, direction, and speed.  
-
+The **Stepper Motor** gadget allows you to control the exact position and rotation of stepper motors in your projects.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Stepper Motor into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-stepper.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Stepper Motor block" />
 
-### Block Parameters
+## Controlling Stepper Motors
 
-<CardGrid>
-  <Card title="steps" icon="setting">
-    Number of steps to move
-  </Card>
-  <Card title="direction" icon="setting">
-    Motor direction
-  </Card>
-  <Card title="speed" icon="setting">
-    Motor speed
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To control a stepper motor, you first configure it using the "Stepper Motor" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
@@ -57,14 +41,11 @@ To use this block, drag it from the toolbox.
 
 ### Code / Logic
 
-export const forthCode = `// Move stepper 100 steps clockwise at slow speed
-100 -1 0 P1 g_stepMotor
-`;
-
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you build a dial that moves to specific positions based on button presses?
 </Aside>
+

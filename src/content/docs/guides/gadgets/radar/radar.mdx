@@ -1,5 +1,5 @@
 ---
-title: Using the RADAR Gadget
+title: Using the Radar
 description: Learn how to use the RADAR gadget for object detection and visualization.
 sidebar:
   order: 10
@@ -8,56 +8,28 @@ sidebar:
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
-import radarBlockImage from '../../../blocks/gadgets/radar/get_radar_function.png';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/radar/block-forth-radar.md?raw';
+import forthCode from './block-forth-radar.forth?raw';
 
-The **RADAR gadget** allows your StemStacks projects to detect objects, measuring both their distance and angle. It can be used for obstacle avoidance, mapping, or security applications.
+The **RADAR** gadget allows you to detect objects and measure their distance and angle.
 
 ## Hardware Setup
 
-The RADAR gadget connects to one of the four RJ-45 ports on the StemCube.
-
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**).
-2.  **Connect**: Plug the RADAR gadget into the port using an RJ-45 cable.
-3.  **Secure**: Ensure the connection is tight.
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Radar into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('../../../assets/radar/radar/stemcube-radar.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-radar.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
 
-## Controlling the Radar
+## Visualizing Radar Data
 
-To use the radar, we typically read its data and visualize it on a screen widget.
-
-### Get Radar XY
-
-The **Get Radar XY** block reads the current data from the sensor.
-
-<Image src={radarBlockImage} alt="Get Radar XY Block" />
-
-#### Block Parameters
-
-<CardGrid>
-  <Card title="Port" icon="setting">
-    Selects which port the RADAR is connected to (**Port 1** through **Port 4**).
-  </Card>
-</CardGrid>
-
-## Example Activity: Radar Display
-
-To create a project that displays radar data on the StemCube screen.
-
-### Scenario
-We will configure a **Radar Screen** widget and feed it data from the sensor to visualize detected objects.
-
-### MyDictionary Tab
-
-The initialization code uses a helper function called `buildRadarScreen` to create the display widget. This function is defined in the **MyDictionary** tab.
+To use the Radar, you can capture data and display it using the "Radar Screen" widget.
 
 ### Build Tab
 
@@ -74,5 +46,6 @@ The **Build** tab contains the main logic for the program, including the `initSt
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Place an object in front of the sensor. Can you write code to beep the buzzer if the object gets within 10 cm? (Hint: You might need to check the variable where radar distance is stored!)
+   Can you write a program that alerts you when an object gets too close?
 </Aside>
+

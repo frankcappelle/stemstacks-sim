@@ -1,6 +1,6 @@
 ---
-title: Brick Motor Control
-description: Sets the speed and direction of a BRICK motor connected to the specified port.  
+title: Using the Brick Motor
+description: Learn how to control Brick motors attached to your mechanism.
 sidebar:
   order: 10
 ---
@@ -9,62 +9,45 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./brick_motor_control.png";
+import forthCode from './block-forth-brick-motors.forth?raw';
 
-Sets the speed and direction of a BRICK motor connected to the specified port.  
-
+The **Brick Motor** gadget allows you to control the speed and direction of LEGO®-compatible brick motors.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Brick Motor into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-brick-motors.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Brick Motor Control block" />
 
-### Block Parameters
+## Controlling Brick Motors
 
-<CardGrid>
-  <Card title="MOTOR" icon="setting">
-    Motor selection
-  </Card>
-  <Card title="DIRECTION" icon="setting">
-    Motor direction
-  </Card>
-  <Card title="SPEED" icon="setting">
-    Motor speed (0-100)
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To control a motor, you first configure it using the "Brick Motor Control" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="brick_motor_control" />
+<BlockExample gadget="brick-motors" />
 
 ### Code / Logic
-
-export const forthCode = `// Set BRICK motor A to clockwise at 50% speed
-P1 1 + 0 + c@ 50 mcpwmSetDuty
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you changing the speed of the motor as it spins?
 </Aside>
+
+
+

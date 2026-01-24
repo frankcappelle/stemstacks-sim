@@ -1,6 +1,6 @@
 ---
-title: Read Moisture Sensor
-description: Reads the moisture level value from a moisture sensor connected to the specified port.  
+title: Using the Moisture Sensor
+description: Learn how to read moisture levels using the Moisture Sensor gadget.
 sidebar:
   order: 10
 ---
@@ -9,53 +9,43 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./moisture_sensor_function.png";
+import forthCode from './block-forth-moisture-sensor.forth?raw';
 
-Reads the moisture level value from a moisture sensor connected to the specified port.  
-
+The **Moisture Sensor** gadget allows you to measure the moisture level of soil or other materials.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Moisture Sensor into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-moisture-sensor.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Read Moisture Sensor block" />
 
-### Block Parameters
+## Reading Moisture Levels
 
-<CardGrid>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To read the moisture level, you use the "Moisture Sensor" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="moisture_sensor_function" />
+<BlockExample gadget="moisture-sensor" />
 
 ### Code / Logic
-
-export const forthCode = `// Read moisture sensor from selected port
-P1 getMoistureSensor
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you build a plant watering system that alerts you when the soil is dry?
 </Aside>
+

@@ -1,62 +1,52 @@
 ---
-title: Wait For High
-description: Waits for a high pulse on the specified push button pin.  
+title: Using Wait For High
+description: Learn how to wait for a high pulse on a push button.
+sidebar:
+  order: 20
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./push_button_function.png";
+import forthCode from './block-forth-push-button.forth?raw';
 
-Waits for a high pulse on the specified push button pin.  
-
+The **Wait For High** block allows you to pause your program until a button is released or a signal goes high.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Push Button into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-push-button.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Wait For High block" />
 
-### Block Parameters
+## Waiting for Signals
 
-<CardGrid>
-  <Card title="button_pressed" icon="setting">
-    Button pin to wait for
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To use this block, drag it from the toolbox into your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="push_button_function" />
+<BlockExample gadget="wait-for-high" />
 
 ### Code / Logic
-
-export const forthCode = `// Wait for high on PB1
-P1 1 waitForHighPulse
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create a program that waits for a button press to start a countdown?
 </Aside>
+
+

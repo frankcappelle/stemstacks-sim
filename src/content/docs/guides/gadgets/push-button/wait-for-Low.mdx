@@ -1,62 +1,51 @@
 ---
-title: Wait For Low
-description: Waits for a low pulse on the specified push button pin.  
+title: Using Wait For Low
+description: Learn how to wait for a low pulse signal using the Push Button gadget.
+sidebar:
+  order: 10
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./wait_for_low_function.png";
+import forthCode from './block-forth-wait-for-pulse.forth?raw';
 
-Waits for a low pulse on the specified push button pin.  
-
+You can program your StemStacks project to wait until a specific signal is received. This guide shows how to wait for a **Low Pulse** (button press).
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Push Button into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-wait-for-pulse.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Wait For Low block" />
 
-### Block Parameters
+## Waiting for a Signal
 
-<CardGrid>
-  <Card title="button_pressed" icon="setting">
-    Button pin to wait for
-  </Card>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To wait for a button press (low pulse), use the "Wait For Low Pulse" block. This halts the program until the button is pressed.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="wait_for_low_function" />
+<BlockExample gadget="push-button-wait-for-pulse" />
 
 ### Code / Logic
-
-export const forthCode = `// Wait for low on PB1
-P1 1 waitForLowPulse
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create a "start button" for a game or activity?
 </Aside>
+

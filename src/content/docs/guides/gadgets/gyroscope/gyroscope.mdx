@@ -1,61 +1,51 @@
 ---
-title: Gyroscope
-description: Gets the XYZ values from a gyroscope sensor connected to the specified port.  
+title: Using the Gyroscope
+description: Learn how to read XYZ values using the Gyroscope gadget.
 sidebar:
-  order: 20
+  order: 10
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./gyroscope_function.png";
+import forthCode from './block-forth-gyroscope.forth?raw';
 
-Gets the XYZ values from a gyroscope sensor connected to the specified port.  
-
+The **Gyroscope** gadget allows you to measure the orientation and rotation of your StemStacks project.
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the Gyroscope into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
-## Using the Block
+### StemCube Connections
 
-To use this block, drag it from the toolbox.
+<br />
 
-### The Block
+<Image src={import('./stemcube-gyroscope.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
-<Image src={blockImage} alt="Gyroscope block" />
 
-### Block Parameters
+## Reading Orientation
 
-<CardGrid>
-  <Card title="port_dropdown" icon="setting">
-    Dynamic port selection
-  </Card>
-</CardGrid>
+To read the XYZ values, use the "Gyroscope" block in your main program.
 
-## Example Activity
+### Build Tab
+
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="gyroscope_function" />
+<BlockExample gadget="gyroscope" />
 
 ### Code / Logic
-
-export const forthCode = `// Get gyroscope XYZ values
-getGyroScopeXY
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you create a level indicator that shows if your project is perfectly flat?
 </Aside>
+

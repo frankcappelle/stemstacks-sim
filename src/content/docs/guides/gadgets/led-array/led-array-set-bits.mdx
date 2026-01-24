@@ -9,9 +9,9 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from '../../../assets/led-array/led-array-set-bits/block-forth-led-array-set-bits.md?raw';
+import forthCode from './block-forth-led-array-set-bits.forth?raw';
 
-The **Bit Grid LED Array** block makes it easy to create visual patterns. Instead of thinking in numbers, you can toggle individual bits (LEDs) on and off visually.
+The **LED Array Set-Bits** block makes it easy to create visual patterns. Instead of thinking in numbers, you can toggle individual bits (LEDs) on and off visually.
 
 ## Hardware Setup
 
@@ -24,20 +24,16 @@ The **Bit Grid LED Array** block makes it easy to create visual patterns. Instea
 
 <br />
 
-<Image src={import('../../../assets/led-array/led-array-set-bits/stemcube-led-array-set-bits.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-led-array-set-bits.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
 
 
 ## Creating Patterns
 
-The "Write LED Bits" block provides a visual grid where you can click to set the state of each LED. This is perfect for animations like a scanner or "Knight Rider" effect.
-
-### MyDictionary Tab
-
-For simple animations, we usually don't need **MyDictionary** definitions unless we are creating complex reusable songs or patterns. In this example, we'll put the pattern logic directly in the **Setup** or **Loop**.
+The "Write LED Bits" block provides a visual grid where you can click to set the state of each LED.
 
 ### Build Tab
 
-In the **Build** tab, we will create a loop that cycles through different patterns to create an animation.
+The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
 
 ### Step-by-Step Implementation
 
@@ -52,3 +48,4 @@ In the **Build** tab, we will create a loop that cycles through different patter
 <Aside type="tip" title="Try this!">
    Can you create a "bouncing ball" animation where the light moves from one side to the other and back?
 </Aside>
+

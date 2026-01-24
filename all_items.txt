@@ -43,9 +43,8 @@ variables/set-variable-to
 === GADGETS ===
 RFID
 dc-motors/brick-motors
-dc-motors
-gyro/gyroscope
-gyro/gyro
+dc-motors/dc-motors
+gyroscope
 led-array
 light-sensor
 moisture-sensor
@@ -58,6 +57,7 @@ remote-socket
 rotary-encoder
 slide-switch
 speaker/song
+speaker/speaker
 stepper
 temperature-probe
 

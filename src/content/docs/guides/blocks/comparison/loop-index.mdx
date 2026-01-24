@@ -9,7 +9,7 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./loop_index.png";
+import blockImage from "../../../assets/blocks/comparison/loop_index.png";
 
 Gets the current loop index value. Use I for the innermost loop, J for the next outer loop, and K for the outermost loop in nested loops.  
 
@@ -50,6 +50,8 @@ To use this block, drag it from the toolbox.
 
 export const forthCode = `// Get the current index value of the innermost loop
 I
+
+: example 10 0 do I . 2 +loop ;
 `;
 
 <BlockCode code={forthCode} />
@@ -59,3 +61,5 @@ I
 <Aside type="tip" title="Try this!">
   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>
+
+

@@ -14,7 +14,8 @@ const { gadget } = Astro.props;
 // 3. Dictionary: block-build-dictionary-*.webp
 
 // Note: glob import must be a literal string, so we glob everything in assets and filter
-const allImages = import.meta.glob<{ default: ImageMetadata }>('/src/content/docs/assets/**/*.webp', { eager: true });
+// Note: glob import must be a literal string, so we glob everything in docs and filter
+const allImages = import.meta.glob<{ default: ImageMetadata }>('/src/content/docs/**/*.{webp,png,jpg,jpeg}', { eager: true });
 
 // Filter functions
 const getDesignImage = () => {
@@ -45,7 +46,8 @@ const getDictionaryImage = () => {
 };
 
 // Load JSON files for the gadget (as URL strings)
-const allJsons = import.meta.glob('/src/content/docs/assets/**/*.json', { query: '?url', eager: true });
+// Load JSON files for the gadget (as URL strings)
+const allJsons = import.meta.glob('/src/content/docs/**/*.json', { query: '?url', eager: true });
 
 const getJsonUrl = () => {
     // Match any json in the gadget folder
