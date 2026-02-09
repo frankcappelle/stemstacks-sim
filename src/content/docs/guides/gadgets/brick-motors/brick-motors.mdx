@@ -9,31 +9,25 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from './block-forth-brick-motors.forth?raw';
+import forthCode from './block-forth-brick-motor.forth?raw';
 
-The **Brick Motor** gadget allows you to control the speed and direction of LEGO®-compatible brick motors.
+The Brick Motor gadget allows you to control the speed and direction of LEGO®-compatible brick motors.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Brick Motor into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Brick Motor into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-brick-motors.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-brick-motors.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Controlling Brick Motors
-
-To control a motor, you first configure it using the "Brick Motor Control" block in your main program.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To control the speed and direction of LEGO®-compatible brick motors, you use the "Brick Motor" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,6 +42,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you changing the speed of the motor as it spins?
 </Aside>
-
-
-

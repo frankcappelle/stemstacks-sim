@@ -2,6 +2,7 @@
 title: Waiting for a Pulse
 description: Learn how to use the Wait For Pulse block with the Push Button gadget.
 sidebar:
+  label: Wait for Pulse
   order: 20
 ---
 
@@ -9,35 +10,29 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from './block-forth-wait-for-pulse.forth?raw';
+import forthCode from './block-forth-waiting-for-a-pulse.forth?raw';
 
-The **Wait For Pulse** block is a powerful tool used to pause your program until a specific signal (pulse) is received on a push button channel.
+The Waiting for a Pulse gadget allows you to use the wait for pulse block with the push button gadget..
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Push Button into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Waiting for a Pulse into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-waiting-for-a-pulse.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-waiting-for-a-pulse.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Waiting for Input
-
-Let's create a program that waits for a button press before proceeding.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To use the wait for pulse block with the push button gadget., you use the "Waiting for a Pulse" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="push-button-wait-for-pulse" />
+<BlockExample gadget="waiting-for-a-pulse" />
 
 ### Code / Logic
 
@@ -48,4 +43,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you create a program that toggles between two different patterns on an LED Array each time a pulse is detected?
 </Aside>
-

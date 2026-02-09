@@ -7,6 +7,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Textarea } from '@/components/ui/textarea';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
+import { ForthHighlighter } from '../utils/ForthHighlighter';
+
 interface CodeDisplayAdvancedProps {
 	code: string;
 	title: string;
@@ -100,7 +102,7 @@ export const CodeDisplayAdvanced = ({
 			) : (
 				<ScrollArea className="h-full w-full overflow-auto rounded-lg bg-muted/30 p-3">
 					<pre className="text-sm font-mono whitespace-break-spaces overflow-x-auto">
-						{localCode}
+						<ForthHighlighter code={localCode} />
 					</pre>
 				</ScrollArea>
 			)}

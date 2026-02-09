@@ -9,31 +9,25 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from './block-forth-dc-motors.forth?raw';
+import forthCode from './block-forth-dc-motor.forth?raw';
 
-The **DC Motor** gadget allows you to control the speed and direction of DC motors in your StemStacks projects.
+The DC Motor gadget allows you to control the speed and direction of DC motors in your StemStacks projects.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the DC Motor into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the DC Motor into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('../brick-motors/stemcube-brick-motors.webp')} alt="StemCube Connection Setup (Fallback)" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-dc-motors.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Controlling Motors
-
-To control a motor, you first configure it using the "DC Motor Control" block in your main program.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To control the speed and direction of DC motors in your StemStacks projects, you use the "DC Motor" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +42,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you make the motor speed up and slow down gradually?
 </Aside>
-

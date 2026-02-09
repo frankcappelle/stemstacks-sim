@@ -2,72 +2,44 @@
 title: OLED Draw Line
 description: Draws a line on the OLED display between two points.  
 sidebar:
-  order: 30
+  label: Draw Line
+  order: 70
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_drawl_function.png";
+import forthCode from './block-forth-oled-drawl.forth?raw';
 
-Draws a line on the OLED display between two points.  
-
+The OLED Draw Line gadget allows you to draws a line on the oled display between two points.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED Draw Line into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-drawl.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED Draw Line block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="X1" icon="setting">
-    Start X coordinate
-  </Card>
-  <Card title="Y1" icon="setting">
-    Start Y coordinate
-  </Card>
-  <Card title="X2" icon="setting">
-    End X coordinate
-  </Card>
-  <Card title="Y2" icon="setting">
-    End Y coordinate
-  </Card>
-  <Card title="color" icon="setting">
-    Line color
-  </Card>
-</CardGrid>
-
-## Example Activity
+To draws a line on the oled display between two points.  , you use the "OLED Draw Line" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_drawl_function" />
+<BlockExample gadget="oled-drawl" />
 
 ### Code / Logic
-
-export const forthCode = `// Draw white line from 0,0 to 10,10
-0 0 10 10 1 OledDrawL oledDisplay
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

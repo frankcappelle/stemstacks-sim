@@ -78,32 +78,13 @@ Gadgets/
   dc-motors/
     dc-motors.mdx
   gyroscope/
-    gyro.mdx
-	  gyroscope.mdx
-  led-array/
-    led-array.mdx
-  light-sensor/
-    light-sensor.mdx
-  moisture-sensor/
-    moisture-sensor.mdx
-  push-button/
-    push-button.mdx
-  rc-servo/
-    rc-servo.mdx
-  remote-socket/
-    remote-socket.mdx
-  rotary-encoder/
-    rotary-encoder.mdx
-  stepper/
-    stepper.mdx
-  temperature-probe/
-    temperature-probe.mdx
+    gyroscope.mdx
   led-array/
     led-array-set-and-write-bits.mdx
     led-array-set-bits.mdx
     led-array-write-bits.mdx
   light-sensor/
-    light-sensor.mdx
+    light-sensor.mdx  
   moisture-sensor/
     moisture-sensor.mdx
   oled-display/

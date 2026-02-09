@@ -5,21 +5,56 @@ sidebar:
   order: 0
 ---
 
-StemStacks is a physical computing learning system designed for middle and high school students. It consists of two main elements: the StemStacks software (a web-based programming interface) and the StemCubes hardware controller.
+import { Aside, Card, CardGrid, Steps } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import heroImage from './introduction/hero.png';
+
+<Image src={heroImage} alt="StemStacks System Overview" style="border-radius: 16px; border: 2px solid #ccc; margin-bottom: 2rem;" />
+
+StemStacks is a physical computing learning system designed for middle and high school students. It consists of two main elements: the **StemStacks software** (a web-based programming interface) and the **StemCubes hardware controller**.
 
 The software uses a Blockly-based interface where students drag and drop "puzzle pieces" to generate Forth code. This code is then interpreted and executed by the StemCubes controller.
 
-### How it Works
+<Card title="Core Philosophy" icon="rocket">
+  StemStacks bridges the gap between visual logic and real-world hardware, making embedded programming accessible and fun.
+</Card>
 
-**Design:**
-In the "Design" tab, users configure the system by selecting Widgets and Gadgets.
-* **Widgets** are virtual interface elements on the screen, such as meters, buttons, sliders, and indicators. Each widget is customizable; for example, a meter can be labeled and assigned minimum and maximum values.
-* **Gadgets** are physical hardware devices plugged into the controller's four RJ-45 ports. Input gadgets include sensors (temperature, humidity, barometric, radar, TOF, buttons, and switches). Output gadgets include DC motor controllers, LED arrays, RC-Servo motors, and sound emitters.
+## How it Works
 
-**Build:**
-Once configured, these components become available in the "Build" tab. Here, students drag blocks into "Setup" or "Loop" sections to create logic. For example, a script could read a temperature probe, compare it to a preset value, and activate a cooling fan if necessary.
+The StemStacks workflow follows a simple three-step process:
 
-**Run:**
-When you are finished building your program, the computer translates your visual blocks into code and sends it to the StemCube. The Cube saves this program and runs it automatically every time you turn it on. It will keep working on its own until you upload a new program.
+<Steps>
+1. **Design**
+   In the **Design** tab, you configure your system by selecting virtual and physical components.
+   * **Widgets**: Virtual interface elements on the screen (meters, buttons, sliders).
+   * **Gadgets**: Physical hardware devices plugged into the StemCube's RJ-45 ports.
 
-The StemCube can also detect and run code stored on an SD card or an RFID card. RFID cards are a great, inexpensive alternative to SD cards (costing only about 30 cents). This allows you to keep your own code on your own card, though they hold less information than an SD card.
+2. **Build**
+   In the **Build** tab, you drag blocks into **Setup** or **Loop** sections to create your logic.
+   * **Setup**: Runs once when the program starts.
+   * **Loop**: Runs continuously, reading sensors and controlling outputs.
+
+3. **Run**
+   Send your code to the StemCube with one click. The Cube saves and runs it automatically, even after disconnect!
+</Steps>
+
+## Hardware & Software Components
+
+<CardGrid stagger>
+  <Card title="Widgets (Virtual)" icon="laptop">
+    Interactive elements on the StemCube screen. Customize labels, ranges, and styles to create your own dashboard.
+  </Card>
+  <Card title="Gadgets (Physical)" icon="setting">
+    Sensors (input) and actuators (output) that plug into the RJ-45 ports. From temperature probes to DC motors.
+  </Card>
+  <Card title="RFID & SD Cards" icon="document">
+    Store and run code from portable cards. RFID cards are a great, inexpensive way to carry your projects.
+  </Card>
+  <Card title="Live Forth Engine" icon="seti:forth">
+    Watch your blocks transform into Forth code in real-time, learning the syntax of a powerful embedded language.
+  </Card>
+</CardGrid>
+
+<Aside type="caution" title="Important!">
+  Ensure your StemCube is connected via USB and recognized by your browser before attempting to "Run" your code.
+</Aside>

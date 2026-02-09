@@ -2,6 +2,7 @@
 title: OLED Round Rectangle
 description: Draws a rounded rectangle on the OLED display.  
 sidebar:
+  label: Rounded Rectangle
   order: 90
 ---
 
@@ -9,71 +10,36 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_round_rect_function.png";
+import forthCode from './block-forth-oled-round-rect.forth?raw';
 
-Draws a rounded rectangle on the OLED display.  
-
+The OLED Round Rectangle gadget allows you to draws a rounded rectangle on the oled display.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED Round Rectangle into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-round-rect.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED Round Rectangle block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="X" icon="setting">
-    Start X coordinate
-  </Card>
-  <Card title="Y" icon="setting">
-    Start Y coordinate
-  </Card>
-  <Card title="X2" icon="setting">
-    Width/End X coordinate
-  </Card>
-  <Card title="Y2" icon="setting">
-    Height/End Y coordinate
-  </Card>
-  <Card title="RADIUS" icon="setting">
-    Corner radius
-  </Card>
-  <Card title="COLOR" icon="setting">
-    Rectangle color
-  </Card>
-  <Card title="FILLED" icon="setting">
-    Whether to fill the rectangle
-  </Card>
-</CardGrid>
-
-## Example Activity
+To draws a rounded rectangle on the oled display.  , you use the "OLED Round Rectangle" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_round_rect_function" />
+<BlockExample gadget="oled-round-rect" />
 
 ### Code / Logic
-
-export const forthCode = `// Draw rounded rectangle
-10 10 50 40 5 1 oledRectR oledDisplay
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

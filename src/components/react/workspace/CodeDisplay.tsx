@@ -5,6 +5,9 @@ import { ClipboardCheck, Copy, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
+import { formatForth } from '../../../utils/forthHighlighter';
+import { ForthHighlighter } from '../utils/ForthHighlighter';
+
 interface CodeDisplayProps {
 	code: string;
 	title?: string;
@@ -21,46 +24,6 @@ export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
 		document.addEventListener('click', handleClick);
 		return () => document.removeEventListener('click', handleClick);
 	}, []);
-
-	// Simple Forth formatter
-	const formatForth = (inputCode: string) => {
-		if (!inputCode) return '';
-
-		// 1. Collapse all whitespace to single spaces to start fresh
-		let formatted = inputCode.replace(/\s+/g, ' ').trim();
-
-		// 2. Handle main definitions borders
-		formatted = formatted
-			// Add double newline before colon definitions (start of new word)
-			.replace(/: /g, '\n: ')
-			// Add newline before semicolon (end of word)
-			.replace(/ ;/g, '\n;')
-			// Add double newline after semicolon to separate definitions
-			.replace(/; /g, ';\n\n');
-
-		// 3. Handle Control Structures (indentation)
-		formatted = formatted
-			// Loops: begin ... again/until/repeat
-			.replace(/ begin /gi, '\n  begin\n    ')
-			.replace(/ again /gi, '\n  again')
-			.replace(/ until /gi, '\n  until')
-			.replace(/ repeat /gi, '\n  repeat')
-			.replace(/ while /gi, '\n    while') // 'while' often stays with the loop body
-
-			// Conditionals: key? if ... then
-			// We try to keep simple ifs on one line, but maybe break 'if' if it's long?
-			// For now let's just break BEFORE 'KEY?' common pattern
-			.replace(/ KEY\? /g, '\n    KEY? ')
-
-			// Delays: usually nice to break line after a delay
-			.replace(/ ms /g, ' ms\n    ');
-
-		// 4. Cleanup
-		// Fix potential double newlines or weird spacing introduced
-		formatted = formatted.replace(/\n\s+\n/g, '\n');
-
-		return formatted.trim();
-	};
 
 	const formattedCode = formatForth(code);
 
@@ -145,7 +108,7 @@ export const CodeDisplay = ({ code, title }: CodeDisplayProps) => {
 						)}
 					</Button>
 				</div>
-				{formattedCode}
+				<ForthHighlighter code={formattedCode} />
 			</ScrollArea>
 
 			{contextMenu && (

@@ -66,6 +66,12 @@ export default defineConfig({
 		mdx(),
 	],
 
+	markdown: {
+		shikiConfig: {
+			langs: [forthLang],
+		},
+	},
+
 	output: 'static',
 
 	vite: {

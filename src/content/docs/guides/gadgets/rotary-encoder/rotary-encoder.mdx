@@ -11,29 +11,23 @@ import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-rotary-encoder.forth?raw';
 
-The **Rotary Encoder** gadget allows you to measure how much a knob or shaft has been turned and in which direction.
+The Rotary Encoder gadget allows you to measure how much a knob or shaft has been turned and in which direction.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Rotary Encoder into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Rotary Encoder into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-rotary-encoder.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-rotary-encoder.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Reading Rotation
-
-To read the rotation count, use the "Rotary Encoder" block in your main program.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To measure how much a knob or shaft has been turned and in which direction, you use the "Rotary Encoder" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +42,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you create a program that changes the volume or brightness using the rotary encoder?
 </Aside>
-

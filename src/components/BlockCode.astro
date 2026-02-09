@@ -1,5 +1,6 @@
 ---
-import { Code } from '@astrojs/starlight/components';
+import { highlightForth, getTokenStyleString, formatForth } from '../utils/forthHighlighter';
+import { CopyButton } from './react/utils/CopyButton';
 
 interface Props {
   code: string;
@@ -7,8 +8,23 @@ interface Props {
 
 const { code } = Astro.props;
 
-// Strip frontmatter
-const cleanCode = code.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+// Strip frontmatter if it exists
+const baseCode = code.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+const cleanCode = formatForth(baseCode);
+const tokens = highlightForth(cleanCode);
 ---
 
-<Code code={cleanCode} lang="forth" />
+<div class="rounded-xl border bg-card shadow-sm my-6 overflow-hidden transition-all duration-300 hover:shadow-md">
+  <div class="flex items-center justify-between border-b px-4 py-2 bg-muted/30">
+    <h3 class="text-xs font-medium m-0 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      Forth Code
+    </h3>
+    <CopyButton code={cleanCode} client:load />
+  </div>
+  <div class="p-4 bg-muted/10 w-full overflow-hidden">
+    <pre class="text-sm font-mono whitespace-pre-wrap break-all m-0 w-full" style="white-space: pre-wrap; word-break: break-all; word-wrap: break-word;"><code class="whitespace-pre-wrap break-all w-full" style="white-space: pre-wrap; word-break: break-all; word-wrap: break-word;">{tokens.map((t) => (
+      <span style={getTokenStyleString(t.type)}>{t.token}</span>
+    ))}</code></pre>
+  </div>
+</div>

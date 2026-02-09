@@ -2,63 +2,44 @@
 title: OLED Set Cursor
 description: Sets the text cursor position on the OLED display.  
 sidebar:
-  order: 100
+  label: Set Cursor
+  order: 110
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_setcursor_function.png";
+import forthCode from './block-forth-oled-setcursor.forth?raw';
 
-Sets the text cursor position on the OLED display.  
-
+The OLED Set Cursor gadget allows you to sets the text cursor position on the oled display.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED Set Cursor into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-setcursor.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED Set Cursor block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="X" icon="setting">
-    X coordinate
-  </Card>
-  <Card title="Y" icon="setting">
-    Y coordinate
-  </Card>
-</CardGrid>
-
-## Example Activity
+To sets the text cursor position on the oled display.  , you use the "OLED Set Cursor" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_setcursor_function" />
+<BlockExample gadget="oled-setcursor" />
 
 ### Code / Logic
-
-export const forthCode = `// Set cursor to 0, 0
-0 0 oledSetCursor
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

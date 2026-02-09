@@ -2,7 +2,8 @@
 title: Using OLED Circle
 description: Learn how to draw a circle on the OLED Display.
 sidebar:
-  order: 10
+  label: Draw Circle
+  order: 100
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
@@ -11,29 +12,23 @@ import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-oled-circle.forth?raw';
 
-The **OLED Circle** block allows you to draw circles on the OLED display with specified position, diameter, color, and fill option.
+The Using OLED Circle gadget allows you to draw a circle on the oled display..
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the OLED Display into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Using OLED Circle into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-oled-display.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-oled-circle.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Drawing a Circle
-
-Let's create a program that draws a circle on the screen.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To draw a circle on the oled display., you use the "Using OLED Circle" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -46,6 +41,5 @@ The **Build** tab contains the main logic for the program, including the `initSt
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you animate the circle? Try changing the X or Y position variables in a loop to make the circle move across the screen!
+   Can you animate the circle? Try changing the X or Y position variables in a loop to make the circle move across the screen!
 </Aside>
-

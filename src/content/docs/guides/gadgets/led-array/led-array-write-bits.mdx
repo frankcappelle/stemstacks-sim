@@ -2,7 +2,8 @@
 title: Using the LED Array Write-Bits
 description: Learn how to display numbers and use binary logic with the LED Array.
 sidebar:
-  order: 30
+  label: Write Bits (Binary)
+  order: 20
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
@@ -10,30 +11,25 @@ import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-led-array-write-bits.forth?raw';
+import setupImg from './stemcube-setup-led-array-write-bits.webp';
 
-The **LED Array** gadget allows you to visualize data in binary format in your StemStacks projects.
+The LED Array Write-Bits gadget allows you to display numbers and use binary logic with the led array..
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the LED Array into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the LED Array Write-Bits into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-led-array-write-bits.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={setupImg} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Displaying Binary Numbers
-
-The "Write LED Array" block takes a numeric value and displays it as a 4-bit binary pattern on the LED Array.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To display numbers and use binary logic with the led array., you use the "LED Array Write-Bits" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +44,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you modify the counter loop to count down instead of up? Or perhaps count by 2s?
 </Aside>
-

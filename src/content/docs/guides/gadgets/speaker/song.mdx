@@ -2,6 +2,7 @@
 title: Using the Song Block
 description: Learn how to define melodies using the Song block.
 sidebar:
+  label: Play Melody
   order: 20
 ---
 
@@ -9,35 +10,29 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from './block-forth-speaker-song.forth?raw';
+import forthCode from './block-forth-song.forth?raw';
 
-The **Song** block allows you to compose melodies by dragging and dropping musical notes into a sequence.
+The Song Block gadget allows you to define melodies using the song block..
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Speaker into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Song Block into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-song.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Composing a Song
-
-To define a new melody, use the "Song" block within the **MyDictionary** tab.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To define melodies using the song block., you use the "Song Block" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="speaker" />
+<BlockExample gadget="song" />
 
 ### Code / Logic
 
@@ -48,4 +43,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you compose a familiar tune like "Happy Birthday" or "Twinkle Twinkle Little Star"?
 </Aside>
-

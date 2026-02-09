@@ -11,61 +11,39 @@ PLACEHOLDER_IMAGE_SRC = r"d:\GDrive\StemStacks\stem-stacks-21\stem-stacks\src\co
 TEMPLATE = """---
 title: {title}
 description: {description}
+sidebar:
+  order: 10
 ---
 
 import {{ Aside, Card, CardGrid, Icon }} from '@astrojs/starlight/components';
 import {{ Image }} from 'astro:assets';
 import BlockExample from '{relative_root}components/BlockExample.astro';
 import BlockCode from '{relative_root}components/BlockCode.astro';
-import forthCode from '{relative_assets}block-forth-{block_id}.md?raw';
+import forthCode from './block-forth-{block_id}.forth?raw';
 
-The **{title}** block is a core block used for {description}
+The {title} gadget allows you to {description}.
 
 ## Hardware Setup
 
-This block is a software component and does not require specific hardware connections. However, it is used within the StemCube environment.
+1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
+2.  **Connect**: Plug the {title} into the port.
+3.  **Secure**: Ensure the connector clicks into place.
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
-
-<Aside type="note">
-  This is a software-only block.
-</Aside>
 
 ### StemCube Connections
 
 <br />
 
-<Image src={{import('{relative_assets}stemcube-{block_id}.webp')}} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={{import('./stemcube-setup-{block_id}.webp')}} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
 
-## Using the Block
+## Using the Gadget
 
-To use this block, drag it from the **{category_title}** toolbox.
-
-### The Block
-
-<Image src={{import('{relative_assets}block-{block_id}.webp')}} alt="{title} Block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="Parameter 1" icon="setting">
-    Description of parameter 1.
-  </Card>
-</CardGrid>
-
-## Example Activity: Using {title}
-
-Let's create a simple program to demonstrate this block.
-
-### Scenario
-We will use the {title} block to perform a basic operation.
+To {description}, you use the "{title}" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="{gadget_path}" />
+<BlockExample gadget="{block_id}" />
 
 ### Code / Logic
 
@@ -74,23 +52,18 @@ We will use the {title} block to perform a basic operation.
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use the {title} gadget to create something even more complex?
 </Aside>
 """
 
-DUMMY_FORTH_CODE = """---
-title: Forth Code Snippet
-draft: true
----
-
-\ Example Forth Code for {title}
+DUMMY_FORTH_CODE = """\\ Example Forth Code for {title}
 : main
-  \ Your code here
+  \\ Your code here
 ;
 """
 
 def parse_structure(file_path):
-    with open(file_path, 'r') as f:
+    with open(file_path, 'r', encoding='utf-8') as f:
         lines = f.readlines()
 
     root = {'name': 'root', 'children': [], 'level': -1}
@@ -144,112 +117,58 @@ def process_node(node, current_path, base_category):
         file_name = name
         block_id = file_name.replace('.mdx', '')
         
-        # Construct full directory path
-        # Map root categories to lowercase for filesystem
-        # e.g. Blocks -> blocks
-        
-        # Construct relative path for imports
-        # We are in src/content/docs/guides/path/to/file.mdx
-        # We need to get to src/content/docs/assets/path/to/file/
-        
-        # Calculate relative path back to root docs dir to find components
-        # Depth = len(current_path) + 1 (guides)
-        # Actually components are in src/components, so we need to go up from guides/path/to/
-        # path is guides/cat/sub/file.mdx -> ../../../components
-        
         depth = len(current_path)
-        relative_root = '../' * (depth + 1) # +1 for indentation depth inside guides/
+        relative_root = '../' * (depth + 1)
         
-        # Assets are in src/content/docs/assets/path/to/block_id/
-        # Existing structure seems to be assets/category/block_id
-        # Let's mirror the guide structure in assets
-        
-        asset_path_list = current_path + [block_id]
-        relative_assets_path = os.path.join(*asset_path_list).replace("\\", "/")
-        
-        # The import path in MDX is relative to the MDX file location
-        # MDX: src/content/docs/guides/A/B.mdx
-        # Assets: src/content/docs/assets/A/B/image.webp
-        # Relative: ../../assets/A/B/image.webp
-        
-        # However, checking existing boilerplate...
-        # import forthCode from '../../../assets/{category}/{block_id}/block-forth-{block_id}.md?raw';
-        # It goes up to docs root, then into assets.
-        
-        rel_path_to_docs_root = '../' * (len(current_path))
-        relative_assets_import = f"{rel_path_to_docs_root}../assets/{'/'.join(current_path)}/{block_id}/"
+        create_guide(current_path, block_id, file_name, relative_root, base_category)
 
-        create_guide(current_path, block_id, file_name, relative_root, relative_assets_import, base_category)
-
-def create_guide(path_list, block_id, file_name, relative_root, relative_assets, base_category):
-    # Paths
-    # guides/category/subdirectory/
+def create_guide(path_list, block_id, file_name, relative_root, base_category):
+    # Paths (Colocated)
     guide_dir = os.path.join(BASE_DOCS_DIR, *path_list)
     guide_file = os.path.join(guide_dir, file_name)
     
-    # assets/category/subdirectory/block_id/
-    asset_dir = os.path.join(BASE_ASSETS_DIR, *path_list, block_id)
-    
-    # Validate Base Assets Dir exists
-    if not os.path.exists(BASE_ASSETS_DIR):
-         os.makedirs(BASE_ASSETS_DIR, exist_ok=True)
-
-    # 1. Create Directories
+    # 1. Create Directory
     os.makedirs(guide_dir, exist_ok=True)
-    os.makedirs(asset_dir, exist_ok=True)
     
     title = block_id.replace('-', ' ').title()
     
-    # 2. Create Asset Placeholders
+    # 2. Create Asset Placeholders in the same directory
     assets_to_create = [
-        f"stemcube-{block_id}.webp",
-        f"block-{block_id}.webp"
+        f"stemcube-setup-{block_id}.webp",
+        f"block-design-{block_id}.webp",
+        f"block-dictionary-{block_id}.webp",
+        f"block-setup-{block_id}.webp"
     ]
     
-    # Check if we have a valid source image
-    # For now, just create empty files or copy if source exists
-    # If source doesn't exist, we skip copying to avoid crashing, but warn
-    
     for asset in assets_to_create:
-        dest_path = os.path.join(asset_dir, asset)
+        dest_path = os.path.join(guide_dir, asset)
         if not os.path.exists(dest_path):
             if os.path.exists(PLACEHOLDER_IMAGE_SRC):
                 shutil.copy(PLACEHOLDER_IMAGE_SRC, dest_path)
-                # print(f"Created asset: {dest_path}")
             else:
-                # Create a dummy file if no placeholder source
                 with open(dest_path, 'wb') as f:
                     f.write(b'\0')
-                # print(f"Created empty asset: {dest_path}")
 
-    # 3. Create Dummy Forth File
-    forth_file = os.path.join(asset_dir, f"block-forth-{block_id}.md")
+    # 3. Create Forth File
+    forth_file = os.path.join(guide_dir, f"block-forth-{block_id}.forth")
     if not os.path.exists(forth_file):
         with open(forth_file, 'w', encoding='utf-8') as f:
             f.write(DUMMY_FORTH_CODE.format(title=title))
-        # print(f"Created forth code: {forth_file}")
 
     # 4. Create Guide File if it doesn't exist
     if not os.path.exists(guide_file):
-        description = f"functionality for {title}"
-        gadget_path = f"{'/'.join(path_list)}/{block_id}"
+        description = f"control the {title}"
         
         content = TEMPLATE.format(
             title=title,
             description=description,
-            category_title=base_category.capitalize() if base_category else "General",
             block_id=block_id,
-            relative_root=relative_root,
-            relative_assets=relative_assets,
-            gadget_path=gadget_path
+            relative_root=relative_root
         )
         
         with open(guide_file, 'w', encoding='utf-8') as f:
             f.write(content)
         print(f"Created guide: {guide_file}")
-    else:
-        # print(f"Guide already exists: {guide_file}")
-        pass
 
 def main():
     print("Reading structure from:", STRUCTURE_FILE)

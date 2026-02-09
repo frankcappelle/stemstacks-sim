@@ -2,7 +2,8 @@
 title: Using OLED Clear Screen
 description: Learn how to clear the OLED display screen.
 sidebar:
-  order: 20
+  label: Clear Screen
+  order: 40
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
@@ -11,29 +12,23 @@ import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-oled-cls.forth?raw';
 
-The **OLED Clear Screen** block allows you to wipe all content from the OLED display, giving you a fresh canvas for your next drawings or text.
+The Using OLED Clear Screen gadget allows you to clear the oled display screen..
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the OLED Display into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Using OLED Clear Screen into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-oled-display.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-oled-cls.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Clearing the Screen
-
-To clear the OLED display, use the "Clear Screen" block in your program.
-
-### Build Tab
-
-The **Build** tab contains the main logic. Typically, you clear the screen before drawing new content to avoid overlapping images.
+To clear the oled display screen., you use the "Using OLED Clear Screen" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +43,3 @@ The **Build** tab contains the main logic. Typically, you clear the screen befor
 <Aside type="tip" title="Try this!">
    Can you create a program that draws a shape and then clears it after a few seconds?
 </Aside>
-

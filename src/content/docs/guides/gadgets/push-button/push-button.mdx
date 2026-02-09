@@ -2,6 +2,7 @@
 title: Using the Push Button
 description: Learn how to read the state of a push button connected to the specified port.
 sidebar:
+  label: Basic Use
   order: 10
 ---
 
@@ -11,29 +12,23 @@ import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-push-button.forth?raw';
 
-The **Push Button** gadget allows you to detect button presses in your StemStacks projects.
+The Push Button gadget allows you to detect button presses in your StemStacks projects.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Push Button into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Push Button into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-push-button.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-push-button.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Reading Button State
-
-To read the button state (pressed or not used), you use the "Push Button" block in your main program.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To detect button presses in your StemStacks projects, you use the "Push Button" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +43,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you make a counter that increases every time you press the button?
 </Aside>
-

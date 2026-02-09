@@ -1,13 +1,9 @@
-: initStemStacks init_ports cls -1 setPreviewGadgets drawrj45 P1 DC-MOTOR-INIT
-;
+---
+title: Untitled Project
+---
 
-initStemStacks 
-: main
-  begin
-    P1 -1 + 0 + c@ 0 mcpwmSetDuty 3000 ms
-    P1 -1 + 0 + c@ 0 mcpwmSetDuty 1000 ms
-    KEY? if init_ports EXIT THEN ( quit loop if key pressed ) again
-;
+: initStemStacks init_ports cls  -1 setPreviewGadgets drawrj45   P1 DC-MOTOR-INIT P2 BLANK-INIT P3 BLANK-INIT P4 BLANK-INIT  ;
+initStemStacks
 
-
+: main  begin P1 0 + 0 + c@ 100 mcpwmSetDuty 5000 ms P1 1 + 0 + c@ 100 mcpwmSetDuty 5000 ms  KEY? if init_ports EXIT THEN again ;
 

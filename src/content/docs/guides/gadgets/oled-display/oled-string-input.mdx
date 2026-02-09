@@ -2,6 +2,7 @@
 title: OLED String Input
 description: Provides a string value for OLED display operations.  
 sidebar:
+  label: String Input
   order: 120
 ---
 
@@ -9,53 +10,36 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_string_input.png";
+import forthCode from './block-forth-oled-string-input.forth?raw';
 
-Provides a string value for OLED display operations.  
-
+The OLED String Input gadget allows you to provides a string value for oled display operations.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED String Input into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-string-input.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED String Input block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="STRING" icon="setting">
-    The string content
-  </Card>
-</CardGrid>
-
-## Example Activity
+To provides a string value for oled display operations.  , you use the "OLED String Input" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_string_input" />
+<BlockExample gadget="oled-string-input" />
 
 ### Code / Logic
-
-export const forthCode = `// String literal "Hello"
-z" Hello"
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

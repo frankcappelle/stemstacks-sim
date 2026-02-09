@@ -19,30 +19,51 @@ const allImages = import.meta.glob<{ default: ImageMetadata }>('/src/content/doc
 
 // Filter functions
 const getDesignImage = () => {
-    const pattern = new RegExp(`/${gadget}/block-design-[^/]+\\.webp$`);
+    const pattern = new RegExp(`block-design-.*${gadget}.*\\.webp$`);
     const paths = Object.keys(allImages).filter(path => pattern.test(path));
-    // Prefer path containing gadget name, else first match
-    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+    // Prefer path containing gadget name, then first match
+    const match = paths.find(p => p.includes(gadget)) || paths[0];
+    return match ? allImages[match].default : null;
 };
 
 const getBuildImage = () => {
-    // Priority 1: block-build-setup-
-    const setupPattern = new RegExp(`/${gadget}/block-build-setup-[^/]+\\.webp$`);
+    // Priority 1: new block-setup-
+    const setupPattern = new RegExp(`block-setup-.*${gadget}.*\\.webp$`);
     const setupPaths = Object.keys(allImages).filter(path => setupPattern.test(path));
     if (setupPaths.length > 0) {
-        return (setupPaths.find(p => p.includes(gadget)) || setupPaths[0]) ? allImages[setupPaths.find(p => p.includes(gadget)) || setupPaths[0]].default : null;
+        const match = setupPaths.find(p => p.includes(gadget)) || setupPaths[0];
+        return allImages[match].default;
     }
 
-    // Priority 2: Standard block-build- (excluding dictionary)
-    const pattern = new RegExp(`/${gadget}/block-build-(?!dictionary)[^/]+\\.webp$`);
+    // Priority 2: fallback to old block-build-setup-
+    const oldSetupPattern = new RegExp(`block-build-setup-.*${gadget}.*\\.webp$`);
+    const oldSetupPaths = Object.keys(allImages).filter(path => oldSetupPattern.test(path));
+    if (oldSetupPaths.length > 0) {
+        const match = oldSetupPaths.find(p => p.includes(gadget)) || oldSetupPaths[0];
+        return allImages[match].default;
+    }
+
+    // Priority 3: Standard block-build- (excluding dictionary/setup)
+    const pattern = new RegExp(`block-build-(?!dictionary|setup).*${gadget}.*\\.webp$`);
     const paths = Object.keys(allImages).filter(path => pattern.test(path));
-    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+    const match = paths.find(p => p.includes(gadget)) || paths[0];
+    return match ? allImages[match].default : null;
 };
 
 const getDictionaryImage = () => {
-    const pattern = new RegExp(`/${gadget}/block-build-dictionary-[^/]+\\.webp$`);
+    // Priority 1: new block-dictionary-
+    const pattern = new RegExp(`block-dictionary-.*${gadget}.*\\.webp$`);
     const paths = Object.keys(allImages).filter(path => pattern.test(path));
-    return (paths.find(p => p.includes(gadget)) || paths[0]) ? allImages[paths.find(p => p.includes(gadget)) || paths[0]].default : null;
+    if (paths.length > 0) {
+        const match = paths.find(p => p.includes(gadget)) || paths[0];
+        return allImages[match].default;
+    }
+
+    // Priority 2: fallback to old block-build-dictionary-
+    const oldPattern = new RegExp(`block-build-dictionary-.*${gadget}.*\\.webp$`);
+    const oldPaths = Object.keys(allImages).filter(path => oldPattern.test(path));
+    const match = oldPaths.find(p => p.includes(gadget)) || oldPaths[0];
+    return match ? allImages[match].default : null;
 };
 
 // Load JSON files for the gadget (as URL strings)
@@ -50,8 +71,8 @@ const getDictionaryImage = () => {
 const allJsons = import.meta.glob('/src/content/docs/**/*.json', { query: '?url', eager: true });
 
 const getJsonUrl = () => {
-    // Match any json in the gadget folder
-    const pattern = new RegExp(`/${gadget}/[^/]+\\.json$`);
+    // Match any json that contains the gadget name in its filename
+    const pattern = new RegExp(`.*${gadget}.*\\.json$`);
     const paths = Object.keys(allJsons).filter(path => pattern.test(path));
     // Prefer path containing gadget name, else first match
     const match = paths.find(p => p.includes(gadget)) || paths[0];

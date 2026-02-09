@@ -11,29 +11,23 @@ import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
 import forthCode from './block-forth-rc-servo.forth?raw';
 
-The **RC Servo** gadget allows you to precisely control the angle of small servo motors in your projects.
+The RC Servo gadget allows you to precisely control the angle of small servo motors in your projects.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the RC Servo into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the RC Servo into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-rc-servo.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-rc-servo.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Controlling Servos
-
-To control a servo, you first configure it using the "RC Servo" block in your main program.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To precisely control the angle of small servo motors in your projects, you use the "RC Servo" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -48,4 +42,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you make the servo sweep back and forth automatically?
 </Aside>
-

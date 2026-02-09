@@ -2,66 +2,44 @@
 title: OLED Print Line
 description: Prints a string followed by a newline character on the OLED display.  
 sidebar:
-  order: 70
+  label: Print Line
+  order: 10
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_println_string_function.png";
+import forthCode from './block-forth-oled-println-string.forth?raw';
 
-Prints a string followed by a newline character on the OLED display.  
-
+The OLED Print Line gadget allows you to prints a string followed by a newline character on the oled display.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED Print Line into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-println-string.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED Print Line block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="x" icon="setting">
-    X coordinate
-  </Card>
-  <Card title="y" icon="setting">
-    Y coordinate
-  </Card>
-  <Card title="font" icon="setting">
-    Font size
-  </Card>
-</CardGrid>
-
-## Example Activity
+To prints a string followed by a newline character on the oled display.  , you use the "OLED Print Line" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_println_string_function" />
+<BlockExample gadget="oled-println-string" />
 
 ### Code / Logic
-
-export const forthCode = `// Print line at 0, 0 with font 1
-0 0 oledSetCursor 0 OledTextsize 1 oledTextC oledPrintLn oledDisplay
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

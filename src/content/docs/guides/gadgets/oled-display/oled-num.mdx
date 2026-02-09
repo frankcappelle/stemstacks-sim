@@ -2,69 +2,44 @@
 title: OLED Print Number
 description: Prints a number on the OLED display at the specified position.  
 sidebar:
-  order: 40
+  label: Print Number
+  order: 30
 ---
 
 import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import blockImage from "./oled_number_function.png";
+import forthCode from './block-forth-oled-num.forth?raw';
 
-Prints a number on the OLED display at the specified position.  
-
+The OLED Print Number gadget allows you to prints a number on the oled display at the specified position.  .
 
 ## Hardware Setup
 
-1.  **Locate Port**: N/A
-2.  **Connect**: N/A
-3.  **Secure**: N/A
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the OLED Print Number into the port.
+3.  Secure: Ensure the connector clicks into place.
 
-<Aside type="note">
-  This is a software-only block.
-</Aside>
+### StemCube Connections
 
-## Using the Block
+<br />
 
-To use this block, drag it from the toolbox.
+<Image src={import('./stemcube-setup-oled-num.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
-### The Block
+## Using the Gadget
 
-<Image src={blockImage} alt="OLED Print Number block" />
-
-### Block Parameters
-
-<CardGrid>
-  <Card title="x" icon="setting">
-    X coordinate
-  </Card>
-  <Card title="y" icon="setting">
-    Y coordinate
-  </Card>
-  <Card title="font" icon="setting">
-    Font size
-  </Card>
-  <Card title="text_color" icon="setting">
-    Text color
-  </Card>
-</CardGrid>
-
-## Example Activity
+To prints a number on the oled display at the specified position.  , you use the "OLED Print Number" block in your main program.
 
 ### Step-by-Step Implementation
 
-<BlockExample gadget="oled_number_function" />
+<BlockExample gadget="oled-num" />
 
 ### Code / Logic
-
-export const forthCode = `// Print number at 10, 10 with font size 2 in white
-10 10 oledSetCursor 1 OledTextsize 1 oledTextC oledNum oledDisplay
-`;
 
 <BlockCode code={forthCode} />
 
 ## Challenge
 
 <Aside type="tip" title="Try this!">
-  Can you use this block in a more complex way? Try combining it with other blocks!
+   Can you use this block in a more complex way? Try combining it with other blocks!
 </Aside>

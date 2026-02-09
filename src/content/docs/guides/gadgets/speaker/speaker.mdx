@@ -2,6 +2,7 @@
 title: Using the Speaker
 description: Learn how to play melodies and sounds using the Speaker gadget.
 sidebar:
+  label: Basic Use
   order: 10
 ---
 
@@ -9,35 +10,25 @@ import { Aside, Card, CardGrid, Icon } from '@astrojs/starlight/components';
 import { Image } from 'astro:assets';
 import BlockExample from '../../../../../components/BlockExample.astro';
 import BlockCode from '../../../../../components/BlockCode.astro';
-import forthCode from './block-forth-speaker-song.forth?raw';
+import forthCode from './block-forth-speaker.forth?raw';
 
-The **Speaker** gadget allows your StemStacks projects to produce sound. You can play musical notes, create melodies, or generate buzzer sounds.
+The Speaker gadget allows you to produce sound.
 
 ## Hardware Setup
 
-1.  **Locate Port**: Find a free Port (e.g., **Port 1**) on your StemCube Controller.
-2.  **Connect**: Plug the Speaker into the port.
-3.  **Secure**: Ensure the connector clicks into place.
-
+1.  Locate Port: Find a free Port (e.g., Port 1) on your StemCube Controller.
+2.  Connect: Plug the Speaker into the port.
+3.  Secure: Ensure the connector clicks into place.
 
 ### StemCube Connections
 
 <br />
 
-<Image src={import('./stemcube-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 3px solid black; margin-left: 40px;" />
+<Image src={import('./stemcube-setup-speaker.webp')} alt="StemCube Connection Setup" style="border-radius: 16px; border: 2px solid black; margin-left: 40px;" />
 
+## Using the Gadget
 
-## Creating Music
-
-To play music, you first define a song using the **MyDictionary** feature (the "Song" block), and then you play that song in your main program.
-
-### MyDictionary Tab
-
-The initialization code uses a helper function called `g_My_Song` which stores the melody data. This function is automatically generated when you use the "Song" block in the **MyDictionary** tab.
-
-### Build Tab
-
-The **Build** tab contains the main logic for the program, including the `initStemStacks` setup and the `main` loop.
+To produce sound, you use the "Speaker" block in your main program.
 
 ### Step-by-Step Implementation
 
@@ -52,8 +43,3 @@ The **Build** tab contains the main logic for the program, including the `initSt
 <Aside type="tip" title="Try this!">
    Can you compose a familiar tune like "Happy Birthday" or "Twinkle Twinkle Little Star"?
 </Aside>
-
-
-
-
-
